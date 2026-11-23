@@ -271,6 +271,7 @@ writes.
 | `room` | integer | Optional room restriction; foreign key to `rooms`. |
 | `name` | varchar | Display name. |
 | `isvolunteer` | boolean, default false | Volunteer flag. |
+| `last_seen` | timestamptz | Last page request of the user while logged in. |
 
 ## Internal tables
 

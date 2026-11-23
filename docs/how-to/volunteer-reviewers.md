@@ -110,26 +110,23 @@ sudo sreview-user --action=delete -u vera@example.org
 
 Reset Vera's password instead if the account should remain.
 
-!!! note "Releasing assigned talks"
+## Talks of inactive volunteers
 
-    A volunteer cannot release assignments from the web interface, and there
-    is no administrator control to clear them.
+A volunteer who makes no page request while logged in for
+`volunteer_release_after` (default `48 hours`) is inactive. When another
+volunteer opens `/volunteer/list` and no unassigned talks are left, that
+volunteer gets the talks in state `preview` of inactive users. Set
+`volunteer_release_after` to `undef` to keep talks assigned.
 
-    A global **Release all my reviews** button on `/volunteer/list` is
-    planned. It will clear all of the volunteer's assignments at once and then
-    tell them to open `/volunteer/list` again to request new reviews. An
-    administrator reassignment control is a follow-up.
-
-    A per-talk release is not planned because unpopular talks could be left
-    unclaimed.
-
-    Until this exists, use the SQL above to clear an assignment.
-
-    [Implementation is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/31)
+If `volunteer_skip_user` is set to the email address of an existing user,
+`/volunteer/list` shows an **I don't want to review this talk** button for
+each talk in state `preview`. The button assigns the talk to that user.
+Talks assigned to that user are not taken over.
 
 ## Notes
 
-- A volunteer is assigned at most five talks at a time.
+- A volunteer claims new talks until five of their talks are in state
+  `preview`. Talks in an earlier state stay assigned and do not count.
 - Only unassigned talks in `preview` are claimed automatically.
 - A talk disappears from the list when it moves past `preview`.
 - The review controller does not verify that the logged-in user is the

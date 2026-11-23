@@ -52,7 +52,7 @@ again; the next run recreates the `code` objects.
 ## Find the next version
 
 Use one greater than the highest existing version in the stream you change.
-At the time of writing, `init` ends at version 33 and `code` ends at version
+At the time of writing, `init` ends at version 34 and `code` ends at version
 9. Do not reuse or edit a version that has already been applied.
 
 ## Add a schema migration
@@ -61,14 +61,14 @@ Schema changes go in `@@ init`. Append a new version with an `up` block and
 a matching `down` block. For example, to add a table for review notes:
 
 ```sql
--- 34 up
+-- 35 up
 CREATE TABLE review_notes (
     id SERIAL PRIMARY KEY,
     talk integer REFERENCES talks(id) ON DELETE CASCADE,
     note text NOT NULL,
     created timestamptz NOT NULL DEFAULT now()
 );
--- 34 down
+-- 35 down
 DROP TABLE review_notes;
 ```
 

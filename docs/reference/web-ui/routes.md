@@ -55,6 +55,7 @@ The `/volunteer` prefix requires a session:
 | Method | Route | Purpose |
 |---|---|---|
 | `GET` | `/volunteer/list` | List and claim talks for review. |
+| `POST` | `/volunteer/skip/:talk` | Assign a claimed talk to `volunteer_skip_user`. |
 
 ## Administration routes
 

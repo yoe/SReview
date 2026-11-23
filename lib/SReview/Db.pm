@@ -1465,6 +1465,11 @@ ALTER TABLE talks ADD total_steps INTEGER;
 -- 33 down
 ALTER TABLE talks DROP current_step;
 ALTER TABLE talks DROP total_steps;
+-- 34 up
+ALTER TABLE users ADD last_seen TIMESTAMP WITH TIME ZONE;
+UPDATE users SET last_seen = now() WHERE id IN (SELECT reviewer FROM talks);
+-- 34 down
+ALTER TABLE users DROP last_seen;
 @@ code
 -- 1 up
 CREATE VIEW last_room_files AS
