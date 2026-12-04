@@ -1,0 +1,63 @@
+site_name: SReview documentation
+site_description: Documentation for SReview, a video review and transcoding system.
+site_url: !ENV [DOCS_SITE_URL, "https://debconf-video-team.pages.debian.net/sreview/"]
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+
+exclude_docs: |
+  Makefile
+  requirements-docs.txt
+
+repo_url: https://salsa.debian.org/debconf-video-team/sreview
+repo_name: debconf-video-team/sreview
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.tabs.link
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets:
+      base_path:
+        - docs
+      check_paths: true
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - TL;DR: quickstart/index.md
+  - Tutorial: tutorial/index.md
+  - Reference: reference/index.md
+  - How-to guides: how-to/index.md
+  - Developer manual: developer/index.md
+  - Current documentation:
+      - Installation: installation.md
+      - Production examples: production.md
+      - Components: components.md
+      - Internal APIs: internal-api.md
