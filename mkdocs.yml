@@ -10,6 +10,9 @@ exclude_docs: |
   requirements-docs.txt
   tools/
 
+not_in_nav: |
+  reference/cli/sreview-*.md
+
 repo_url: https://salsa.debian.org/debconf-video-team/sreview
 repo_name: debconf-video-team/sreview
 edit_uri: edit/main/docs/
@@ -57,6 +60,7 @@ nav:
   - Reference:
       - Overview: reference/index.md
       - Configuration reference: reference/configuration/all-options.md
+      - Command-line tools: reference/cli/index.md
   - How-to guides: how-to/index.md
   - Developer manual: developer/index.md
   - Current documentation:
