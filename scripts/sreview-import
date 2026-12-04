@@ -69,6 +69,8 @@ are supported depends on the relevant parser. See the parser's
 documentation for details (e.g., L<SReview::Schedule::Penta> for the
 C<penta> parser.
 
+=back
+
 =cut
 
 my $opts = $config->get('schedule_options');

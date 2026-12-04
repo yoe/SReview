@@ -167,6 +167,8 @@ $dbh = DBI->connect($config->get('dbistring'), '', '') or die "Could not reconne
 
 $dbh->prepare("UPDATE talks SET progress = 'done' WHERE id = ?")->execute($talkid);
 
+=back
+
 =head1 SEE ALSO
 
 L<sreview-cut>, L<sreview-previews>, L<sreview-skip>, L<sreview-config>,

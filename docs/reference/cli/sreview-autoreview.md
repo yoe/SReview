@@ -41,11 +41,3 @@ can contain the following keys:
     for the corresponding talk property. Once all these properties are
     processed, the talk's `serial` property will be incremented and the
     talk will be moved back to the `cutting` state.
-
-## POD ERRORS
-
-Hey! **The above document had some coding errors, which are explained below:**
-
-- Around line 78:
-
-    &#x3d;over without closing =back

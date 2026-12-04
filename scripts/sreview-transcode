@@ -313,8 +313,6 @@ my $input = Media::Convert::Asset::Concat->new(components => $inputs, url => "$t
 An array of profile names to be produced (see above for the details).
 Defaults to C<webm>.
 
-=back
-
 =item embedded metadata
 
 The video files get metadata set based on the track data in the

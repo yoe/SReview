@@ -183,11 +183,3 @@ details)
 
 [sreview-cut](sreview-cut.md), [sreview-previews](sreview-previews.md), [sreview-skip](sreview-skip.md), [sreview-config](sreview-config.md),
 [Media::Convert::Asset::ProfileFactory](https://metacpan.org/pod/Media%3A%3AConvert%3A%3AAsset%3A%3AProfileFactory), [SReview::Talk](https://metacpan.org/pod/SReview%3A%3ATalk), [Mojo::Template](https://metacpan.org/pod/Mojo%3A%3ATemplate).
-
-## POD ERRORS
-
-Hey! **The above document had some coding errors, which are explained below:**
-
-- Around line 318:
-
-    '=item' outside of any '=over'

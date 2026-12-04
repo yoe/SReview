@@ -104,3 +104,5 @@ If any of these keys exist in the JSON object, the value of that key
 for the corresponding talk property. Once all these properties are
 processed, the talk's C<serial> property will be incremented and the
 talk will be moved back to the C<cutting> state.
+
+=back

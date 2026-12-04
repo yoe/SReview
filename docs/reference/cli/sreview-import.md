@@ -40,11 +40,3 @@ option for a URL.
     are supported depends on the relevant parser. See the parser's
     documentation for details (e.g., [SReview::Schedule::Penta](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3APenta) for the
     `penta` parser.
-
-## POD ERRORS
-
-Hey! **The above document had some coding errors, which are explained below:**
-
-- Around line 39:
-
-    &#x3d;over without closing =back

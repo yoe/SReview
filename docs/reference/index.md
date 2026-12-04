@@ -1,6 +1,6 @@
 # Reference
 
-**Audience:** all SReview users. Reference pages use role terms rather than example characters.
+**Audience:** all SReview users.
 
 This section is the exhaustive lookup manual. It will cover configuration, CLI tools, states and progress, schedule parsers, file collections, media processing, templates, notifications, deployment, operations, and the database.
 
