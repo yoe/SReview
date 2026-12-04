@@ -8,6 +8,7 @@ use_directory_urls: true
 exclude_docs: |
   Makefile
   requirements-docs.txt
+  tools/
 
 repo_url: https://salsa.debian.org/debconf-video-team/sreview
 repo_name: debconf-video-team/sreview
@@ -53,7 +54,9 @@ nav:
   - Home: index.md
   - TL;DR: quickstart/index.md
   - Tutorial: tutorial/index.md
-  - Reference: reference/index.md
+  - Reference:
+      - Overview: reference/index.md
+      - Configuration reference: reference/configuration/all-options.md
   - How-to guides: how-to/index.md
   - Developer manual: developer/index.md
   - Current documentation:

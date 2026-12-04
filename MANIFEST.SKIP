@@ -2,6 +2,7 @@
 .ci/.*
 .git.*
 .travis.yml
+mkdocs.yml
 debian/.*
 docs/.*
 helm/.*
