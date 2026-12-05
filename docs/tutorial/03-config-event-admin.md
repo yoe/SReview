@@ -313,9 +313,10 @@ schedule fields, including tracks.
 
 ## Next
 
-Chapter 4 imports a schedule in more detail. It covers schedule formats,
-fields, stable IDs, idempotency, and the second room and extra talks used by
-the later chapters. Until it is published, the [Docker
-quickstart](../quickstart/docker.md) shows the same import step.
+[Chapter 4: Import a schedule](04-import-schedule.md) covers schedule
+formats, fields, stable IDs, idempotency, and the second room and extra
+talks used by the later chapters. The [Docker
+quickstart](../quickstart/docker.md) shows the same import step if you want
+to run it outside the tutorial.
 
 Keep the lab and the users you created for the next chapter.
