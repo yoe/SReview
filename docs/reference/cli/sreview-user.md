@@ -15,3 +15,35 @@ allows to mark newly-created users as administrators.
 
 More detailed user management should be done through the SReview
 webinterface, however.
+
+## OPTIONS
+
+- **--user**=_USER_, **-u** _USER_
+
+    Email address of the user to create, delete, or reset the password for.
+
+- **--action**=_ACTION_, **-a** _ACTION_
+
+    Operation to perform. Must be one of `create`, `delete`, or `pwreset`.
+
+- **--admin**, **-d**
+
+    Mark a newly-created user as an administrator.
+
+## EXAMPLES
+
+Create an administrator:
+
+    sreview-user -u admin@example.com -a create -d
+
+Reset a user's password:
+
+    sreview-user -u user@example.com -a pwreset
+
+Delete a user:
+
+    sreview-user -u user@example.com -a delete
+
+## SEE ALSO
+
+[sreview-config](sreview-config.md)

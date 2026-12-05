@@ -36,6 +36,42 @@ allows to mark newly-created users as administrators.
 More detailed user management should be done through the SReview
 webinterface, however.
 
+=head1 OPTIONS
+
+=over 4
+
+=item B<--user>=I<USER>, B<-u> I<USER>
+
+Email address of the user to create, delete, or reset the password for.
+
+=item B<--action>=I<ACTION>, B<-a> I<ACTION>
+
+Operation to perform. Must be one of C<create>, C<delete>, or C<pwreset>.
+
+=item B<--admin>, B<-d>
+
+Mark a newly-created user as an administrator.
+
+=back
+
+=head1 EXAMPLES
+
+Create an administrator:
+
+  sreview-user -u admin@example.com -a create -d
+
+Reset a user's password:
+
+  sreview-user -u user@example.com -a pwreset
+
+Delete a user:
+
+  sreview-user -u user@example.com -a delete
+
+=head1 SEE ALSO
+
+L<sreview-config>
+
 =cut
 
 if($action eq "create") {

@@ -9,17 +9,21 @@ sreview-import
 
 ## DESCRIPTION
 
-`sreview-import` instantiates a `schedule_format` schedule parser, and
-makes sure that first, all events and talks in the parsed schedule exist
-in the SReview database, and second, that all events and talks which
-exist in the SReview database for a found event but which do _not_
-exist in the parsed schedule are marked as `ignored`. Parsers are implemented
-as classes under the `SReview::Schedule::` namespace; e.g., the
-[SReview::Schedule::Penta](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3APenta) class implements the `penta` parser.
+`sreview-import` instantiates a `schedule_format` schedule parser and
+synchronizes the parsed schedule into the SReview database. Events, rooms,
+tracks, speakers, and talks found in the schedule are created or updated.
+Talks that already exist for a parsed event but are absent from the new
+schedule are marked `ignored` when they are still in or before
+`waiting_for_files`; they are restored to `waiting_for_files` if they
+reappear later. Events themselves are not marked ignored.
 
-The location of the event schedule is to be passed to the schedule
-parser using the relevant option of that parser; most support the `url`
-option for a URL.
+Parsers are implemented as classes under the `SReview::Schedule::`
+namespace; for example, [SReview::Schedule::Penta](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3APenta) implements the `penta`
+parser and [SReview::Schedule::Yaml](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3AYaml) implements the `yaml` parser.
+
+The location of the event schedule is passed to the parser through its
+options; most parsers support the `url` option. A local schedule file can
+be specified as a `file://` URL.
 
 ## CONFIGURATION
 
@@ -38,5 +42,13 @@ option for a URL.
 
     Any options to be provided to the parser. Should be a hash; which keys
     are supported depends on the relevant parser. See the parser's
-    documentation for details (e.g., [SReview::Schedule::Penta](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3APenta) for the
-    `penta` parser.
+    documentation for details (for example, [SReview::Schedule::Penta](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3APenta) for the
+    `penta` parser).
+
+## SEE ALSO
+
+[sreview-detect](sreview-detect.md), [sreview-dispatch](sreview-dispatch.md), [sreview-config](sreview-config.md),
+[SReview::Schedule::Base](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3ABase), [SReview::Schedule::Penta](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3APenta),
+[SReview::Schedule::Wafer](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3AWafer), [SReview::Schedule::Yaml](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3AYaml),
+[SReview::Schedule::Ics](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3AIcs), [SReview::Schedule::Multi](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3AMulti),
+[SReview::Schedule::Filtered](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3AFiltered)

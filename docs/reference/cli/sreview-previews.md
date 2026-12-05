@@ -32,6 +32,18 @@ or WebM container from the Matroska one.
     The directory in which to find the output of `sreview-cut`, and in
     which to write the previews
 
+- force\_preview\_transcode
+
+    If set to a true value, always transcode previews to the `vp8_lq` profile
+    even when the cut output is already HTML5-compatible.
+
+- extra\_profiles
+
+    Additional custom Media::Convert profiles available when resolving the
+    preview transcode profile.
+
 ## SEE ALSO
 
-`sreview-cut`, `sreview-transcode`, `sreview-skip`, `sreview-config`
+[sreview-cut](sreview-cut.md), [sreview-transcode](sreview-transcode.md), [sreview-skip](sreview-skip.md), [sreview-config](sreview-config.md),
+[Media::Convert::Asset](https://metacpan.org/pod/Media%3A%3AConvert%3A%3AAsset), [Media::Convert::Pipe](https://metacpan.org/pod/Media%3A%3AConvert%3A%3APipe),
+[SReview::Files::Factory](https://metacpan.org/pod/SReview%3A%3AFiles%3A%3AFactory)

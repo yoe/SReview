@@ -76,6 +76,25 @@ For more information, see [sreview-config](sreview-config.md)
     multiple instances of SReview to exist on the same host, sharing the
     same database if wanted.
 
+- dispatch\_require\_flags, dispatch\_ignore\_flags
+
+    Optional arrays of talk flags used to select which talks this dispatcher
+    handles. A talk must have all required flags and none of the ignored flags.
+
+    These options support targeted repairs of a subset of talks. Set
+    `dispatch_ignore_flags` in the normal dispatcher configuration to exclude
+    talks carrying a particular flag, then run a separate dispatcher with its own
+    configuration file and `dispatch_require_flags` set to that flag. The second
+    dispatcher handles only the affected talks, for example by running a
+    `fixuping` action or using `sreview-skip` strategically, without disturbing
+    normal processing of the rest of the system.
+
+- published\_headers, eventurl\_format
+
+    When both are configured, the dispatcher polls the published URL for talks
+    in the `publishing` and `removing` states and waits for the configured
+    HTTP status and headers before advancing them.
+
 - script\_output
 
     The location where stderr and stdout output should be written to. This

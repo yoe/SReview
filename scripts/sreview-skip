@@ -12,20 +12,45 @@ sreview-skip - skip a state in the SReview video review system
 
 =head1 SYNOPSIS
 
-sreview-skip B<id>
+sreview-skip I<TALKID>
 
 =head1 DESCRIPTION
 
-sreview-skip is used for skipping a state in the SReview video review
-system. It simply marks the given talk as "done" in the current state,
-and quits, relying on sreview-dispatch to move it to the next used
-state.
+C<sreview-skip> is used for skipping a state in the SReview video review
+system. It marks the given talk's progress as C<done> in the current state
+and exits, relying on L<sreview-dispatch> to move it to the next state.
 
-While this may seem quite useless, it can be useful if a number of talks
-need to be retranscoded, but their cuts have already been removed and
-you don't want to have to manually okay every one of them.
+This is useful when a state has no work to do for a deployment, for example
+when no notification action is configured.
 
-It can also be useful when no notification is to be used.
+Because the cutting state precedes transcoding, an already-approved cut would
+normally have to be opened and approved again after a re-cut. If that approval
+is redundant, configure C<sreview-skip> for the C<preview> state so the talk
+can proceed directly to transcoding.
+
+=head1 ARGUMENTS
+
+=over 4
+
+=item I<TALKID>
+
+Numeric database ID of the talk. Required.
+
+=back
+
+=head1 CONFIGURATION
+
+=over 4
+
+=item C<dbistring>
+
+Database connection string. Required.
+
+=back
+
+=head1 SEE ALSO
+
+L<sreview-dispatch>, L<sreview-config>
 
 =cut
 

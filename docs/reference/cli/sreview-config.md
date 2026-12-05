@@ -5,17 +5,21 @@ manage the SReview configuration
 
 ## SYNOPSIS
 
-sreview-config --help|--config-file=FILE|--action=ACTION|--set=KEY|VALUE
+sreview-config \[--help\] \[--config-file=FILE\] \[--action=ACTION\]
+    \[--set=KEY=VALUE\] \[--get=KEY\]
 
 ## DESCRIPTION
 
-sreview-config is used to manage the SReview configuration from the
-command line. It takes up to two options: the current configuration file
-to read defaults from, and the action to perform on that configuration
-file.
+`sreview-config` is used to manage the SReview configuration from the
+command line. It can select a configuration file, inspect individual values,
+override values, and perform an action on the configuration or database.
 
 It can be used on upgrade of SReview to a newer version, to initialize the
 configuration with working settings, or to initialize the database.
+
+Individual configuration values can also be supplied through JSON-encoded
+environment variables named `SREVIEW_`_NAME_; see
+["Configuration from the environment" in SReview::Config](https://metacpan.org/pod/SReview%3A%3AConfig#Configuration-from-the-environment).
 
 ## OPTIONS
 
@@ -72,4 +76,22 @@ options. It can also be used as a way to configure `sreview`.
 
 ### **--get**=KEY
 
-Get the value of KEY, in JSON format
+Get the value of KEY, in JSON format.
+
+## EXAMPLES
+
+Initialize or upgrade the database using the active configuration:
+
+    sreview-config --action=initdb
+
+Rewrite the configuration with new defaults and an explicit event:
+
+    sreview-config --set=event="My event" --action=update
+
+Read one configuration value as JSON:
+
+    sreview-config --get=inputglob
+
+## SEE ALSO
+
+[sreview-detect](sreview-detect.md), [sreview-import](sreview-import.md), [sreview-dispatch](sreview-dispatch.md), [sreview-web](https://salsa.debian.org/debconf-video-team/sreview/blob/main/scripts/sreview-web)

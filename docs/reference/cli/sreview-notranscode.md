@@ -9,7 +9,7 @@ sreview-notranscode TALKID
 
 ## DESCRIPTION
 
-`sreview-transcode` performs the following actions:
+`sreview-notranscode` performs the following actions:
 
 - Look up the talk with id TALKID in the database.
 - Copy the talk's "preview" video into the output directory under the correct
@@ -22,7 +22,7 @@ necessary.
 
 ## CONFIGURATION
 
-`sreview-transcode` considers the following configuration values:
+`sreview-notranscode` considers the following configuration values:
 
 - dbistring
 
@@ -66,6 +66,11 @@ necessary.
 
         The year in which this talk occurred
 
+- accessmethods
+
+    Selects the file access implementations for the input, intermediate, and
+    output collections.
+
 - preview\_exten
 
     The extension of the preview video, as well as the output video
@@ -73,5 +78,5 @@ necessary.
 ## SEE ALSO
 
 [sreview-cut](sreview-cut.md), [sreview-previews](sreview-previews.md), [sreview-skip](sreview-skip.md), [sreview-config](sreview-config.md),
-[Media::Convert::Asset::ProfileFactory](https://metacpan.org/pod/Media%3A%3AConvert%3A%3AAsset%3A%3AProfileFactory), [SReview::Talk](https://metacpan.org/pod/SReview%3A%3ATalk), [Mojo::Template](https://metacpan.org/pod/Mojo%3A%3ATemplate).
-[sreview-transcode](sreview-transcode.md)
+[sreview-inject](sreview-inject.md), [sreview-transcode](sreview-transcode.md), [SReview::Talk](https://metacpan.org/pod/SReview%3A%3ATalk),
+[SReview::Files::Factory](https://metacpan.org/pod/SReview%3A%3AFiles%3A%3AFactory)

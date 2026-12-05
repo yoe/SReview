@@ -21,3 +21,31 @@ The default event name is taken from the SReview configuration file (see
 
 The default action is to add a key; to remove one, either edit the file,
 or use the `--action=remove` (alias: `-a remove`) option.
+
+## OPTIONS
+
+- **--event**=_NAME_, **-e** _NAME_
+
+    Event whose input directory should be written through `rrsync`. Defaults
+    to the configured event.
+
+- **--action**=_ACTION_, **-a** _ACTION_
+
+    Either `add` or `remove`. Defaults to `add`.
+
+- **--file**=_FILE_, **-f** _FILE_
+
+    Public key file to add or remove. Required.
+
+- **--oknodo**, **-o**
+
+    When adding a key that already exists, exit successfully instead of
+    reporting an error.
+
+- **--help**
+
+    Display help and exit.
+
+## SEE ALSO
+
+[sreview-config](sreview-config.md), [SReview::Model::Event](https://metacpan.org/pod/SReview%3A%3AModel%3A%3AEvent)

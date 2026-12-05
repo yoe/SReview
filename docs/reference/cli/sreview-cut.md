@@ -19,8 +19,8 @@ video (with adjustments as specified by the reviewer, if any, applied).
 video into the pre and post videos.
 - Apply A/V sync correction values if any exist.
 - Perform audio normalization, if enabled in the configuration
-- Extract sample videos from all three channels into preview audio
-streams, if enabled in the configuration
+- Extract sample audio streams for the primary, backup, and combined channels
+into the intermediate collection
 - Move the talk to the next state.
 
 sreview-cut will only re-encode those parts of the original video that
@@ -45,6 +45,31 @@ production) and/or `sreview-previews` (for review previews)
 - dbistring
 
     The DBI string used to connect to the database.
+
+- normalizer
+
+    The implementation used to normalize audio. Can be `ffmpeg`, `bs1770gain`,
+    or `none` to disable normalization.
+
+- input\_profile
+
+    The Media::Convert profile used to decode the input videos. If unset, the
+    input video is used directly.
+
+- extra\_profiles
+
+    Additional custom Media::Convert profiles available when resolving
+    `input_profile`.
+
+- cut\_fixups
+
+    An array of command arrays to run after the main cut file has been written.
+    The main video filename is appended as the final argument to each command.
+
+- canonical\_duration
+
+    Optional duration passed to [Media::Convert::Asset](https://metacpan.org/pod/Media%3A%3AConvert%3A%3AAsset) when probing input
+    files.
 
 - audio\_multiplex\_mode
 

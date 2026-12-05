@@ -41,3 +41,29 @@ can contain the following keys:
     for the corresponding talk property. Once all these properties are
     processed, the talk's `serial` property will be incremented and the
     talk will be moved back to the `cutting` state.
+
+If the talk has the `manual_review` flag set, the script exits without
+running the detector or changing the talk.
+
+## CONFIGURATION
+
+- `autoreview_detect`
+
+    The command to run for the actual review. Required.
+
+- `dbistring`
+
+    Database connection string. Required.
+
+- `pubdir`
+
+    The intermediate collection containing the pre, main, and post videos.
+
+- `accessmethods`
+
+    Selects the file access implementation for the intermediate collection.
+
+## SEE ALSO
+
+[sreview-cut](sreview-cut.md), [sreview-previews](sreview-previews.md), [sreview-dispatch](sreview-dispatch.md), [sreview-config](sreview-config.md),
+[SReview::Talk](https://metacpan.org/pod/SReview%3A%3ATalk), [SReview::Files::Factory](https://metacpan.org/pod/SReview%3A%3AFiles%3A%3AFactory)

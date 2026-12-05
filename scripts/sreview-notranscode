@@ -40,7 +40,7 @@ sreview-notranscode TALKID
 
 =head1 DESCRIPTION
 
-C<sreview-transcode> performs the following actions:
+C<sreview-notranscode> performs the following actions:
 
 =over
 
@@ -62,7 +62,7 @@ necessary.
 
 =head1 CONFIGURATION
 
-C<sreview-transcode> considers the following configuration values:
+C<sreview-notranscode> considers the following configuration values:
 
 =over
 
@@ -147,6 +147,11 @@ foreach my $subdir(@{$config->get('output_subdirs')}) {
 }
 my $relprefix = join('/', @elems);
 
+=item accessmethods
+
+Selects the file access implementations for the input, intermediate, and
+output collections.
+
 =item preview_exten
 
 The extension of the preview video, as well as the output video
@@ -172,7 +177,7 @@ $dbh->prepare("UPDATE talks SET progress = 'done' WHERE id = ?")->execute($talki
 =head1 SEE ALSO
 
 L<sreview-cut>, L<sreview-previews>, L<sreview-skip>, L<sreview-config>,
-L<Media::Convert::Asset::ProfileFactory>, L<SReview::Talk>, L<Mojo::Template>.
-L<sreview-transcode>
+L<sreview-inject>, L<sreview-transcode>, L<SReview::Talk>,
+L<SReview::Files::Factory>
 
 =cut

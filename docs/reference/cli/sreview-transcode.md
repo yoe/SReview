@@ -16,15 +16,16 @@ sreview-transcode TALKID
 changes to it
 - If a postroll template is defined, create the postroll slide using the same
 process as for the preroll slide. If no postroll template is defined, use the
-statically configured preroll
+statically configured postroll PNG.
 - If an apology template is defined and the current talk has an apology
 note that is not zero length and not NULL, create the apology slide for
 this talk
 - Convert the preroll slide, postroll slide, and (if any) apology slide to
 a 5-second video with the same properties as the main raw video
-- For each of the configured profiles, do a two-pass transcode of the
-concatenated version of preroll, apology (if available), main, and
-postroll videos to a production video
+- For each of the configured profiles, transcode the concatenated version of
+preroll, apology (if available), main, and postroll videos to a production
+video. Multi-pass encoding is used where the profile enables it through
+`video_multi_profiles`.
 
 ## CONFIGURATION
 
@@ -105,7 +106,7 @@ postroll videos to a production video
 
 - apology\_template
 
-    The name of an SVG template to be used for the apology slide (shown
+    The name of an SVG or Synfig template to be used for the apology slide (shown
     right after the opening credits if an apology was entered). Only
     required if at least one talk has an apology entered.
 
@@ -119,6 +120,16 @@ postroll videos to a production video
 
     An array of profile names to be produced (see above for the details).
     Defaults to `webm`.
+
+- extra\_profiles
+
+    Additional custom Media::Convert profiles available when resolving
+    `input_profile` and `output_profiles`.
+
+- video\_multi\_profiles
+
+    A hash mapping profile names to whether multi-pass encoding should be used.
+    Profiles not listed default to multi-pass enabled.
 
 - embedded metadata
 

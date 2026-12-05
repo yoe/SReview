@@ -5,7 +5,7 @@ detect new files for SReview
 
 ## SYNOPSIS
 
-sreview-detect \[--verbose\] \[--day-finish\] \[--help\] \[--process-max=N\]
+sreview-detect \[--verbose\] \[--day-finished\] \[--help\] \[--process-max=N\]
 
 ## DESCRIPTION
 
@@ -29,7 +29,7 @@ Produce verbose output. Will log which files are being examined.
 Defaults to on if the environment variable `KUBERNETES_PORT` exists,
 off otherwise.
 
-### --day-finish
+### --day-finished
 
 Normally, `sreview-detect` migrates talks to the next state from
 `waiting_for_files` if there is enough content available to fill all
@@ -44,7 +44,7 @@ before the scheduled time for the talk has arrived, then SReview will
 never see enough content for the talk to be considered "complete", and
 that final talk will remain stuck in the `waiting_for_files` state.
 
-To remedy this, use the `--day-finish` flag. This will migrate all
+To remedy this, use the `--day-finished` flag. This will migrate all
 talks that are still in the `waiting_for_files` state, but for which at
 least _some_ content was found. This will correctly ignore talks that
 are scheduled for the next day, but will allow talks for which some
@@ -54,3 +54,37 @@ content was found to move to the cutting state.
 
 Set the maximum number of files that will be processed in a single run;
 0 means no limit. Defaults to 0.
+
+## CONFIGURATION
+
+- `dbistring`
+
+    Database connection string.
+
+- `inputglob`
+
+    Glob pattern for the input collection. Files are discovered through the
+    collection implementation configured in `accessmethods`.
+
+- `parse_re`
+
+    Regular expression used to extract the room, stream, date, and time from a
+    filename. Named captures are used.
+
+- `file_timezone`, `starttime_source`
+
+    Control how the recording start time is derived. `starttime_source` may be
+    `parse_re` or `attribute`.
+
+- `canonical_duration`
+
+    Optional duration passed to [Media::Convert::Asset](https://metacpan.org/pod/Media%3A%3AConvert%3A%3AAsset) when probing files.
+
+- `accessmethods`
+
+    Selects the file access implementation for the input collection.
+
+## SEE ALSO
+
+[sreview-import](sreview-import.md), [sreview-dispatch](sreview-dispatch.md), [sreview-config](sreview-config.md),
+[SReview::Files::Factory](https://metacpan.org/pod/SReview%3A%3AFiles%3A%3AFactory), [Media::Convert::Asset](https://metacpan.org/pod/Media%3A%3AConvert%3A%3AAsset)

@@ -106,3 +106,35 @@ processed, the talk's C<serial> property will be incremented and the
 talk will be moved back to the C<cutting> state.
 
 =back
+
+If the talk has the C<manual_review> flag set, the script exits without
+running the detector or changing the talk.
+
+=head1 CONFIGURATION
+
+=over 4
+
+=item C<autoreview_detect>
+
+The command to run for the actual review. Required.
+
+=item C<dbistring>
+
+Database connection string. Required.
+
+=item C<pubdir>
+
+The intermediate collection containing the pre, main, and post videos.
+
+=item C<accessmethods>
+
+Selects the file access implementation for the intermediate collection.
+
+=back
+
+=head1 SEE ALSO
+
+L<sreview-cut>, L<sreview-previews>, L<sreview-dispatch>, L<sreview-config>,
+L<SReview::Talk>, L<SReview::Files::Factory>
+
+=cut
