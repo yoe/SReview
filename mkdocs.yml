@@ -62,6 +62,7 @@ nav:
       - Overview: tutorial/index.md
       - 1. What is SReview?: tutorial/01-what-is-sreview.md
       - 2. Set up a lab: tutorial/02-lab-setup.md
+      - 3. Create an event, room, and admin user: tutorial/03-config-event-admin.md
   - Reference:
       - Overview: reference/index.md
       - Configuration reference: reference/configuration/all-options.md

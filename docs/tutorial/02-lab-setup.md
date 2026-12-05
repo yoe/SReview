@@ -297,10 +297,11 @@ problems.
 
 ## Next
 
-The next chapter creates an event, room, and administrator in the running
-lab. Until it is published, the [Docker
-quickstart](../quickstart/docker.md) imports a sample event and talk and
-shows the next pipeline step.
+[Chapter 3: Create an event, room, and admin
+user](03-config-event-admin.md) imports the sample event and creates an
+administrator in the running lab. The [Docker
+quickstart](../quickstart/docker.md) shows the same import step if you want
+to run it outside the tutorial.
 
 Keep the stack running for the next chapter. If you stop it, start it again
 with `docker compose up -d`; the lab files and database volume remain.
