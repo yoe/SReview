@@ -1,7 +1,83 @@
 # Tutorial
 
-**Audience:** speakers, event organisers, volunteer reviewers, and system administrators.
+**Audience:** speakers, event organisers, volunteer reviewers, and system
+administrators. The tutorial assumes no prior SReview knowledge.
 
-This section is the sequential learning path. It will start with no assumed SReview knowledge and walk through the complete pipeline: schedule import, recordings, detection, cutting, previews, review, transcoding, publishing, and administration.
+This is the sequential learning path. It explains the SReview pipeline
+from a schedule and raw recordings through review to published output, and
+then shows how to operate and adapt an installation. Read the chapters in
+order; later chapters assume the vocabulary and the lab from earlier ones.
 
-The tutorial is not written yet. For now, the existing [documentation home](../index.md) and [components overview](../components.md) remain the best introduction.
+The [Docker quickstart](../quickstart/index.md) is the short path. Use the
+tutorial when you want to understand what the quickstart did and why.
+
+## The running example
+
+The tutorial follows one small conference:
+
+- **Otto**, an event organiser, owns the event, schedule, rooms, and review
+  queue.
+- **Anne**, a system administrator, runs the installation, storage, and
+  backups.
+- **Sammy**, a speaker, reviews Sammy's own talk.
+- **Vera**, a volunteer reviewer, reviews talks assigned to them.
+
+The tested lab uses the event name `testevent` and starts with one room and
+one talk, **A quickstart talk**. Later chapters add a second room, more
+talks, a delayed recording, and a recording with a problem to correct.
+
+Using one event and one set of names keeps the examples consistent. The
+sample data is synthetic; do not use real conference media for the
+exercises.
+
+## Prerequisites
+
+- A Linux shell and a web browser.
+- Docker with Compose and `ffmpeg` for the quickstart lab, or an existing
+  disposable SReview test instance.
+- About ten minutes for chapter 1. The hands-on chapters take longer; work
+  through them at your own pace.
+
+The lab is disposable. The quickstart's `reset.sh` removes its Docker
+database volume and lab directory, so do not keep anything important there.
+
+## How to use this tutorial
+
+1. Read the chapter's goal and concepts before running anything.
+2. Run the commands in the order shown.
+3. Compare your result with the chapter's **Expected result**.
+4. Use the **Checkpoint** to confirm that the chapter worked.
+5. Keep the same event, room, and talk names; later chapters assume them.
+
+Commands are shown in fenced blocks. A command that needs a value you must
+choose uses angle brackets, such as `<nonce>`. The quickstart lab paths are
+under `docs/examples/quickstart/quickstart-lab/`.
+
+## Chapter plan
+
+| Chapter | Title | Status |
+|---|---|---|
+| 1 | [What is SReview?](01-what-is-sreview.md) | Available |
+| 2 | Set up a lab | Planned |
+| 3 | Create an event, room, and admin user | Planned |
+| 4 | Import a schedule | Planned |
+| 5 | Add recordings and run detection | Planned |
+| 6 | Cutting and previews | Planned |
+| 7 | Reviewing a talk in the web interface | Planned |
+| 8 | Transcoding and publishing | Planned |
+| 9 | Administration | Planned |
+| 10 | Running the system | Planned |
+| 11 | Adapting to a real event | Planned |
+
+Only chapter 1 is published at the moment. The remaining chapters will be
+added as they are written and executed against the lab.
+
+## Where to go next
+
+- [Chapter 1: What is SReview?](01-what-is-sreview.md)
+- [Docker quickstart](../quickstart/docker.md), if you want to run the
+  pipeline now.
+- [Reference](../reference/index.md), for lookup material.
+- [How-to guides](../how-to/index.md), for task-oriented recipes once they
+  are published.
+- [Developer manual](../developer/index.md), for internals and APIs.

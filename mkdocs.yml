@@ -58,7 +58,9 @@ nav:
       - Overview: quickstart/index.md
       - Docker quickstart: quickstart/docker.md
       - Cheat sheet: quickstart/cheat-sheet.md
-  - Tutorial: tutorial/index.md
+  - Tutorial:
+      - Overview: tutorial/index.md
+      - 1. What is SReview?: tutorial/01-what-is-sreview.md
   - Reference:
       - Overview: reference/index.md
       - Configuration reference: reference/configuration/all-options.md
