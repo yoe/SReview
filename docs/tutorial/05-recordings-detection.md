@@ -305,9 +305,10 @@ the talk's active stream.
 
 ## Next
 
-Chapter 6 runs the dispatcher, cuts the two ready talks, and generates their
-previews. The late second talk stays waiting; the later chapters use it for
-troubleshooting. The [quickstart](../quickstart/docker.md) shows the
-dispatcher command if you want to run it before the chapter is published.
+[Chapter 6: Cutting and previews](06-cutting-previews.md) runs the
+dispatcher, cuts the two ready talks, and generates their previews. The late
+second talk stays waiting; the later chapters use it for troubleshooting.
+The [quickstart](../quickstart/docker.md) shows the dispatcher command if
+you want to run it outside the tutorial.
 
 Keep the lab, the imported schedule, and the raw files for the next chapter.

@@ -65,6 +65,7 @@ nav:
       - 3. Create an event, room, and admin user: tutorial/03-config-event-admin.md
       - 4. Import a schedule: tutorial/04-import-schedule.md
       - 5. Add recordings and run detection: tutorial/05-recordings-detection.md
+      - 6. Cutting and previews: tutorial/06-cutting-previews.md
   - Reference:
       - Overview: reference/index.md
       - Configuration reference: reference/configuration/all-options.md
