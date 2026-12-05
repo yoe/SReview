@@ -38,8 +38,9 @@ exercises.
 - About ten minutes for chapter 1. Chapter 2 takes longer because it builds
   and starts the lab. Chapter 3 is short once the lab is running. Chapter 4
   is mostly reading and one import. Chapter 5 adds recordings and runs
-  detection. Chapter 6 runs the dispatcher and produces previews. Work
-  through the hands-on chapters at your own pace.
+  detection. Chapter 6 runs the dispatcher and produces previews. Chapter 7
+  reviews and approves a talk. Work through the hands-on chapters at your own
+  pace.
 
 The lab is disposable. The quickstart's `reset.sh` removes its Docker
 database volume and lab directory, so do not keep anything important there.
@@ -66,13 +67,13 @@ under `docs/examples/quickstart/quickstart-lab/`.
 | 4 | [Import a schedule](04-import-schedule.md) | Available |
 | 5 | [Add recordings and run detection](05-recordings-detection.md) | Available |
 | 6 | [Cutting and previews](06-cutting-previews.md) | Available |
-| 7 | Reviewing a talk in the web interface | Planned |
+| 7 | [Reviewing a talk in the web interface](07-review-web-ui.md) | Available |
 | 8 | Transcoding and publishing | Planned |
 | 9 | Administration | Planned |
 | 10 | Running the system | Planned |
 | 11 | Adapting to a real event | Planned |
 
-Chapters 1 through 6 are published at the moment. The remaining chapters
+Chapters 1 through 7 are published at the moment. The remaining chapters
 will be added as they are written and executed against the lab.
 
 ## Where to go next
@@ -83,6 +84,7 @@ will be added as they are written and executed against the lab.
 - [Chapter 4: Import a schedule](04-import-schedule.md)
 - [Chapter 5: Add recordings and run detection](05-recordings-detection.md)
 - [Chapter 6: Cutting and previews](06-cutting-previews.md)
+- [Chapter 7: Reviewing a talk in the web interface](07-review-web-ui.md)
 - [Docker quickstart](../quickstart/docker.md), if you want to run the
   pipeline now.
 - [Reference](../reference/index.md), for lookup material.

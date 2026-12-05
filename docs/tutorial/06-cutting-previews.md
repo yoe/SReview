@@ -214,10 +214,11 @@ the available material should be processed.
 
 ## Next
 
-Chapter 7 reviews the two previews, applies corrections if needed, and
-approves them for transcoding. The [quickstart](../quickstart/docker.md)
-shows the dispatcher and review commands if you want to run them outside the
-tutorial.
+[Chapter 7: Reviewing a talk in the web interface](07-review-web-ui.md)
+reviews the quickstart preview, applies the required correction round, and
+approves it for transcoding. The workshop can be reviewed the same way. The
+[quickstart](../quickstart/docker.md) shows the dispatcher and review
+commands if you want to run them outside the tutorial.
 
 Keep the lab, the intermediate files, and the review pages for the next
 chapter.
