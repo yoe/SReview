@@ -150,4 +150,4 @@ It can:
    recommended. Instead, you should set environment variables to
    override single options if you need to do this.
 
-For more details, see the L<sreview-config> manual page.
+For more details, see the [`sreview-config`](reference/cli/sreview-config.md) manual page.
