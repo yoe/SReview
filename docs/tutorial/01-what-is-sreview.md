@@ -61,8 +61,7 @@ then extends it to a small conference.
 | **Speaker** | A person attached to a talk. Speakers can receive review notifications. |
 | **Schedule** | The upstream source of talk times and metadata. It is imported into the database. |
 | **Talk** | A scheduled item: title, description, room, start, end, and speakers. |
-| **Recording** | One media file produced by a recording system. A file can cover several talks. |
-| **Raw file** | The database record for a recording, including its filename, room, and start and end time. |
+| **Raw file (recording)** | An unprocessed media file in the input collection. One raw file can cover several talks. The `raw_files` table stores its database record. |
 | **Collection** | A storage location. SReview uses an input collection, an intermediate collection, and an output collection. |
 | **Cut** | The extraction of a talk from the raw recording into a main fragment, plus pre- and post-context fragments. |
 | **Preview** | An HTML5-compatible version of the cut that a reviewer can play in a browser. |
@@ -74,18 +73,23 @@ then extends it to a small conference.
 | **Nonce** | The random identifier in a review URL. It lets a reviewer open one talk without an account. |
 | **Slug** | The stable filename stem used for a talk's output. |
 
+Despite the name, a **nonce** here is not a cryptographic nonce. It is a
+stable random identifier in a talk's review URL, not a value that is used
+exactly once.
+
 Rooms and tracks are independent: a talk has a room and may have a track,
 but there is no necessary mapping between them. SReview can assign
 reviewers by track, by room, by speaker, or by a combination, depending on
 the event.
 
-A **talk** is the scheduled thing. A **recording** is the media file. A
-**raw file** is the database row that connects the recording to a room and
-a time range. `sreview-detect` creates raw files; `sreview-cut` reads them
-and produces the cut.
+A **talk** is the scheduled thing. A **raw file** (or recording) is the
+unprocessed media file in the input collection; one raw file can cover
+several talks. The `raw_files` table stores its filename, room, time range,
+and stream. `sreview-detect` creates the table records; `sreview-cut` reads
+them and produces the cut.
 
 A **collection** is where files live, not a file itself. The input
-collection is where recordings arrive. The intermediate collection holds
+collection is where raw files arrive. The intermediate collection holds
 the cut fragments and previews. The output collection holds the published
 files. The quickstart lab maps these to `quickstart-lab/incoming/`,
 `quickstart-lab/public/`, and `quickstart-lab/output/`.
@@ -97,7 +101,7 @@ flowchart LR
     schedule[Schedule] --> import[sreview-import]
     import --> db[(PostgreSQL)]
 
-    recordings[Raw recordings] --> detect[sreview-detect]
+    recordings[Raw files] --> detect[sreview-detect]
     detect --> db
 
     db --> dispatch[sreview-dispatch]
@@ -132,12 +136,13 @@ detection will associate the wrong file or no file at all.
 
 ### Detect
 
-`sreview-detect` scans the input collection, probes each recording for its
-length, parses the filename into a room and a start time, and stores a raw
-file record. It then compares raw-file time ranges with talk time ranges.
+`sreview-detect` scans the input collection, probes each raw file for its
+length, parses the filename into a room and a start time, and stores its
+metadata in the `raw_files` table. It then compares the raw file's time
+range with talk time ranges.
 
-A talk does not move forward until enough recording time covers its
-scheduled window. If a talk is scheduled outside the recording, it stays in
+A talk does not move forward until enough raw-file time covers its scheduled
+window. If a talk is scheduled outside the raw file's time range, it stays in
 `waiting_for_files`.
 
 ### Cut
@@ -191,7 +196,7 @@ SReview has a small number of moving parts:
 
 | Component | Role |
 |---|---|
-| **PostgreSQL database** | The coordination point. It stores events, rooms, tracks, speakers, talks, raw files, corrections, users, state, and progress. |
+| **PostgreSQL database** | The coordination point. It stores events, rooms, tracks, speakers, talks, raw-file metadata, corrections, users, state, and progress. |
 | **Web interface** | A Mojolicious application for human review, administration, and the released metadata endpoint. |
 | **Backend scripts** | `sreview-import`, `sreview-detect`, `sreview-cut`, `sreview-previews`, `sreview-transcode`, `sreview-upload`, and the other per-state tools. |
 | **Dispatcher** | `sreview-dispatch` watches the database and starts the script for the current state. It can use a Distributed Resource Manager (DRM), or run jobs directly as the quickstart does. |
@@ -232,9 +237,9 @@ Otto's event has:
 
 Without running any commands, write down:
 
-1. Which SReview input is the schedule, and which input is the recordings.
+1. Which SReview input is the schedule, and which input is the raw files.
 2. Which component turns the filename into a room and a start time.
-3. Why the late talk may still be found, and why the missing recording's
+3. Why the late talk may still be found, and why the missing raw file's
    talk stays waiting.
 4. What a reviewer might correct for the late talk.
 5. What the output collection contains after a successful transcode.
@@ -246,7 +251,8 @@ each item to the component that handles it.
 
 You can explain, in your own words:
 
-- the difference between a talk, a recording, and a raw file;
+- the difference between a talk and a raw file (recording), and what the
+  `raw_files` table stores;
 - why the database is the coordination point;
 - what `sreview-detect`, `sreview-cut`, and `sreview-previews` each produce;
 - the difference between a talk state and job progress;

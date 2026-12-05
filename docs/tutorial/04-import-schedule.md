@@ -322,8 +322,9 @@ slug) when editing titles. The old talk is ignored if it was still waiting.
 
 ## Next
 
-Chapter 5 adds recordings for the new talks and runs `sreview-detect`. The
+[Chapter 5: Add recordings and run detection](05-recordings-detection.md)
+adds recordings for the new talks and runs `sreview-detect`. The
 [quickstart](../quickstart/docker.md) shows the detect command if you want to
-run it before the chapter is published.
+run it outside the tutorial.
 
 Keep the lab and the imported schedule for the next chapter.
