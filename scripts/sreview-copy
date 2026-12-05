@@ -8,6 +8,145 @@ use SReview::Files::Factory;
 use Getopt::Long;
 use File::Copy;
 
+=head1 NAME
+
+sreview-copy - copy or move a file between SReview file collections
+
+=head1 SYNOPSIS
+
+sreview-copy --inputcollection=I<COLLECTION> --outputcollection=I<COLLECTION> --filename=I<FILE> [--targetname=I<FILE>] [--move]
+
+sreview-copy -i I<COLLECTION> -o I<COLLECTION> -f I<FILE> [-t I<FILE>] [-m]
+
+=head1 DESCRIPTION
+
+C<sreview-copy> copies one file from an input collection to an output
+collection. Collections are accessed through the C<SReview::Files> API, so
+the source and destination may use different storage backends. If necessary,
+the source is downloaded to a local temporary file and the destination is
+uploaded after it has been copied.
+
+Filenames are relative to the root of their collection. By default, the file
+keeps the same relative name in the output collection; use C<--targetname> to
+choose a different name. The destination is created or overwritten.
+
+This command only copies file data. It does not consult or update the SReview
+database.
+
+=head1 OPTIONS
+
+=over 4
+
+=item B<--inputcollection>=I<COLLECTION>, B<-i> I<COLLECTION>
+
+Read the source file from I<COLLECTION>. Required.
+
+=item B<--outputcollection>=I<COLLECTION>, B<-o> I<COLLECTION>
+
+Write the destination file to I<COLLECTION>. Required.
+
+=item B<--filename>=I<FILE>, B<-f> I<FILE>
+
+Copy I<FILE>, specified by its full relative path inside the input
+collection. Required.
+
+=item B<--targetname>=I<FILE>, B<-t> I<FILE>
+
+Store the destination as I<FILE>, specified by its full relative path inside
+the output collection. Defaults to the value of C<--filename>.
+
+=item B<--move>, B<-m>
+
+Delete the source file after the copy and store operations, making this a
+move rather than a copy. Without this option, the source is retained.
+
+=back
+
+=head1 COLLECTIONS
+
+The following collection names have special meanings:
+
+=over 4
+
+=item C<input>
+
+The collection containing raw input files. Its location is configured by
+C<inputglob>, and its access method by the C<input> entry in
+C<accessmethods>.
+
+=item C<pub>
+
+The collection containing files served by the review web interface. This is
+an alias for the C<intermediate> collection; its location is configured by
+C<pubdir>, and its access method by the C<intermediate> entry in
+C<accessmethods>.
+
+=item C<output>
+
+The collection containing finalized output files. Its location is configured
+by C<outputdir>, and its access method by the C<output> entry in
+C<accessmethods>.
+
+=back
+
+Any other name is looked up as a key in the C<extra_collections> configuration
+hash. The corresponding value provides the collection's base URL, and an entry
+with the same name must exist in C<accessmethods>.
+
+=head1 CONFIGURATION
+
+C<sreview-copy> uses the standard SReview configuration and considers the
+following settings:
+
+=over 4
+
+=item C<accessmethods>
+
+A hash mapping collection names to C<SReview::Files> access implementations.
+An entry is required for each collection used by the command. Remember that
+C<pub> uses the C<intermediate> entry.
+
+=item C<inputglob>
+
+The filename glob that defines the location of the C<input> collection.
+
+=item C<pubdir>
+
+The base directory or URL of the C<pub> (C<intermediate>) collection.
+
+=item C<outputdir>
+
+The base directory or URL of the C<output> collection.
+
+=item C<extra_collections>
+
+A hash mapping additional collection names to their base directories or URLs.
+This is required when using a collection name other than C<input>, C<pub>, or
+C<output>.
+
+=back
+
+=head1 EXAMPLES
+
+Copy a finalized file to an additional collection named C<publish>, retaining
+its relative name:
+
+  sreview-copy -i output -o publish -f event/room/2026-12-04/talk.webm
+
+Move a file from C<input> to C<pub>, renaming it in the process:
+
+  sreview-copy -i input -o pub -f room/2026-12-04/10:00:00.mp4 -t talk/main.mp4 --move
+
+The C<publish> collection in the first example must be defined in both
+C<extra_collections> and C<accessmethods>.
+
+=head1 SEE ALSO
+
+L<sreview-config>, L<SReview::Files::Factory>,
+L<SReview::Files::Collection::Base>, L<SReview::Files::Access::Base>
+
+=cut
+
 my $config = SReview::Config::Common::setup;
 
 sub get_collection($) {
