@@ -9,6 +9,7 @@ exclude_docs: |
   Makefile
   requirements-docs.txt
   tools/
+  examples/
 
 repo_url: https://salsa.debian.org/debconf-video-team/sreview
 repo_name: debconf-video-team/sreview
@@ -53,7 +54,10 @@ plugins:
 
 nav:
   - Home: index.md
-  - TL;DR: quickstart/index.md
+  - TL;DR:
+      - Overview: quickstart/index.md
+      - Docker quickstart: quickstart/docker.md
+      - Cheat sheet: quickstart/cheat-sheet.md
   - Tutorial: tutorial/index.md
   - Reference:
       - Overview: reference/index.md

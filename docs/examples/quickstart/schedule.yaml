@@ -1,0 +1,20 @@
+---
+# A one-talk schedule for the SReview quickstart.
+#
+# The event name must match the "event" configuration value. The room name
+# must match the directory name used by the synthetic recording.
+name: testevent
+talks:
+  - title: A quickstart talk
+    slug: quickstart-talk
+    id: quickstart-talk
+    starttime: 2026-06-01 13:00
+    length_minutes: 1
+    room:
+      name: main
+      altname: main
+      outputname: main
+    description: A short synthetic talk for the SReview quickstart.
+    speakers:
+      - name: Sammy Speaker
+        email: sammy@example.com
