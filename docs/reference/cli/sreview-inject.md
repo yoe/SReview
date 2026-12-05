@@ -97,5 +97,5 @@ following values are particularly relevant:
 
 ## SEE ALSO
 
-[sreview-inject-job](https://salsa.debian.org/debconf-video-team/sreview/blob/main/scripts/sreview-inject-job), [sreview-cut](sreview-cut.md), [sreview-config](sreview-config.md),
+[sreview-inject-job](sreview-inject-job.md), [sreview-cut](sreview-cut.md), [sreview-config](sreview-config.md),
 [Media::Convert::Asset](https://metacpan.org/pod/Media%3A%3AConvert%3A%3AAsset), [Media::Convert::Asset::ProfileFactory](https://metacpan.org/pod/Media%3A%3AConvert%3A%3AAsset%3A%3AProfileFactory)

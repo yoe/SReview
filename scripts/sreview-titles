@@ -9,6 +9,86 @@ use SReview::Config::Common;
 use SReview::Files::Factory;
 use DBI;
 
+=head1 NAME
+
+sreview-titles - regenerate credit images for all talks in an event
+
+=head1 SYNOPSIS
+
+sreview-titles
+
+=head1 DESCRIPTION
+
+C<sreview-titles> generates the pre-roll, post-roll, and apology credit
+images for every talk in the configured event. It processes the configured
+SVG templates through L<SReview::Template::SVG> and writes F<pre.png>,
+F<post.png>, and F<sorry.png> into the talk's intermediate directory, using
+the L<SReview::Talk/relative_name> path as the other SReview files.
+
+The template processor expands Mojo::Template expressions and the legacy
+C<@...@> replacements, writes a temporary SVG below C<workdir>, and invokes
+Inkscape to produce the PNG. The available replacements are documented in
+L<SReview::Template::SVG/TEMPLATE TAGS> and include C<@TITLE@>, C<@SPEAKERS@>,
+C<@ROOM@>, C<@DATE@>, C<@SUBTITLE@>, and C<@APOLOGY@>, all taken from the
+L<SReview::Talk> object.
+
+The command is useful after changing a credit template without wanting to
+re-cut or transcode every talk. It does not update talk state or progress.
+
+Only templates that are local files are processed. A template that is unset
+or points to a non-file is skipped.
+
+=head1 CONFIGURATION
+
+=over 4
+
+=item C<dbistring>
+
+Database connection string. Required.
+
+=item C<event>
+
+Name of the event whose talks should be processed. Required.
+
+=item C<pubdir>
+
+Intermediate collection into which the generated images are written.
+
+=item C<preroll_template>, C<postroll_template>, C<apology_template>
+
+SVG templates to render. A template is skipped if it is not a local file.
+
+=item C<workdir>
+
+Parent directory for the temporary directory used while rendering.
+
+=item C<command_tune>
+
+Optional compatibility settings for the Inkscape command used to render
+the SVG.
+
+=back
+
+=head1 EXAMPLES
+
+Regenerate all credit images for the configured event:
+
+  sreview-titles
+
+Typical configuration:
+
+  $preroll_template = '/etc/sreview/preroll.svg';
+  $postroll_template = '/etc/sreview/postroll.svg';
+  $apology_template = '/etc/sreview/apology.svg';
+
+=head1 SEE ALSO
+
+L<sreview-transcode>, L<SReview::Template>,
+L<SReview::Template::SVG>, L<SReview::Talk>,
+L<SReview::Config::Common>
+
+=cut
+
 my $config = SReview::Config::Common::setup();
 
 my $dbh = DBI->connect($config->get("dbistring"));

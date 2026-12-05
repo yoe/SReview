@@ -11,7 +11,7 @@ find(
 	{
 		wanted => sub {
 			return unless -f $_;
-			return unless /\.pm\z/ || m{/scripts/sreview-[^/]+\z};
+			return unless /\.pm\z/ || m{(?:^|/)scripts/sreview-[^/]+\z};
 			push @files, $File::Find::name;
 		},
 		no_chdir => 1,

@@ -62,17 +62,23 @@ nav:
           - Overview: reference/cli/index.md
           - sreview-autoreview: reference/cli/sreview-autoreview.md
           - sreview-config: reference/cli/sreview-config.md
+          - sreview-copy: reference/cli/sreview-copy.md
           - sreview-cut: reference/cli/sreview-cut.md
           - sreview-detect: reference/cli/sreview-detect.md
           - sreview-dispatch: reference/cli/sreview-dispatch.md
           - sreview-import: reference/cli/sreview-import.md
           - sreview-inject: reference/cli/sreview-inject.md
+          - sreview-inject-job: reference/cli/sreview-inject-job.md
           - sreview-keys: reference/cli/sreview-keys.md
+          - sreview-notify: reference/cli/sreview-notify.md
           - sreview-notranscode: reference/cli/sreview-notranscode.md
           - sreview-previews: reference/cli/sreview-previews.md
+          - sreview-reply: reference/cli/sreview-reply.md
           - sreview-skip: reference/cli/sreview-skip.md
+          - sreview-titles: reference/cli/sreview-titles.md
           - sreview-transcode: reference/cli/sreview-transcode.md
           - sreview-transcribe: reference/cli/sreview-transcribe.md
+          - sreview-upload: reference/cli/sreview-upload.md
           - sreview-user: reference/cli/sreview-user.md
   - How-to guides: how-to/index.md
   - Developer manual: developer/index.md

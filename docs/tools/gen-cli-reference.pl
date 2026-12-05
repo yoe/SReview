@@ -80,7 +80,7 @@ foreach my $entry(@documented) {
 	my $description = escape_markdown($entry->{description});
 	$index .= "| [`$entry->{script}`]($entry->{script}.md) | $description |\n";
 }
-$index .= "\nSome scripts are not listed yet because their POD documentation is incomplete. They are reported by the generator.\n";
+
 
 open(my $index_out, '>', "$output_dir/index.md") or die "Could not open $output_dir/index.md: $!";
 print $index_out $index;

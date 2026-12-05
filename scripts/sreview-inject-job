@@ -9,6 +9,104 @@ use SReview::Files::Factory;
 use DBI;
 use File::Basename;
 
+=head1 NAME
+
+sreview-inject-job - run sreview-inject for a queued injection job
+
+=head1 SYNOPSIS
+
+sreview-inject-job I<TALKID>
+
+=head1 DESCRIPTION
+
+C<sreview-inject-job> is an internal helper for talks whose active stream
+is C<injected>. It is normally invoked by the dispatcher while a talk is in
+the C<injecting> state.
+
+The command locates the uploaded file for the talk in the configured
+injection collection. It queries the C<raw_files> table (see L<SReview::Db>)
+for the talk's room and active stream, matching a filename that contains the
+talk's relative directory. The relative directory is derived by
+L<SReview::Talk/relative_name> from the talk nonce and correction serial. It
+then invokes L<sreview-inject> with C<--talkid> and C<--input>.
+
+If the talk's C<keep_audio> flag is false or unset, the command also passes
+C<--audionormal>. If the flag is true, the uploaded audio is preserved. See
+L<SReview::Talk/flags> for the flag accessors.
+
+The command does not update the talk state itself; L<sreview-inject>
+performs the state and progress updates for the injection.
+
+=head1 ARGUMENTS
+
+=over 4
+
+=item I<TALKID>
+
+Numeric database ID of the talk to inject. Required.
+
+=back
+
+=head1 COLLECTIONS
+
+The uploaded file is read from the collection named by C<inject_collection>:
+
+=over 4
+
+=item C<input>
+
+The configured raw input collection, located through C<inputglob>.
+
+=item C<pub>
+
+The intermediate collection, located through C<pubdir>.
+
+=item any other name
+
+A collection defined in C<extra_collections>, with its access method in
+C<accessmethods>.
+
+=back
+
+=head1 CONFIGURATION
+
+=over 4
+
+=item C<dbistring>
+
+Database connection string. Required.
+
+=item C<inject_collection>
+
+Collection containing the uploaded file. Defaults to C<input>.
+
+=item C<inputglob>, C<pubdir>, C<extra_collections>
+
+Used to construct the injection collection.
+
+=item C<accessmethods>
+
+Selects the file access implementation for the collection.
+
+=back
+
+=head1 EXAMPLES
+
+Run the injection job for talk 42, which must be in the C<injecting> state:
+
+  sreview-inject-job 42
+
+A typical dispatcher state action for injection is:
+
+  sreview-inject-job <%== $talkid %>
+
+=head1 SEE ALSO
+
+L<sreview-inject>, L<sreview-dispatch>, L<SReview::Talk>,
+L<SReview::Files::Factory>, L<SReview::Db>
+
+=cut
+
 my $talkid = shift;
 my $config = SReview::Config::Common::setup();
 my $talk = SReview::Talk->new(talkid => $talkid);
