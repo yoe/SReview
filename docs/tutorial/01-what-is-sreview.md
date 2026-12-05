@@ -281,7 +281,7 @@ terms are still unclear:
 
 ## Next
 
-Chapter 2 sets up the lab that the hands-on chapters use. Until that
-chapter is published, the [Docker quickstart](../quickstart/docker.md) is
-the tested way to run the pipeline; come back here afterwards to connect
-the commands to the concepts.
+[Chapter 2: Set up a lab](02-lab-setup.md) creates the lab that the
+hands-on chapters use. The [Docker quickstart](../quickstart/docker.md) is
+the same tested environment; use it if you want to run the pipeline before
+continuing.

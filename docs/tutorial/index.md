@@ -35,8 +35,8 @@ exercises.
 - A Linux shell and a web browser.
 - Docker with Compose and `ffmpeg` for the quickstart lab, or an existing
   disposable SReview test instance.
-- About ten minutes for chapter 1. The hands-on chapters take longer; work
-  through them at your own pace.
+- About ten minutes for chapter 1. Chapter 2 takes longer because it builds
+  and starts the lab; work through the hands-on chapters at your own pace.
 
 The lab is disposable. The quickstart's `reset.sh` removes its Docker
 database volume and lab directory, so do not keep anything important there.
@@ -58,7 +58,7 @@ under `docs/examples/quickstart/quickstart-lab/`.
 | Chapter | Title | Status |
 |---|---|---|
 | 1 | [What is SReview?](01-what-is-sreview.md) | Available |
-| 2 | Set up a lab | Planned |
+| 2 | [Set up a lab](02-lab-setup.md) | Available |
 | 3 | Create an event, room, and admin user | Planned |
 | 4 | Import a schedule | Planned |
 | 5 | Add recordings and run detection | Planned |
@@ -69,12 +69,13 @@ under `docs/examples/quickstart/quickstart-lab/`.
 | 10 | Running the system | Planned |
 | 11 | Adapting to a real event | Planned |
 
-Only chapter 1 is published at the moment. The remaining chapters will be
-added as they are written and executed against the lab.
+Chapters 1 and 2 are published at the moment. The remaining chapters will
+be added as they are written and executed against the lab.
 
 ## Where to go next
 
 - [Chapter 1: What is SReview?](01-what-is-sreview.md)
+- [Chapter 2: Set up a lab](02-lab-setup.md)
 - [Docker quickstart](../quickstart/docker.md), if you want to run the
   pipeline now.
 - [Reference](../reference/index.md), for lookup material.
