@@ -40,8 +40,9 @@ exercises.
   is mostly reading and one import. Chapter 5 adds recordings and runs
   detection. Chapter 6 runs the dispatcher and produces previews. Chapter 7
   reviews and approves a talk. Chapter 8 inspects the final output and the
-  publishing options. Chapter 9 covers administration. Work through the
-  hands-on chapters at your own pace.
+  publishing options. Chapter 9 covers administration. Chapter 10 keeps the
+  system running, backs it up, and upgrades it. Work through the hands-on
+  chapters at your own pace.
 
 The lab is disposable. The quickstart's `reset.sh` removes its Docker
 database volume and lab directory, so do not keep anything important there.
@@ -71,11 +72,11 @@ under `docs/examples/quickstart/quickstart-lab/`.
 | 7 | [Reviewing a talk in the web interface](07-review-web-ui.md) | Available |
 | 8 | [Transcoding and publishing](08-transcoding-publishing.md) | Available |
 | 9 | [Administration](09-administration.md) | Available |
-| 10 | Running the system | Planned |
+| 10 | [Running the system](10-running-the-system.md) | Available |
 | 11 | Adapting to a real event | Planned |
 
-Chapters 1 through 9 are published at the moment. The remaining chapters
-will be added as they are written and executed against the lab.
+Chapters 1 through 10 are published at the moment. The remaining chapter
+will be added as it is written and executed against the lab.
 
 ## Where to go next
 
@@ -88,6 +89,7 @@ will be added as they are written and executed against the lab.
 - [Chapter 7: Reviewing a talk in the web interface](07-review-web-ui.md)
 - [Chapter 8: Transcoding and publishing](08-transcoding-publishing.md)
 - [Chapter 9: Administration](09-administration.md)
+- [Chapter 10: Running the system](10-running-the-system.md)
 - [Docker quickstart](../quickstart/docker.md), if you want to run the
   pipeline now.
 - [Reference](../reference/index.md), for lookup material.
