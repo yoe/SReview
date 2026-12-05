@@ -218,8 +218,8 @@ Vera has `isadmin = f` and `isvolunteer = t`.
 
 - **Administrator** (`isadmin`): can review any talk and manage users.
   Created with `sreview-user -d` or the user management form.
-- **Volunteer** (`isvolunteer`): uses the volunteer list and reviews talks
-  assigned to their room. Created through the same user management form.
+- **Volunteer** (`isvolunteer`): can review a set of talks assigned to them
+  by the system. Created through the same user management form.
 - **Ordinary user**: a login without either flag. Such a user can open
   review links and work with talks they are entitled to see.
 - **Anonymous reviewer**: no login at all. Review URLs use a talk nonce, and
