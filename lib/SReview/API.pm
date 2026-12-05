@@ -78,7 +78,8 @@ paths:
       x-mojo-to:
         controller: config
         action: get_config
-      summary: Get configuration values
+      summary: Get configuration for the overview page
+      description: "Returns configuration used by the overview page. Currently this is the active event ID; additional fields may be added in the future."
       operationId: get_config
       responses:
         200:
@@ -435,7 +436,7 @@ paths:
     get:
       tags:
       - event
-      summary: Return data for the overview page for this event
+      summary: Return data for the overview page; fields depend on configuration and admin status
       operationId: event_overview
       parameters:
       - name: eventId
@@ -522,6 +523,7 @@ paths:
       tags:
       - talk
       summary: Add a new talk
+      description: "Adds a talk to the event. If no slug is provided, the slug is generated from the title."
       operationId: add_talk
       parameters:
       - name: eventId
@@ -932,6 +934,7 @@ paths:
       tags:
       - speaker
       summary: Replace the list of speakers for a given talk
+      description: "Replaces the talk's speaker list. An empty list removes all speakers."
       operationId: replace_speakers
       parameters:
       - name: eventId
@@ -977,6 +980,7 @@ paths:
       tags:
       - speaker
       summary: Add speakers to the given talk
+      description: "Adds the given speakers to the talk. At least one speaker is required."
       operationId: add_speakers
       parameters:
       - name: eventId
@@ -1125,7 +1129,7 @@ paths:
     get:
       tags:
       - talk
-      summary: Retrieve talk object by nonce
+      summary: Retrieve talk object by nonce; some fields may be omitted for unauthenticated callers
       operationId: get_nonce_talk
       parameters:
       - name: nonce

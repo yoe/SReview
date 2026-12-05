@@ -115,12 +115,13 @@ docs:build:
   image: python:3.13-slim
   before_script:
   - apt-get update
-  - apt-get -y --no-install-recommends install perl libmojolicious-perl libpod-markdown-perl libtext-format-perl
+  - apt-get -y --no-install-recommends install perl libmojolicious-perl libmojolicious-plugin-openapi-perl libpod-markdown-perl libtext-format-perl libclass-type-enum-perl libyaml-libyaml-perl
   - python3 -m pip install --no-cache-dir -r docs/requirements-docs.txt
   script:
   - perl docs/tools/gen-config-reference.pl
   - perl docs/tools/gen-cli-reference.pl
-  - prove -l t/018-pod-syntax.t
+  - perl docs/tools/gen-openapi-reference.pl
+  - prove -l t/140-pod-syntax.t t/141-state-docs.t t/142-api-docs.t
   - mkdocs build --strict
   artifacts:
     paths:

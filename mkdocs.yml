@@ -58,6 +58,7 @@ nav:
   - Reference:
       - Overview: reference/index.md
       - Configuration reference: reference/configuration/all-options.md
+      - State machine: reference/state-machine.md
       - Command-line tools:
           - Overview: reference/cli/index.md
           - sreview-autoreview: reference/cli/sreview-autoreview.md
@@ -81,7 +82,9 @@ nav:
           - sreview-upload: reference/cli/sreview-upload.md
           - sreview-user: reference/cli/sreview-user.md
   - How-to guides: how-to/index.md
-  - Developer manual: developer/index.md
+  - Developer manual:
+      - Overview: developer/index.md
+      - REST API: developer/rest-api.md
   - Current documentation:
       - Installation: installation.md
       - Production examples: production.md

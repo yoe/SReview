@@ -99,8 +99,9 @@ t/011-config-common.t
 t/012-talk-enums.t
 t/013-files-collection-base.t
 t/014-api-helpers.t
-t/018-pod-syntax.t
-t/019-state-docs.t
+t/140-pod-syntax.t
+t/141-state-docs.t
+t/142-api-docs.t
 t/040-db.t
 t/056-dispatch-flags.t
 t/080-runthrough.t
