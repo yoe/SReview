@@ -67,6 +67,7 @@ nav:
       - 5. Add recordings and run detection: tutorial/05-recordings-detection.md
       - 6. Cutting and previews: tutorial/06-cutting-previews.md
       - 7. Reviewing a talk in the web interface: tutorial/07-review-web-ui.md
+      - 8. Transcoding and publishing: tutorial/08-transcoding-publishing.md
   - Reference:
       - Overview: reference/index.md
       - Configuration reference: reference/configuration/all-options.md
