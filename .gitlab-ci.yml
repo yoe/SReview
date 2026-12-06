@@ -121,7 +121,9 @@ docs:build:
       --module lib/SReview/Schedule/Yaml.pm \
       --output docs/reference/schedule/yaml.md \
       --module lib/SReview/Schedule/Penta.pm \
-      --output docs/reference/schedule/penta.md
+      --output docs/reference/schedule/penta.md \
+      --module lib/SReview/Schedule/Wafer.pm \
+      --output docs/reference/schedule/wafer.md
   - perl docs/tools/gen-openapi-reference.pl
   - prove -l t/140-pod-syntax.t t/141-state-docs.t t/142-api-docs.t
   - mkdocs build --strict
