@@ -85,9 +85,9 @@ Two configuration values matter for capacity:
   without an entry is ignored by that dispatcher.
 
 Without an external scheduler, run one dispatcher per CPU core on every
-worker host, with a nonzero `query_limit`. With a DRM such as gridengine,
-SLURM, PBS, or Torque, run one dispatcher for the whole installation and set
-`query_limit` to 0.
+worker host, with a nonzero `query_limit`. With a Distributed Resource
+Manager such as gridengine, SLURM, PBS, or Torque, run one dispatcher for the
+whole installation and set `query_limit` to 0.
 
 `dispatch_require_flags` and `dispatch_ignore_flags` let a dispatcher handle
 only selected talks. They are useful for repairs: for example, exclude talks

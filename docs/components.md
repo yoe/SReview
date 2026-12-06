@@ -15,11 +15,12 @@ There can be only one SReview database per instance.
 
 ## Scheduler
 
-Theoretically speaking, SReview does not require a distributed resource
-manager (DRM), but using it without one has not been tested at all. It
+Theoretically speaking, SReview does not require a Distributed Resource
+Manager, but using it without one has not been tested at all. It
 may magically work, but it is quite likely that it does not work.
 
-To use SReview, the use of a DRM is therefore strongly recommended. For
+To use SReview, the use of a Distributed Resource Manager is therefore
+strongly recommended. For
 FOSDEM 2017 as well as DebConf17, gridengine was used, but strictly
 speaking it doesn't really matter which one you use.
 

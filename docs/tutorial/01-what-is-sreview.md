@@ -199,7 +199,7 @@ SReview has a small number of moving parts:
 | **PostgreSQL database** | The coordination point. It stores events, rooms, tracks, speakers, talks, raw-file metadata, corrections, users, state, and progress. |
 | **Web interface** | A Mojolicious application for human review, administration, and the released metadata endpoint. |
 | **Backend scripts** | `sreview-import`, `sreview-detect`, `sreview-cut`, `sreview-previews`, `sreview-transcode`, `sreview-upload`, and the other per-state tools. |
-| **Dispatcher** | `sreview-dispatch` watches the database and starts the script for the current state. It can use a Distributed Resource Manager (DRM), or run jobs directly as the quickstart does. |
+| **Dispatcher** | `sreview-dispatch` watches the database and starts the script for the current state. It can use a Distributed Resource Manager, or run jobs directly as the quickstart does. |
 
 The database is the shared coordination point. The web interface does not
 call the cutting or transcoding code directly; it updates the database, and

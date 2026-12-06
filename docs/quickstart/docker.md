@@ -423,7 +423,7 @@ is stuck.
 
 This path does not exercise email or command notifications, final review,
 volunteer workflows, transcription, S3 or SFTP storage, a Distributed
-Resource Manager (DRM), or a production web server. For more information
+Resource Manager, or a production web server. For more information
 on those subjects, please see the [Reference](../reference/index.md) and
 the [How-to guides](../how-to/index.md).
 

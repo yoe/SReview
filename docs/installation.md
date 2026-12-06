@@ -104,24 +104,24 @@ before the system produces another review, which is not ideal.
 Using a distributed resource manager
 ------------------------------------
 
-A DRM like gridengine, SLURM, PBS, or Torque allows one to submit a job
-and have it be run elsewhere. In such a configuration, you would
-configure SReview to submit jobs to the DRM system, and it would then be
-up to the DRM system to decide where to run it; e.g., it could be
-configured to run high-I/O jobs (like `sreview-cut`) on the file server
-where the files are directly available, whereas high-CPU jobs (like
-`sreview-transcode`) would run on nodes with many CPU cores and
-reasonable network bandwidth but not the fileserver.
+A Distributed Resource Manager like gridengine, SLURM, PBS, or Torque
+allows one to submit a job and have it be run elsewhere. In such a
+configuration, you would configure SReview to submit jobs to the scheduler,
+and it would then decide where to run the job; e.g., it could be configured
+to run high-I/O jobs (like `sreview-cut`) on the file server where the files
+are directly available, whereas high-CPU jobs (like `sreview-transcode`)
+would run on nodes with many CPU cores and reasonable network bandwidth but
+not the fileserver.
 
 Due to the increased flexibility in managing jobs that way, the author
-of SReview *strongly* recommends the use of a DRM system for most
-installations, even if SReview only runs on one system. However, because
-setting up a DRM system is a lot of work and can be fairly complicated,
+of SReview *strongly* recommends the use of a Distributed Resource Manager
+for most installations, even if SReview only runs on one system. However,
+because setting up one is a lot of work and can be fairly complicated,
 this is not the default mode of operation.
 
 Since the author is most familiar with `gridengine`, a short tutorial on
 how to set up a gridengine-based system follows. Instructions for other
-DRM systems are welcome.
+Distributed Resource Managers are welcome.
 
 - Make sure all hosts have a fixed IP address of some sort. This may be
   a VPN IP or something, but it must exist.
