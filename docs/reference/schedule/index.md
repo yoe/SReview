@@ -1,0 +1,78 @@
+# Schedule formats
+
+**Audience:** event organisers and administrators who prepare a schedule for
+`sreview-import`.
+
+`sreview-import` reads a schedule through the parser named by
+`schedule_format`. The parser-specific options are passed in
+`schedule_options`; most parsers use a `url` option that accepts an
+`http(s)://` URL or a `file://` URL.
+
+## Input formats
+
+| `schedule_format` | Parser | Notes |
+|---|---|---|
+| `yaml` | `SReview::Schedule::Yaml` | SReview-specific format for simple machine-readable schedules. No known implementation writes it. Use Pentabarf or Wafer when exporting from a known conference management system. See the [YAML schedule format](yaml.md). |
+| `penta` | `SReview::Schedule::Penta` | Pentabarf XML, a very common conference schedule format produced by most conference management systems. This is the preferred format for schedule exports. |
+| `wafer` | `SReview::Schedule::Wafer` | The Wafer variant of Pentabarf XML. It has a few peculiarities that cause minor incompatibilities with general Pentabarf; the Wafer parser accounts for them. The differences are slight. |
+| `ics` | `SReview::Schedule::Ics` | ICS calendar input. It is intended for scheduling rather than event management, and many calendaring applications support it. It may not be the best source format, but parsing it can be easier than converting everything. The parser is not well tested. |
+
+The YAML format is documented in detail on its own page. The other input
+parsers have source documentation in their modules and use the same import
+model: one or more events, each with talks, rooms, tracks, and speakers.
+
+## Metaparsers
+
+`multi` and `filtered` are metaparsers: they wrap one of the input parsers
+rather than reading a schedule format themselves.
+
+| `schedule_format` | Parser | Purpose |
+|---|---|---|
+| `multi` | `SReview::Schedule::Multi` | Creates additional copies of each event or talk with configurable prefixes, suffixes, and talk options. Use it when multiple things must be done per talk; for example, an introductory video that is reviewed separately from the main recording can be represented as a second copy of every talk. |
+| `filtered` | `SReview::Schedule::Filtered` | Wraps another parser and filters its talks by matching talk attributes. |
+
+Metaparsers are configured with a base parser and its options, plus their own
+wrapper-specific options. They are a separate layer from the input formats;
+do not treat them as competing file formats.
+
+## Writing a custom parser
+
+If an event's schedule cannot be exported as Pentabarf XML or Wafer, a custom
+parser can be written. `sreview-import` uses a pull-based API: it asks a
+parser for events and then pulls the talk attributes it needs. The base
+classes provide the object model and default stubs for every attribute, so a
+new parser only needs to implement the fields its format can provide. This is
+a developer task; the implementation walkthrough will be part of the
+[Developer manual](../../developer/index.md).
+
+## Import model
+
+`sreview-import` creates or updates:
+
+- events, matched by name;
+- rooms, matched by name;
+- tracks, matched by upstream ID when provided;
+- speakers, matched by upstream ID and event when provided;
+- talks, matched by upstream ID within the event.
+
+When a talk disappears from the schedule, it is marked `ignored` if it is
+still in or before `waiting_for_files`; importing it again restores it to
+`waiting_for_files`. Events themselves are not removed.
+
+Stable upstream IDs are what make re-import idempotent. A talk's `id` is used
+as its upstream ID. If it is omitted, the slug is used; if the slug is also
+omitted, it is generated from the title. Changing a title or slug without a
+stable `id` can therefore make the importer treat the talk as new. The same
+applies to tracks.
+
+The YAML speaker format currently does not expose a speaker ID. Re-importing
+a YAML schedule can therefore create duplicate speaker rows, although the
+talk's speaker list remains correct. Use stable speaker IDs when the parser
+supports them, or accept the duplicate rows for now.
+
+## See also
+
+- [YAML schedule format](yaml.md)
+- [`sreview-import`](../cli/sreview-import.md)
+- [Configuration reference](../configuration/all-options.md)
+- [Tutorial chapter 4: Import a schedule](../../tutorial/04-import-schedule.md)

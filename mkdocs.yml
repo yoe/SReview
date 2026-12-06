@@ -77,6 +77,9 @@ nav:
       - Concepts:
           - Architecture and data model: reference/concepts/architecture.md
       - Files and collections: reference/files/index.md
+      - Schedule formats:
+          - Overview: reference/schedule/index.md
+          - YAML: reference/schedule/yaml.md
       - Configuration reference: reference/configuration/all-options.md
       - State machine: reference/state-machine.md
       - Command-line tools:

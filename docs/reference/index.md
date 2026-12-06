@@ -8,7 +8,9 @@ Start with [Architecture and data model](concepts/architecture.md) for the
 runtime components, processing flow, database model, file collections, and
 core terminology. [Files and collections](files/index.md) documents the
 storage backends, relative paths, extra collections, and the input,
-intermediate, and output layouts.
+intermediate, and output layouts. [Schedule formats](schedule/index.md)
+introduces the import model, with the full
+[YAML schedule format](schedule/yaml.md) documented separately.
 
 Generated reference pages include the [configuration option
 list](configuration/all-options.md) and the [command-line tools](cli/index.md).
