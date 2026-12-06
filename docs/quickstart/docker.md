@@ -264,6 +264,13 @@ the state actions, the video prefix, the preview extension, the credit
 templates, and the timezone. Environment values take precedence over the
 file.
 
+The quickstart sets `SREVIEW_VID_PREFIX` to an empty string. The web container
+serves the intermediate collection at the site root, so the review page loads
+previews from `/<relative-name>/...`. If you serve previews from another
+host, set `vid_prefix` to that HTTP(S) base URL instead; it is only the URL
+prefix used in the page, not a proxy. See
+[serving the intermediate collection](../reference/concepts/architecture.md#serving-the-intermediate-collection).
+
 View one effective value:
 
 ```bash

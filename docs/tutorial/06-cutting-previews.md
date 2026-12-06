@@ -101,6 +101,14 @@ recordings have no time before the talks.
 `pre.png` and `post.png` are the credit images used on the review page. The
 credit template is `docs/examples/quickstart/title.svg`.
 
+The browser cannot read these files from the lab directory. The web container
+serves the intermediate collection at its root, and the lab sets `vid_prefix`
+to an empty string so the review page uses URLs without a prefix. On a
+deployment where another host serves the intermediate files, set
+`vid_prefix` to that HTTP(S) base URL. It is only the URL prefix used in the
+page; it does not proxy the files. See
+[serving the intermediate collection](../reference/concepts/architecture.md#serving-the-intermediate-collection).
+
 ### Why stream copy where possible
 
 Stream copy avoids a quality loss and is much faster than re-encoding.

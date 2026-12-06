@@ -150,6 +150,12 @@ sudo sreview-config \
   --action=update
 ```
 
+The empty `vid_prefix` makes the review page request previews from the web
+service's own root; the web service serves `pubdir` there. If the intermediate
+collection is served by another host, set `vid_prefix` to that HTTP(S) base
+URL instead. It is only the URL prefix used in the page, not a proxy. See
+[serving the intermediate collection](../reference/concepts/architecture.md#serving-the-intermediate-collection).
+
 Set the structured values as JSON environment overrides. The
 `state_actions` block skips the optional post-transcode stages so the sample
 talk reaches `done`, just as the Docker lab does:
@@ -355,9 +361,12 @@ dispatcher service is not used by this quickstart.
 
 ### The review page has no video
 
-Confirm that `pubdir` is `/srv/sreview/web/public`, `vid_prefix` is empty,
-and the preview files exist under that directory. Check
-`/srv/sreview/script-output/preview.1.err`.
+Confirm that `pubdir` is `/srv/sreview/web/public` and the preview files
+exist under that directory. This path uses an empty `vid_prefix` because the
+web service serves that directory at its root. If previews are served by
+another host, `vid_prefix` must be the HTTP(S) base URL of that server. Check
+`/srv/sreview/script-output/preview.1.err` and see
+[serving the intermediate collection](../reference/concepts/architecture.md#serving-the-intermediate-collection).
 
 ### The output is missing
 

@@ -221,11 +221,15 @@ production-used and has CI coverage, but the tutorial itself does not exercise
 it. The SFTP implementation is alpha quality and should not be used for a
 production event. HTTP is read-only as described above.
 
-The intermediate collection is what the review page serves. If it is not on
-the same host as the web service, set `vid_prefix` to the public URL that
-serves it. The output collection can be served directly when it is already
-readable at the published URL; otherwise use `upload_actions` to copy or
-transfer it. When `direct` writes into a live web root, a file may appear
+The intermediate collection must be served over HTTP(S) to the reviewer's
+browser. The web service can serve it from `pubdir` at the site root, with
+`vid_prefix` empty, or another web server can serve the same relative paths.
+Set `vid_prefix` to the HTTP(S) prefix used by the review page; it is only a
+URL prefix, not a proxy. The
+[architecture reference](../reference/concepts/architecture.md#serving-the-intermediate-collection)
+has the full rules. The output collection can be served directly when it is
+already readable at the published URL; otherwise use `upload_actions` to copy
+or transfer it. When `direct` writes into a live web root, a file may appear
 before it is complete, so use an upload or atomic publish step if that
 matters.
 
