@@ -64,8 +64,6 @@ lib/SReview/Web/Controller/Volunteer.pm
 Makefile.PL
 MANIFEST			This list of files
 MANIFEST.SKIP
-MYMETA.json
-MYMETA.yml
 openshift/README.md
 openshift/sreview.yaml
 README.md
@@ -99,9 +97,6 @@ t/011-config-common.t
 t/012-talk-enums.t
 t/013-files-collection-base.t
 t/014-api-helpers.t
-t/140-pod-syntax.t
-t/141-state-docs.t
-t/142-api-docs.t
 t/040-db.t
 t/056-dispatch-flags.t
 t/080-runthrough.t
@@ -116,6 +111,9 @@ t/110-api.t
 t/115-credit-previews.t
 t/120-types.t
 t/130-schedule.t
+t/140-pod-syntax.t
+t/141-state-docs.t
+t/142-api-docs.t
 t/js/confirm_page.test.js
 t/js/credits.test.js
 t/js/mangler.test.js
