@@ -76,6 +76,7 @@ nav:
       - Overview: reference/index.md
       - Concepts:
           - Architecture and data model: reference/concepts/architecture.md
+      - Files and collections: reference/files/index.md
       - Configuration reference: reference/configuration/all-options.md
       - State machine: reference/state-machine.md
       - Command-line tools:

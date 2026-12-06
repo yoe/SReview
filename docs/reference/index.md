@@ -6,7 +6,9 @@ This section is the exhaustive lookup manual. It will cover configuration, CLI t
 
 Start with [Architecture and data model](concepts/architecture.md) for the
 runtime components, processing flow, database model, file collections, and
-core terminology.
+core terminology. [Files and collections](files/index.md) documents the
+storage backends, relative paths, extra collections, and the input,
+intermediate, and output layouts.
 
 Generated reference pages include the [configuration option
 list](configuration/all-options.md) and the [command-line tools](cli/index.md).
