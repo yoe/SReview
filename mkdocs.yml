@@ -70,6 +70,7 @@ nav:
       - 8. Transcoding and publishing: tutorial/08-transcoding-publishing.md
       - 9. Administration: tutorial/09-administration.md
       - 10. Running the system: tutorial/10-running-the-system.md
+      - 11. Adapting to a real event: tutorial/11-adapting-to-a-real-event.md
   - Reference:
       - Overview: reference/index.md
       - Configuration reference: reference/configuration/all-options.md

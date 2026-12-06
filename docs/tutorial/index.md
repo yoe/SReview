@@ -41,8 +41,8 @@ exercises.
   detection. Chapter 6 runs the dispatcher and produces previews. Chapter 7
   reviews and approves a talk. Chapter 8 inspects the final output and the
   publishing options. Chapter 9 covers administration. Chapter 10 keeps the
-  system running, backs it up, and upgrades it. Work through the hands-on
-  chapters at your own pace.
+  system running, backs it up, and upgrades it. Chapter 11 adapts the design
+  to a real event. Work through the hands-on chapters at your own pace.
 
 The lab is disposable. The quickstart's `reset.sh` removes its Docker
 database volume and lab directory, so do not keep anything important there.
@@ -73,10 +73,10 @@ under `docs/examples/quickstart/quickstart-lab/`.
 | 8 | [Transcoding and publishing](08-transcoding-publishing.md) | Available |
 | 9 | [Administration](09-administration.md) | Available |
 | 10 | [Running the system](10-running-the-system.md) | Available |
-| 11 | Adapting to a real event | Planned |
+| 11 | [Adapting to a real event](11-adapting-to-a-real-event.md) | Available |
 
-Chapters 1 through 10 are published at the moment. The remaining chapter
-will be added as it is written and executed against the lab.
+Chapters 1 through 11 are published. The tutorial is complete; the
+How-to guides, Reference, and Developer manual carry on from here.
 
 ## Where to go next
 
@@ -90,6 +90,7 @@ will be added as it is written and executed against the lab.
 - [Chapter 8: Transcoding and publishing](08-transcoding-publishing.md)
 - [Chapter 9: Administration](09-administration.md)
 - [Chapter 10: Running the system](10-running-the-system.md)
+- [Chapter 11: Adapting to a real event](11-adapting-to-a-real-event.md)
 - [Docker quickstart](../quickstart/docker.md), if you want to run the
   pipeline now.
 - [Reference](../reference/index.md), for lookup material.
