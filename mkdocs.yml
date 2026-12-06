@@ -57,6 +57,7 @@ nav:
   - TL;DR:
       - Overview: quickstart/index.md
       - Docker quickstart: quickstart/docker.md
+      - Debian package quickstart: quickstart/debian.md
       - Cheat sheet: quickstart/cheat-sheet.md
   - Tutorial:
       - Overview: tutorial/index.md

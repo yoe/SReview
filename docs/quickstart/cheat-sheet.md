@@ -1,7 +1,8 @@
 # Quickstart cheat sheet
 
-Commands assume you are at the repository root and that the lab has been
-seeded. See the [Docker quickstart](docker.md) for the full path.
+Commands assume you are at the repository root and that the Docker lab has
+been seeded. See the [Docker quickstart](docker.md) for that full path, or
+the [Debian package quickstart](debian.md) for the system-wide path.
 
 ## Stack
 
