@@ -4,6 +4,15 @@
 
 This section is the exhaustive lookup manual. It will cover configuration, CLI tools, states and progress, schedule parsers, file collections, media processing, templates, notifications, deployment, operations, and the database.
 
-Generated reference pages currently include the [configuration option list](configuration/all-options.md) and the [command-line tools](cli/index.md). The [state machine reference](state-machine.md) describes talk and job states.
+Start with [Architecture and data model](concepts/architecture.md) for the
+runtime components, processing flow, database model, file collections, and
+core terminology.
 
-The reference is being built in later phases. Until then, the existing [installation](../installation.md), [production](../production.md), [components](../components.md), and [internal API](../internal-api.md) pages contain the current technical material.
+Generated reference pages include the [configuration option
+list](configuration/all-options.md) and the [command-line tools](cli/index.md).
+The [state machine reference](state-machine.md) describes talk and job states.
+
+The reference is being built in later phases. Until then, the existing
+[installation](../installation.md), [production](../production.md),
+[components](../components.md), and [internal API](../internal-api.md) pages
+contain additional technical material.

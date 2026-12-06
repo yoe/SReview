@@ -74,6 +74,8 @@ nav:
       - 11. Adapting to a real event: tutorial/11-adapting-to-a-real-event.md
   - Reference:
       - Overview: reference/index.md
+      - Concepts:
+          - Architecture and data model: reference/concepts/architecture.md
       - Configuration reference: reference/configuration/all-options.md
       - State machine: reference/state-machine.md
       - Command-line tools:
