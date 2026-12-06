@@ -13,7 +13,7 @@
 | `schedule_format` | Parser | Notes |
 |---|---|---|
 | `yaml` | `SReview::Schedule::Yaml` | SReview-specific format for simple machine-readable schedules. No known implementation writes it. Use Pentabarf or Wafer when exporting from a known conference management system. See the [YAML schedule format](yaml.md). |
-| `penta` | `SReview::Schedule::Penta` | Pentabarf XML, a very common conference schedule format produced by most conference management systems. This is the preferred format for schedule exports. |
+| `penta` | `SReview::Schedule::Penta` | [Pentabarf XML](penta.md), a very common conference schedule format produced by most conference management systems. This is the preferred format for schedule exports. |
 | `wafer` | `SReview::Schedule::Wafer` | The Wafer variant of Pentabarf XML. It has a few peculiarities that cause minor incompatibilities with general Pentabarf; the Wafer parser accounts for them. The differences are slight. |
 | `ics` | `SReview::Schedule::Ics` | ICS calendar input. It is intended for scheduling rather than event management, and many calendaring applications support it. It may not be the best source format, but parsing it can be easier than converting everything. The parser is not well tested. |
 

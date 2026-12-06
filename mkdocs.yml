@@ -80,6 +80,7 @@ nav:
       - Schedule formats:
           - Overview: reference/schedule/index.md
           - YAML: reference/schedule/yaml.md
+          - Pentabarf XML: reference/schedule/penta.md
       - Configuration reference: reference/configuration/all-options.md
       - State machine: reference/state-machine.md
       - Command-line tools:

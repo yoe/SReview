@@ -119,7 +119,9 @@ docs:build:
   - perl docs/tools/gen-config-reference.pl
   - perl docs/tools/gen-cli-reference.pl \
       --module lib/SReview/Schedule/Yaml.pm \
-      --output docs/reference/schedule/yaml.md
+      --output docs/reference/schedule/yaml.md \
+      --module lib/SReview/Schedule/Penta.pm \
+      --output docs/reference/schedule/penta.md
   - perl docs/tools/gen-openapi-reference.pl
   - prove -l t/140-pod-syntax.t t/141-state-docs.t t/142-api-docs.t
   - mkdocs build --strict
