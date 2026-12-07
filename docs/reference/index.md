@@ -27,7 +27,8 @@ talk](web-ui/review-workflow.md) is the short guide for reviewers;
 controller details and broken-talk recovery for administrators.
 [Volunteer workflow](web-ui/volunteer-workflow.md) explains automatic review
 queue claiming. [Final review](web-ui/final-review.md) documents the release
-and unpublish decisions.
+and unpublish decisions. [Authentication](web-ui/authentication.md) covers
+sessions, user flags, and API keys.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option
