@@ -33,7 +33,8 @@ packages](deployment/debian-packages.md) describes the packaged components
 and services; [reverse proxy](deployment/reverse-proxy.md) covers TLS, static
 media, and proxy configuration. [Systemd services and
 cron](deployment/systemd.md) documents the units, dispatcher modes, and
-periodic commands.
+periodic commands. [Grid Engine](deployment/gridengine.md) covers scheduler
+setup and `qsub` state actions.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option
