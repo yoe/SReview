@@ -11,7 +11,7 @@ state.
 | Stage | Command | Talk state | Main output |
 |---|---|---|---|
 | Cutting | [`sreview-cut`](../cli/sreview-cut.md) | `cutting` | `main`, `pre`, and `post` fragments, audio samples, and credit previews |
-| Preview generation | [`sreview-previews`](../cli/sreview-previews.md) | `generating_previews` | Browser-playable preview videos |
+| [Preview generation](previews.md) | [`sreview-previews`](../cli/sreview-previews.md) | `generating_previews` | Browser-playable preview videos |
 | Transcoding | [`sreview-transcode`](../cli/sreview-transcode.md) | `transcoding` | Final output profiles with credits and metadata |
 | No-transcode path | [`sreview-notranscode`](../cli/sreview-notranscode.md) | `transcoding` | Cut files published without re-encoding |
 | Publishing | [`sreview-upload`](../cli/sreview-upload.md) | `uploading`, `publishing`, `syncing` | Files at their final URL |
@@ -20,9 +20,10 @@ state.
 | Transcription | [`sreview-transcribe`](../cli/sreview-transcribe.md) | `transcribing` | Transcript or subtitle output |
 | Cleanup | `sreview-upload` | `uploading` | Intermediate or output files removed according to `cleanup` after the upload actions |
 
-The section currently documents [cutting](cutting.md). Detailed reference
-pages for previews, transcoding, publishing, injection, and the other
-stages will follow. For the state transitions between these stages, see the
+The section currently documents [cutting](cutting.md) and
+[previews](previews.md). Detailed reference pages for transcoding,
+publishing, injection, and the other stages will follow. For the state
+transitions between these stages, see the
 [state machine](../state-machine.md). For a guided example, see
 [Tutorial chapter 6](../../tutorial/06-cutting-previews.md).
 
