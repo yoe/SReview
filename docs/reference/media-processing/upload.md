@@ -106,7 +106,9 @@ In sync mode, the extensions come from `sync_extensions` instead.
 - `previews`: in upload mode, remove the intermediate main, pre, and post
   videos, credit images, and audio samples;
 - `output`: remove output files; the cleanup code also targets multipass
-  logs, so check the output collection to confirm what was removed;
+  logs, so check the output collection to confirm what was removed. This
+  only matters for the `direct` access method; other access methods do not
+  store the log in the collection;
 - `all`: both of the above.
 
 Cleanup is performed by the upload command, not by the dispatcher.

@@ -63,7 +63,8 @@ Each profile contributes one output file, named with the profile's extension.
 
 `video_multi_profiles` controls multi-pass encoding per profile. Profiles not
 listed default to multi-pass enabled. Multi-pass encoding leaves a multipass
-log beside the output file.
+log beside the output file when the output collection uses the `direct`
+access method. Other access methods do not store the log in the collection.
 
 `input_profile` is used for the preroll, postroll, and apology videos so they
 can be concatenated with the main cut. It must match the encoding of the main

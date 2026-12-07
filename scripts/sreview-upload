@@ -149,7 +149,8 @@ Controls whether intermediate and/or output files are removed after
 processing. Values are C<all>, C<previews>, C<output>, or C<none>. The
 default is C<none>. In C<upload> mode, C<all> and C<previews> remove the
 intermediate main, pre, post, and audio files. C<all> and C<output> remove
-the output files and their multipass logs for every mode.
+the output files for every mode, and also remove multipass logs when the
+output collection uses the C<direct> access method.
 
 =item C<inputglob>, C<pubdir>, C<outputdir>, C<accessmethods>
 

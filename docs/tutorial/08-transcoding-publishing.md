@@ -238,7 +238,10 @@ Expected:
 
 The first pass measures the content and writes the multipass log. The
 second pass uses those measurements to distribute the bitrate. This is why
-`quickstart-talk.webm-multipass-0.log` sits next to the output file.
+`quickstart-talk.webm-multipass-0.log` sits next to the output file. It is in
+the collection because the lab uses the `direct` access method; with other
+access methods SReview does not create a file object for the log, so it is
+not stored in the collection.
 
 ## 7. Publishing in a real deployment
 
@@ -313,7 +316,8 @@ has run its actions:
 - `none` (the default) keeps everything;
 - `previews`, in upload mode, removes the cut and preview intermediates
   from the intermediate collection;
-- `output` removes the transcoded output files and their multipass logs;
+- `output` removes the transcoded output files and, with the `direct`
+  access method, their multipass logs;
 - `all` removes both sets.
 
 Cleanup only happens through `sreview-upload`. If the state uses
@@ -342,6 +346,7 @@ and Opus.
 
 1. Confirm that **A quickstart talk** is in state `done`.
 2. List the output collection and identify the video and the multipass log.
+   The log is present because the lab uses the `direct` access method.
 3. Probe the video: confirm VP9 video, Opus audio, 320x240, and a duration
    of about seventy seconds.
 4. Decode the file with `ffmpeg -f null -` and confirm that it reports no
@@ -362,7 +367,7 @@ You should be able to show:
 - VP9 video and Opus audio at 320x240;
 - a duration of about seventy seconds, including two five-second slides;
 - title, event, speakers, synopsis, date, and recording-location tags;
-- a two-pass multipass log next to the output;
+- a two-pass multipass log next to the output, with `direct` access;
 - an explanation of the upload, published-header, and cleanup stages that
   the lab skips;
 - an explanation of when `sreview-notranscode` is appropriate.
@@ -423,7 +428,8 @@ talk's progress; chapter 10 describes the safe recovery steps.
 - Transcoding adds five-second opening and closing slides, concatenates
   them with the cut, and encodes one file per output profile.
 - `output_subdirs` and the talk slug determine the output path, and
-  multi-pass encoding leaves a multipass log beside the file.
+  multi-pass encoding leaves a multipass log beside the file when the output
+  collection uses the `direct` access method.
 - `metadata_templates` sets container tags; empty values are omitted, and
   `video_license` supplies the license tag.
 - SVG and Synfig templates, and the optional apology slide, should match

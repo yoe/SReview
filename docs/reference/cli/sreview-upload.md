@@ -117,7 +117,8 @@ Commands are executed without a shell.
     processing. Values are `all`, `previews`, `output`, or `none`. The
     default is `none`. In `upload` mode, `all` and `previews` remove the
     intermediate main, pre, post, and audio files. `all` and `output` remove
-    the output files and their multipass logs for every mode.
+    the output files for every mode, and also remove multipass logs when the
+    output collection uses the `direct` access method.
 
 - `inputglob`, `pubdir`, `outputdir`, `accessmethods`
 

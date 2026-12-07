@@ -15,7 +15,7 @@ filesystem, NFS, S3, SFTP, and HTTP to coexist in one installation.
 |---|---|---|
 | `input` | `inputglob` | Raw recordings as they arrive from the recording system. `sreview-detect` scans this collection. |
 | `intermediate` | `pubdir` | Main, pre, and post fragments; preview videos; audio-channel files; credit images. The review page serves these files. |
-| `output` | `outputdir` | Final transcoded output and multipass logs, before or after publishing. |
+| `output` | `outputdir` | Final transcoded output, plus multipass logs when the collection uses the `direct` access method. |
 
 Two additional names are used by some commands:
 
