@@ -23,8 +23,8 @@ state.
 The section currently documents [cutting](cutting.md), [previews](previews.md),
 [transcoding](transcoding.md), the [no-transcode path](notranscode.md),
 [upload and publishing](upload.md), [injection](injection.md), and
-[transcription](transcription.md). Detailed reference pages for cleanup and
-profiles will follow. For the state transitions between these stages, see the
+[transcription](transcription.md). Detailed reference pages for cleanup will
+follow. For the state transitions between these stages, see the
 [state machine](../state-machine.md). For a guided example, see
 [Tutorial chapter 6](../../tutorial/06-cutting-previews.md).
 
@@ -37,5 +37,6 @@ profiles will follow. For the state transitions between these stages, see the
 - [`sreview-upload`](../cli/sreview-upload.md)
 - [`sreview-inject`](../cli/sreview-inject.md)
 - [`sreview-transcribe`](../cli/sreview-transcribe.md)
+- [Encoding profiles](profiles.md)
 - [Files and collections](../files/index.md)
 - [Configuration options](../configuration/all-options.md)
