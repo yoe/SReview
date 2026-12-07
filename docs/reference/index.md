@@ -15,6 +15,8 @@ introduces the import model, with the full
 [Detection](detection/index.md) explains how recordings are discovered,
 parsed, and matched to talks. [Media processing](media-processing/index.md)
 covers cutting and the later stages that produce reviewable and final media.
+[Templates](templates/index.md) describes the template syntax, variables, and
+contexts used for credits, metadata, email, and commands.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option

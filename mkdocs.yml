@@ -95,6 +95,7 @@ nav:
           - Injection: reference/media-processing/injection.md
           - Transcription: reference/media-processing/transcription.md
           - Encoding profiles: reference/media-processing/profiles.md
+      - Templates: reference/templates/index.md
       - Configuration:
           - Sources and precedence: reference/configuration/index.md
           - All options: reference/configuration/all-options.md
