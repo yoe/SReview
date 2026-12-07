@@ -20,7 +20,8 @@ contexts used for credits, metadata, email, and commands.
 [Notifications](notifications/index.md) covers review notifications,
 announcements, final-review mail, and command actions. The
 [released metadata](web-ui/released-metadata.md) page documents the public
-JSON catalogue at `/released`.
+JSON catalogue at `/released`. [Web routes](web-ui/routes.md) lists the public,
+review, volunteer, and administration URLs.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option
