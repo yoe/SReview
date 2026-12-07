@@ -296,6 +296,9 @@ of variables; the subject receives only `$title`. Command components are
 rendered individually and executed without a shell, so they are not subject
 to shell quoting or expansion.
 
+See [email templates](email-templates.md) for the notification types,
+recipient rules, threading, and configuration.
+
 ## Configuration
 
 | Option | Default | Effect |
