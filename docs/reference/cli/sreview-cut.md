@@ -21,7 +21,8 @@ video into the pre and post videos.
 - Perform audio normalization, if enabled in the configuration
 - Extract sample audio streams for the primary, backup, and combined channels
 into the intermediate collection
-- Move the talk to the next state.
+- Set the talk's progress to `done`. The dispatcher advances the talk to the
+next state.
 
 sreview-cut will only re-encode those parts of the original video that
 **have** to be re-encoded in order to make sure that the video that is
@@ -53,8 +54,12 @@ production) and/or `sreview-previews` (for review previews)
 
 - input\_profile
 
-    The Media::Convert profile used to decode the input videos. If unset, the
-    input video is used directly.
+    The Media::Convert profile used when AccurateCut re-encodes a fragment. It
+    must match the encoder settings used for the raw input files; otherwise the
+    re-encoded fragment may not concatenate correctly. If unset, each re-encode
+    uses the raw input file being cut as its profile. This works for some codecs,
+    such as VP9, but [Media::Convert::Asset](https://metacpan.org/pod/Media%3A%3AConvert%3A%3AAsset) cannot detect the relevant encoder
+    options reliably for others, such as MP4/H.264.
 
 - extra\_profiles
 

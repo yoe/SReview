@@ -62,10 +62,10 @@ remains unchanged from chapter 5.
 - **pre**: up to twenty minutes of context before the talk;
 - **post**: up to twenty minutes of context after the talk.
 
-It uses stream copy for the video, so cutting does not re-encode it. Audio
-is normalized (the lab uses the `ffmpeg` normalizer), and the audio channels
-are handled according to `audio_multiplex_mode` and any audio-channel
-correction.
+It uses stream copy for the video where possible, so most of the cut is not
+re-encoded.[^keyframe] Audio is normalized (the lab uses the `ffmpeg`
+normalizer), and the audio channels are handled according to
+`audio_multiplex_mode` and any audio-channel correction.
 
 The lab recordings start at the talk start, so there is no pre-context
 video. The post-context is five seconds for the workshop talk. The
@@ -127,9 +127,9 @@ The lab's inputs are H.264/AAC and the lab sets the preview extension to
 can force a transcode when the input bitrate is too high; the lab leaves it
 off.
 
-The preview step also creates `audio0`, `audio1`, and `audio2` files. The
-review page uses those to let a reviewer listen to the available channels.
-The final choice is applied as a correction and affects a re-cut.
+`sreview-cut` creates the `audio0`, `audio1`, and `audio2` files. The review
+page uses those to let a reviewer listen to the available channels. The
+final choice is applied as a correction and affects a re-cut.
 
 ## 5. Open the review pages
 
@@ -213,12 +213,18 @@ the available material should be processed.
 
 - Detection sets progress; the dispatcher advances state.
 - `sreview-cut` produces main, pre, and post fragments in the intermediate
-  collection, using stream copy for video and normalized audio.
-- `sreview-previews` makes the cut browser-playable and adds the
-  audio-channel files.
+  collection, using stream copy for video where possible and normalized
+  audio.
+- `sreview-previews` makes the cut browser-playable. The audio-channel files
+  were created by `sreview-cut`.
 - The post-context window can include later recordings in the same room.
 - The dispatcher stops at `preview`; human review is the next step.
 - An incomplete talk stays waiting even though other talks progress.
+
+[^keyframe]: If a cut starts inside a raw file at a point that is not an
+    exact key frame, a small amount of video may be re-encoded so the cut can
+    start at a key frame. See the
+    [cutting reference](../reference/media-processing/cutting.md) for details.
 
 ## Next
 

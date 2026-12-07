@@ -1,0 +1,39 @@
+# Media processing
+
+**Audience:** administrators and operators who follow a talk from raw
+recordings to reviewable and published media.
+
+The media pipeline turns raw files into a cut, a browser-playable preview,
+and final output. The dispatcher runs the per-state commands; each command
+does its work and sets the talk's progress, and the dispatcher advances the
+state.
+
+| Stage | Command | Talk state | Main output |
+|---|---|---|---|
+| Cutting | [`sreview-cut`](../cli/sreview-cut.md) | `cutting` | `main`, `pre`, and `post` fragments, audio samples, and credit previews |
+| Preview generation | [`sreview-previews`](../cli/sreview-previews.md) | `generating_previews` | Browser-playable preview videos |
+| Transcoding | [`sreview-transcode`](../cli/sreview-transcode.md) | `transcoding` | Final output profiles with credits and metadata |
+| No-transcode path | [`sreview-notranscode`](../cli/sreview-notranscode.md) | `transcoding` | Cut files published without re-encoding |
+| Publishing | [`sreview-upload`](../cli/sreview-upload.md) | `uploading`, `publishing`, `syncing` | Files at their final URL |
+| Removal | [`sreview-upload`](../cli/sreview-upload.md) | `remove`, `removing` | Published files removed |
+| Injection | [`sreview-inject`](../cli/sreview-inject.md) | `injecting` | A supplied recording replacing the raw files |
+| Transcription | [`sreview-transcribe`](../cli/sreview-transcribe.md) | `transcribing` | Transcript or subtitle output |
+| Cleanup | `sreview-upload` | `uploading` | Intermediate or output files removed according to `cleanup` after the upload actions |
+
+The section currently documents [cutting](cutting.md). Detailed reference
+pages for previews, transcoding, publishing, injection, and the other
+stages will follow. For the state transitions between these stages, see the
+[state machine](../state-machine.md). For a guided example, see
+[Tutorial chapter 6](../../tutorial/06-cutting-previews.md).
+
+## Related reference
+
+- [`sreview-cut`](../cli/sreview-cut.md)
+- [`sreview-previews`](../cli/sreview-previews.md)
+- [`sreview-transcode`](../cli/sreview-transcode.md)
+- [`sreview-notranscode`](../cli/sreview-notranscode.md)
+- [`sreview-upload`](../cli/sreview-upload.md)
+- [`sreview-inject`](../cli/sreview-inject.md)
+- [`sreview-transcribe`](../cli/sreview-transcribe.md)
+- [Files and collections](../files/index.md)
+- [Configuration options](../configuration/all-options.md)

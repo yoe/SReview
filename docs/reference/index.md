@@ -13,7 +13,8 @@ intermediate, and output layouts. [Schedule formats](schedule/index.md)
 introduces the import model, with the full
 [YAML schedule format](schedule/yaml.md) documented separately.
 [Detection](detection/index.md) explains how recordings are discovered,
-parsed, and matched to talks.
+parsed, and matched to talks. [Media processing](media-processing/index.md)
+covers cutting and the later stages that produce reviewable and final media.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option

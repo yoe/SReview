@@ -66,7 +66,8 @@ into the intermediate collection
 
 =item *
 
-Move the talk to the next state.
+Set the talk's progress to C<done>. The dispatcher advances the talk to the
+next state.
 
 =back
 
@@ -124,8 +125,12 @@ or C<none> to disable normalization.
 
 =item input_profile
 
-The Media::Convert profile used to decode the input videos. If unset, the
-input video is used directly.
+The Media::Convert profile used when AccurateCut re-encodes a fragment. It
+must match the encoder settings used for the raw input files; otherwise the
+re-encoded fragment may not concatenate correctly. If unset, each re-encode
+uses the raw input file being cut as its profile. This works for some codecs,
+such as VP9, but L<Media::Convert::Asset> cannot detect the relevant encoder
+options reliably for others, such as MP4/H.264.
 
 =cut
 

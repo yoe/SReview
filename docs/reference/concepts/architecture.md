@@ -68,8 +68,8 @@ scheduler or to run different states on different hosts.
 |---|---|---|---|
 | Schedule import | `sreview-import` | Schedule file or URL | Event, room, track, speaker, and talk rows |
 | Detection | `sreview-detect` | Files in the input collection | `raw_files` rows and talk progress |
-| Cutting | `sreview-cut` | Raw files for the talk and its room | Main, pre, and post fragments in the intermediate collection |
-| Preview generation | `sreview-previews` | Intermediate main and context fragments | Browser-playable review videos and audio-channel files |
+| Cutting | `sreview-cut` | Raw files for the talk and its room | Main, pre, and post fragments, audio samples, and credit previews in the intermediate collection |
+| Preview generation | `sreview-previews` | Intermediate main and context fragments | Browser-playable review videos |
 | Review | Reviewer and `sreview-web` | Preview, comments, corrections | Correction rows and a new review serial |
 | Transcoding | `sreview-transcode` | Approved cut, credit templates, metadata | Final profile files in the output collection |
 | Publishing | `sreview-upload` or a direct output URL | Output collection | Files at the published URL |

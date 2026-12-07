@@ -84,6 +84,9 @@ nav:
           - Pentabarf XML: reference/schedule/penta.md
           - Wafer: reference/schedule/wafer.md
       - Detection: reference/detection/index.md
+      - Media processing:
+          - Overview: reference/media-processing/index.md
+          - Cutting: reference/media-processing/cutting.md
       - Configuration:
           - Sources and precedence: reference/configuration/index.md
           - All options: reference/configuration/all-options.md
