@@ -82,6 +82,7 @@ nav:
           - YAML: reference/schedule/yaml.md
           - Pentabarf XML: reference/schedule/penta.md
           - Wafer: reference/schedule/wafer.md
+      - Detection: reference/detection/index.md
       - Configuration:
           - Sources and precedence: reference/configuration/index.md
           - All options: reference/configuration/all-options.md

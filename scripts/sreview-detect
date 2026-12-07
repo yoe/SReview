@@ -109,7 +109,8 @@ Selects the file access implementation for the input collection.
 =head1 SEE ALSO
 
 L<sreview-import>, L<sreview-dispatch>, L<sreview-config>,
-L<SReview::Files::Factory>, L<Media::Convert::Asset>
+L<SReview::Files::Factory>, L<Media::Convert::Asset>,
+L<Detection and filename conventions|https://debconf-video-team.pages.debian.net/sreview/reference/detection/>
 
 =cut
 

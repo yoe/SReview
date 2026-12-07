@@ -11,6 +11,8 @@ storage backends, relative paths, extra collections, and the input,
 intermediate, and output layouts. [Schedule formats](schedule/index.md)
 introduces the import model, with the full
 [YAML schedule format](schedule/yaml.md) documented separately.
+[Detection](detection/index.md) explains how recordings are discovered,
+parsed, and matched to talks.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option

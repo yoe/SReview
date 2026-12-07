@@ -87,4 +87,5 @@ Set the maximum number of files that will be processed in a single run;
 ## SEE ALSO
 
 [sreview-import](sreview-import.md), [sreview-dispatch](sreview-dispatch.md), [sreview-config](sreview-config.md),
-[SReview::Files::Factory](https://metacpan.org/pod/SReview%3A%3AFiles%3A%3AFactory), [Media::Convert::Asset](https://metacpan.org/pod/Media%3A%3AConvert%3A%3AAsset)
+[SReview::Files::Factory](https://metacpan.org/pod/SReview%3A%3AFiles%3A%3AFactory), [Media::Convert::Asset](https://metacpan.org/pod/Media%3A%3AConvert%3A%3AAsset),
+[Detection and filename conventions](https://debconf-video-team.pages.debian.net/sreview/reference/detection/)
