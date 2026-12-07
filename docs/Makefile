@@ -1,13 +1,25 @@
 PYTHON ?= python3
+PERL ?= perl
 MKDOCS ?= mkdocs
 ROOT := $(abspath ..)
 
-.PHONY: install build serve clean
+.PHONY: install generate build serve clean
 
 install:
 	$(PYTHON) -m pip install -r requirements-docs.txt
 
-build:
+generate:
+	cd $(ROOT) && $(PERL) docs/tools/gen-config-reference.pl
+	cd $(ROOT) && $(PERL) docs/tools/gen-cli-reference.pl \
+		--module lib/SReview/Schedule/Yaml.pm \
+		--output docs/reference/schedule/yaml.md \
+		--module lib/SReview/Schedule/Penta.pm \
+		--output docs/reference/schedule/penta.md \
+		--module lib/SReview/Schedule/Wafer.pm \
+		--output docs/reference/schedule/wafer.md
+	cd $(ROOT) && $(PERL) docs/tools/gen-openapi-reference.pl
+
+build: generate
 	cd $(ROOT) && $(MKDOCS) build --strict
 
 serve:
