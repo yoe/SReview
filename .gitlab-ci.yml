@@ -15,7 +15,7 @@ stages:
 
 js:test:
   stage: test
-  image: debian:unstable
+  image: debian:testing
   before_script:
   - apt-get update
   - apt-get -y --no-install-recommends install nodejs node-nyc perl libmojolicious-perl node-jsdom node-jquery libjson-maybexs-perl
