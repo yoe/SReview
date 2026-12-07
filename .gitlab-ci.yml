@@ -345,6 +345,7 @@ validate:unstable:
     - job: debian:unstable
       artifacts: true
   stage: autopkgtest
+  allow_failure: true
   services:
   - postgres:latest
   - name: chrislusf/seaweedfs:latest
@@ -389,7 +390,14 @@ validate:stable-backports:
       artifacts: true
   variables:
     WITH_MC_BACKPORTS: "1"
-  allow_failure: true
+
+validate:testing:
+  extends: validate:unstable
+  image: debian:testing
+  needs:
+    - job: debian:testing
+      artifacts: true
+  allow_failure: false
 
 deploy:start:
   rules:
