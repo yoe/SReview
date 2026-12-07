@@ -278,7 +278,8 @@ synopsis, subtitle, license, and URL. The `license` value comes from
 `video_license`.
 
 See [transcoding](../media-processing/transcoding.md) for the surrounding
-metadata step.
+metadata step, and [metadata templates](metadata-templates.md) for the
+default tag map, container support, and customization.
 
 ## Transcription command
 
