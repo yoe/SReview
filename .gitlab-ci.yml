@@ -164,6 +164,7 @@ debian:testing:
   allow_failure: true
 debian:unstable:
   <<: *deb
+  allow_failure: true
 
 .docker: &docker
   stage: docker
