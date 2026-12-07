@@ -91,6 +91,7 @@ nav:
           - Transcoding: reference/media-processing/transcoding.md
           - No-transcode output: reference/media-processing/notranscode.md
           - Upload and publishing: reference/media-processing/upload.md
+          - Cleanup and removal: reference/media-processing/cleanup.md
           - Injection: reference/media-processing/injection.md
           - Transcription: reference/media-processing/transcription.md
           - Encoding profiles: reference/media-processing/profiles.md
