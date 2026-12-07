@@ -12,9 +12,11 @@ intermediate, and output layouts. [Schedule formats](schedule/index.md)
 introduces the import model, with the full
 [YAML schedule format](schedule/yaml.md) documented separately.
 
-Generated reference pages include the [configuration option
-list](configuration/all-options.md) and the [command-line tools](cli/index.md).
-The [state machine reference](state-machine.md) describes talk and job states.
+The [configuration overview](configuration/index.md) explains how SReview
+finds and merges configuration; the generated [configuration option
+list](configuration/all-options.md) lists every option. The
+[command-line tools](cli/index.md) are documented separately. The
+[state machine reference](state-machine.md) describes talk and job states.
 
 The reference is being built in later phases. Until then, the existing
 [installation](../installation.md), [production](../production.md),

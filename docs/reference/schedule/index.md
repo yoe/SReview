@@ -75,5 +75,6 @@ supports them, or accept the duplicate rows for now.
 
 - [YAML schedule format](yaml.md)
 - [`sreview-import`](../cli/sreview-import.md)
-- [Configuration reference](../configuration/all-options.md)
+- [Configuration sources and precedence](../configuration/index.md)
+- [Configuration options](../configuration/all-options.md)
 - [Tutorial chapter 4: Import a schedule](../../tutorial/04-import-schedule.md)

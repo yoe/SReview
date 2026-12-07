@@ -82,7 +82,9 @@ nav:
           - YAML: reference/schedule/yaml.md
           - Pentabarf XML: reference/schedule/penta.md
           - Wafer: reference/schedule/wafer.md
-      - Configuration reference: reference/configuration/all-options.md
+      - Configuration:
+          - Sources and precedence: reference/configuration/index.md
+          - All options: reference/configuration/all-options.md
       - State machine: reference/state-machine.md
       - Command-line tools:
           - Overview: reference/cli/index.md
