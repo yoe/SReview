@@ -13,7 +13,7 @@ state.
 | Cutting | [`sreview-cut`](../cli/sreview-cut.md) | `cutting` | `main`, `pre`, and `post` fragments, audio samples, and credit previews |
 | [Preview generation](previews.md) | [`sreview-previews`](../cli/sreview-previews.md) | `generating_previews` | Browser-playable preview videos |
 | [Transcoding](transcoding.md) | [`sreview-transcode`](../cli/sreview-transcode.md) | `transcoding` | Final output profiles with credits and metadata |
-| No-transcode path | [`sreview-notranscode`](../cli/sreview-notranscode.md) | `transcoding` | Cut files published without re-encoding |
+| [No-transcode path](notranscode.md) | [`sreview-notranscode`](../cli/sreview-notranscode.md) | `transcoding` | Preview files published without re-encoding or credits |
 | Publishing | [`sreview-upload`](../cli/sreview-upload.md) | `uploading`, `publishing`, `syncing` | Files at their final URL |
 | Removal | [`sreview-upload`](../cli/sreview-upload.md) | `remove`, `removing` | Published files removed |
 | Injection | [`sreview-inject`](../cli/sreview-inject.md) | `injecting` | A supplied recording replacing the raw files |
@@ -21,9 +21,9 @@ state.
 | Cleanup | `sreview-upload` | `uploading` | Intermediate or output files removed according to `cleanup` after the upload actions |
 
 The section currently documents [cutting](cutting.md), [previews](previews.md),
-and [transcoding](transcoding.md). Detailed reference pages for publishing,
-injection, and the other stages will follow. For the state transitions
-between these stages, see the
+[transcoding](transcoding.md), and the [no-transcode path](notranscode.md).
+Detailed reference pages for publishing, injection, and the other stages
+will follow. For the state transitions between these stages, see the
 [state machine](../state-machine.md). For a guided example, see
 [Tutorial chapter 6](../../tutorial/06-cutting-previews.md).
 
