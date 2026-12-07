@@ -17,7 +17,7 @@ configuration guides will be added separately.
 | `announce_email_template` | `undef` | A filename of a [`Mojo::Template`](https://metacpan.org/pod/Mojo::Template) template to process, returning the email body used in announcements. Required, but defaults to the value of email_template |
 | `anonreviews` | <code>0</code> | Set to truthy if anonymous reviews should be allowed, or to falsy if not |
 | `api_key` | `undef` | The API key, to allow access to the API |
-| `apology_template` | `undef` | An SVG template to be used as apology template (shown just after the opening credits when technical issues occurred. Should have the same nominal dimensions (in pixels) as the video assets. May be a file or an http(s) URL. |
+| `apology_template` | `undef` | An SVG or Synfig template to be used as apology template (shown just after the opening credits when technical issues occurred. Should have the same nominal dimensions (in pixels) as the video assets. May be a file or an http(s) URL. |
 | `audio_multiplex_mode` | <code>"stereo"</code> | The way in which the primary and backup audio are multiplexed in the input stream. One of 'stereo' for the primary in the left channel of the first audio stream and the backup in the right channel, or 'stream' for the primary in the first audio stream, and the backup in the second audio stream |
 | `authkeyfile` | `undef` | The authorized_keys file that sreview-keys should manage. If set to undef, the default authorized_keys file will be used. |
 | `autoreview_detect` | `undef` | The script to run when using sreview-autoreview |

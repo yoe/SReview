@@ -30,7 +30,8 @@ the latest run.
 1. Reads the talk and the path of its approved cut.
 2. Renders the opening and closing credit templates to images.
 3. Converts those images, and an apology image if the talk has one, into
-   five-second video clips that match the main video.
+   short video clips that match the main video. SVG templates produce
+   five-second clips; Synfig templates use their animation length.
 4. Concatenates the opening credits, the apology slide (if any), the main
    cut, and the closing credits.
 5. Encodes the result once for every configured output profile, adding
@@ -181,22 +182,22 @@ description, times, room, upstream ID, and the relative video path
 
 The opening and closing slides come from `preroll_template` and
 `postroll_template`. The lab sets both to
-`docs/examples/quickstart/title.svg`. That template uses the placeholders
+`docs/examples/quickstart/title.svg`. That template uses the SVG placeholders
 `@TITLE@`, `@SPEAKERS@`, and `@DATE@`; SVG templates also support `@ROOM@`,
 `@SUBTITLE@`, and `@APOLOGY@`, and SReview XML-escapes their values before
-substitution. SVG and Synfig templates are also processed by Mojo::Template
-with the talk in `$talk` since version 0.7, so they can use the talk object
-directly.
+substitution. The placeholders are SVG-only. Both SVG and Synfig templates
+are processed by Mojo::Template with the talk in `$talk`, so they can use the
+talk object directly.
 
 The lab's `title.svg` is 320x240, the same nominal size as the video.
 Templates should have the same nominal dimensions as the video, because
 the generated slide is concatenated with the main video rather than scaled
 to fit.
 
-Each slide becomes a five-second clip. If `input_profile` is set, SReview
-uses that profile to generate slide clips with properties that can be
-concatenated with the main video. If it is unset, as in the lab, the main
-input video is used as the reference.
+Each SVG slide becomes a five-second clip; a Synfig slide uses its animation
+length. If `input_profile` is set, SReview uses that profile to generate slide
+clips with properties that can be concatenated with the main video. If it is
+unset, as in the lab, the main input video is used as the reference.
 
 `template_format` selects `svg` or `synfig` for all templates. You cannot
 mix the two formats in one installation. If no `postroll_template` is set,

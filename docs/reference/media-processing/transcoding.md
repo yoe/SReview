@@ -41,9 +41,10 @@ if you do not use fixups.
 
 SVG templates and a static PNG postroll produce five-second credit segments.
 A Synfig template produces a segment whose length comes from the generated
-template animation. The template can use the SVG placeholders
-`@SPEAKERS@`, `@ROOM@`, `@TITLE@`, `@SUBTITLE@`, `@DATE@`, and `@APOLOGY@`,
-or the Mojo template variable `$talk`. The full template syntax is in the
+template animation. SVG templates can use the placeholders
+`@SPEAKERS@`, `@ROOM@`, `@TITLE@`, `@SUBTITLE@`, `@DATE@`, and `@APOLOGY@`.
+Both SVG and Synfig templates can use the Mojo template variable `$talk`.
+Synfig templates do not support the placeholders. The full template syntax is in the
 [`sreview-transcode` reference](../cli/sreview-transcode.md).
 
 !!! note "Generated credits are recreated"
