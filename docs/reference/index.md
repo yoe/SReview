@@ -30,7 +30,8 @@ queue claiming. [Final review](web-ui/final-review.md) documents the release
 and unpublish decisions. [Authentication](web-ui/authentication.md) covers
 sessions, user flags, and API keys. [Debian
 packages](deployment/debian-packages.md) describes the packaged components
-and services.
+and services; [reverse proxy](deployment/reverse-proxy.md) covers TLS, static
+media, and proxy configuration.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option
