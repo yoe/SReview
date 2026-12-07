@@ -77,8 +77,10 @@ this talk
 
 =item *
 
-Convert the preroll slide, postroll slide, and (if any) apology slide to
-a 5-second video with the same properties as the main raw video
+Convert the preroll slide, postroll slide, and (if any) apology slide to a
+video segment with the same properties as the main raw video. SVG templates
+and a static postroll use a five-second segment; a Synfig template uses the
+length of the generated template animation.
 
 =item *
 

@@ -88,6 +88,7 @@ nav:
           - Overview: reference/media-processing/index.md
           - Cutting: reference/media-processing/cutting.md
           - Previews: reference/media-processing/previews.md
+          - Transcoding: reference/media-processing/transcoding.md
       - Configuration:
           - Sources and precedence: reference/configuration/index.md
           - All options: reference/configuration/all-options.md

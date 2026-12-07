@@ -20,8 +20,10 @@ statically configured postroll PNG.
 - If an apology template is defined and the current talk has an apology
 note that is not zero length and not NULL, create the apology slide for
 this talk
-- Convert the preroll slide, postroll slide, and (if any) apology slide to
-a 5-second video with the same properties as the main raw video
+- Convert the preroll slide, postroll slide, and (if any) apology slide to a
+video segment with the same properties as the main raw video. SVG templates
+and a static postroll use a five-second segment; a Synfig template uses the
+length of the generated template animation.
 - For each of the configured profiles, transcode the concatenated version of
 preroll, apology (if available), main, and postroll videos to a production
 video. Multi-pass encoding is used where the profile enables it through
