@@ -102,6 +102,8 @@ nav:
       - Notifications: reference/notifications/index.md
       - Web interface:
           - Routes: reference/web-ui/routes.md
+          - Reviewing a talk: reference/web-ui/review-workflow.md
+          - Review troubleshooting: reference/web-ui/review-troubleshooting.md
           - Released metadata: reference/web-ui/released-metadata.md
       - Configuration:
           - Sources and precedence: reference/configuration/index.md

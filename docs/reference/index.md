@@ -21,7 +21,10 @@ contexts used for credits, metadata, email, and commands.
 announcements, final-review mail, and command actions. The
 [released metadata](web-ui/released-metadata.md) page documents the public
 JSON catalogue at `/released`. [Web routes](web-ui/routes.md) lists the public,
-review, volunteer, and administration URLs.
+review, volunteer, and administration URLs. [Reviewing a
+talk](web-ui/review-workflow.md) is the short guide for reviewers;
+[review troubleshooting](web-ui/review-troubleshooting.md) covers the
+controller details and broken-talk recovery for administrators.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option
