@@ -92,6 +92,7 @@ nav:
           - No-transcode output: reference/media-processing/notranscode.md
           - Upload and publishing: reference/media-processing/upload.md
           - Injection: reference/media-processing/injection.md
+          - Transcription: reference/media-processing/transcription.md
       - Configuration:
           - Sources and precedence: reference/configuration/index.md
           - All options: reference/configuration/all-options.md
