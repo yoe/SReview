@@ -72,7 +72,7 @@ value in this table. The special cases are noted below.
 | `broken` | Administrative terminal state for recordings that cannot be used. A reviewer can move a preview into this state, and an administrator can reset a broken talk for another review or re-cut. |
 | `needs_work` | Administrative terminal state for recordings that need significant manual work but may eventually be recoverable. |
 | `lost` | Administrative terminal state confirming that a recording is permanently unusable. |
-| `ignored` | Administrative terminal state for talks that should not be processed, for example talks that never happened or were not recorded. |
+| `ignored` | Import-managed state for talks that disappeared from the schedule. Import restores them to `waiting_for_files` if they reappear, so do not use it for a scheduled talk that should not be processed. |
 | `uninteresting` | Administrative terminal state for scheduled items with no useful content. |
 
 ### Transition notes

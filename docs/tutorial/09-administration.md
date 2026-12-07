@@ -95,7 +95,8 @@ state is `broken` or later in the enum:
 - `broken`: review found a problem that needs an administrator.
 - `needs_work`: the recording may be recoverable with manual work.
 - `lost`: the recording is permanently unusable.
-- `ignored`: the talk should not be processed.
+- `ignored`: import-managed state for a talk that disappeared from the
+  schedule; restored to `waiting_for_files` if it reappears.
 - `uninteresting`: the scheduled item has no useful content.
 
 The table shows the talk ID, title, speakers, track email, comments field,
@@ -136,8 +137,10 @@ For a broken talk, common administrator actions are:
    [Chapter 8](08-transcoding-publishing.md) explains how
    `sreview-transcode` inserts the apology slide after the opening credits
    when `apology_template` is configured.
-5. Mark the talk `lost`, `ignored`, or `uninteresting` when it should not
-   be processed.
+5. Mark the talk `lost`, `needs_work`, or `uninteresting` when it should not
+   be processed. Do not use `ignored` for a talk that remains in the
+   schedule; import uses that state for talks that disappear and restores
+   them if they return.
 
 Avoid changing a healthy talk's state by hand. The dispatcher and the
 review workflow normally own those transitions.
