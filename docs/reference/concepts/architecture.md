@@ -225,21 +225,9 @@ publishing the intermediate files does not publish the final videos; see the
 
 ## 5. Terminology
 
-| Term | Meaning |
-|---|---|
-| **Event** | A conference or other schedule grouping. A talk belongs to one event. |
-| **Room** | A physical recording location. Raw filenames and talks are matched by room. |
-| **Track** | A thematic grouping within an event. A talk may have no track. |
-| **Speaker** | A person associated with a talk. Speakers and talks have a many-to-many relationship. |
-| **Talk** | A scheduled item with a title, time, room, event, and review state. |
-| **Raw file** | An unprocessed recording in the input collection. Its database record is in `raw_files`. |
-| **Collection** | A named media store, such as input, intermediate, or output. |
-| **Correction** | A reviewed adjustment to start, end, length, audio offset, or audio channel. Corrections are stored per talk/property. |
-| **Review serial** | A counter incremented for each review round; it identifies the generated preview and is stored with corrections. |
-| **Nonce** | A stable random identifier used in review, final-review, and injection URLs. It is not a one-time token. |
-| **Slug** | The stable filename component for a talk in the output collection. Changing it after publication breaks existing output paths. |
-| **State** | The pipeline position of a talk. |
-| **Progress** | The status of the current state's work. |
+The [glossary](glossary.md) defines the core terms used across the
+documentation, including event, room, track, speaker, talk, raw file,
+collection, correction, review serial, nonce, slug, state, and progress.
 
 For the meaning and transitions of every state, see the
 [state machine reference](../state-machine.md). For the operational

@@ -5,8 +5,9 @@
 This section is the exhaustive lookup manual. It will cover configuration, CLI tools, states and progress, schedule parsers, file collections, media processing, templates, notifications, deployment, operations, and the database.
 
 Start with [Architecture and data model](concepts/architecture.md) for the
-runtime components, processing flow, database model, file collections, and
-core terminology. [Files and collections](files/index.md) documents the
+runtime components, processing flow, database model, and file collections.
+The [glossary](concepts/glossary.md) defines the core terms.
+[Files and collections](files/index.md) documents the
 storage backends, relative paths, extra collections, and the input,
 intermediate, and output layouts. [Schedule formats](schedule/index.md)
 introduces the import model, with the full

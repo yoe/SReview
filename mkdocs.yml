@@ -76,6 +76,7 @@ nav:
       - Overview: reference/index.md
       - Concepts:
           - Architecture and data model: reference/concepts/architecture.md
+          - Glossary: reference/concepts/glossary.md
       - Files and collections: reference/files/index.md
       - Schedule formats:
           - Overview: reference/schedule/index.md

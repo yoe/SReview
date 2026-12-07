@@ -93,24 +93,25 @@ multi-camera setup, for example, might record:
 - each individual camera feed;
 - the screen capture on its own.
 
-The mixed programme is the normal recording. It uses the empty stream
-value. The other recordings are alternate streams, each with its own
-`stream` value, such as `camera1`, `camera2`, or `screen`.
+In that example, the mixed programme is the recording with the empty stream
+value; it is the default. The other recordings are alternate streams, each
+with its own `stream` value, such as `camera1`, `camera2`, or `screen`.
 
 Detection stores each recording as a separate raw file. The `raw_talks` view
 matches a talk's `active_stream` against the raw file's `stream`, so only
 the selected stream contributes to the talk. A talk's active stream is
-empty by default, which selects the mixed programme.
+empty by default, which selects the recording with the empty stream value.
 
 To make this work:
 
-1. Record the mixed programme without a stream suffix and the alternates
-   with a suffix that identifies the stream.
+1. Record the default programme (the mixed programme here) without a stream
+   suffix and the alternates with a suffix that identifies the stream.
 2. Configure `parse_re` to capture that suffix as `stream`.
-3. Leave the talk's active stream empty to use the mixed programme.
-4. If the mixed programme is unusable, set the talk's **Active stream** to
-   an alternate stream in the overview edit dialog. A talk that has already
-   been cut must be cut again to use the new stream.
+3. Leave the talk's active stream empty to use the default recording (the
+   mixed programme in this example).
+4. If the default recording is unusable, set the talk's **Active stream**
+   to an alternate stream in the overview edit dialog. A talk that has
+   already been cut must be cut again to use the new stream.
 
 The default `parse_re` does not capture a stream suffix separately: its
 `room` capture is greedy, so `main-camera1` becomes room `main-camera1`
