@@ -17,6 +17,8 @@ parsed, and matched to talks. [Media processing](media-processing/index.md)
 covers cutting and the later stages that produce reviewable and final media.
 [Templates](templates/index.md) describes the template syntax, variables, and
 contexts used for credits, metadata, email, and commands.
+[Notifications](notifications/index.md) covers review notifications,
+announcements, final-review mail, and command actions.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option

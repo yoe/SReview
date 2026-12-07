@@ -99,6 +99,7 @@ nav:
           - Overview: reference/templates/index.md
           - Metadata templates: reference/templates/metadata-templates.md
           - Email templates: reference/templates/email-templates.md
+      - Notifications: reference/notifications/index.md
       - Configuration:
           - Sources and precedence: reference/configuration/index.md
           - All options: reference/configuration/all-options.md

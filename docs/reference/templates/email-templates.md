@@ -16,6 +16,19 @@ from an inline Mojo template. Three notification types exist:
 The overview URL is `<urlbase>/overview` in all three cases. `urlbase` is the
 public base URL of SReview, with any trailing slash removed.
 
+!!! warning "Do not use `$url` in announcement templates"
+
+    For `announce`, `$url` points to the review page, not to the published
+    video. Use a published-video source instead:
+
+    - [`$talk->eventurl`](../../developer/internal-api/talk/#eventurl), which
+      returns the talk page on the event website when `eventurl_format` is
+      set;
+    - an entry from
+      [`$talk->output_video_urls`](../../developer/internal-api/talk/#output_video_urls),
+      which contains published video URLs when `output_video_url_format` is
+      set.
+
 Email is sent only when the matching action list contains `email`. The
 `notification`, `announcing`, and `notify_final` states must also run
 `sreview-notify`; the default state action for the first two is
