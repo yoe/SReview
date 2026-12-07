@@ -16,15 +16,15 @@ state.
 | [No-transcode path](notranscode.md) | [`sreview-notranscode`](../cli/sreview-notranscode.md) | `transcoding` | Preview files published without re-encoding or credits |
 | [Upload and publishing](upload.md) | [`sreview-upload`](../cli/sreview-upload.md) | `uploading`, `publishing`, `syncing` | Files at their final URL |
 | Removal | [`sreview-upload`](../cli/sreview-upload.md) | `remove`, `removing` | Published files removed |
-| Injection | [`sreview-inject`](../cli/sreview-inject.md) | `injecting` | A supplied recording replacing the raw files |
+| [Injection](injection.md) | [`sreview-inject`](../cli/sreview-inject.md) | `injecting` | A supplied recording replacing the raw files |
 | Transcription | [`sreview-transcribe`](../cli/sreview-transcribe.md) | `transcribing` | Transcript or subtitle output |
 | Cleanup | `sreview-upload` | `uploading` | Intermediate or output files removed according to `cleanup` after the upload actions |
 
 The section currently documents [cutting](cutting.md), [previews](previews.md),
-[transcoding](transcoding.md), the [no-transcode path](notranscode.md), and
-[upload and publishing](upload.md). Detailed reference pages for injection
-and the other stages will follow. For the state transitions between these
-stages, see the
+[transcoding](transcoding.md), the [no-transcode path](notranscode.md),
+[upload and publishing](upload.md), and [injection](injection.md). Detailed
+reference pages for transcription, cleanup, and profiles will follow. For
+the state transitions between these stages, see the
 [state machine](../state-machine.md). For a guided example, see
 [Tutorial chapter 6](../../tutorial/06-cutting-previews.md).
 
