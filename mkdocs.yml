@@ -104,6 +104,7 @@ nav:
           - Routes: reference/web-ui/routes.md
           - Reviewing a talk: reference/web-ui/review-workflow.md
           - Review troubleshooting: reference/web-ui/review-troubleshooting.md
+          - Final review: reference/web-ui/final-review.md
           - Released metadata: reference/web-ui/released-metadata.md
       - Configuration:
           - Sources and precedence: reference/configuration/index.md

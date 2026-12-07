@@ -25,6 +25,8 @@ review, volunteer, and administration URLs. [Reviewing a
 talk](web-ui/review-workflow.md) is the short guide for reviewers;
 [review troubleshooting](web-ui/review-troubleshooting.md) covers the
 controller details and broken-talk recovery for administrators.
+[Final review](web-ui/final-review.md) documents the release and unpublish
+decisions.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option
