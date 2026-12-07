@@ -100,6 +100,8 @@ nav:
           - Metadata templates: reference/templates/metadata-templates.md
           - Email templates: reference/templates/email-templates.md
       - Notifications: reference/notifications/index.md
+      - Web interface:
+          - Released metadata: reference/web-ui/released-metadata.md
       - Configuration:
           - Sources and precedence: reference/configuration/index.md
           - All options: reference/configuration/all-options.md
