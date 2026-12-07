@@ -90,6 +90,7 @@ nav:
           - Previews: reference/media-processing/previews.md
           - Transcoding: reference/media-processing/transcoding.md
           - No-transcode output: reference/media-processing/notranscode.md
+          - Upload and publishing: reference/media-processing/upload.md
       - Configuration:
           - Sources and precedence: reference/configuration/index.md
           - All options: reference/configuration/all-options.md
