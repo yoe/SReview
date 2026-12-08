@@ -118,6 +118,7 @@ nav:
           - Scaling and multiple hosts: reference/deployment/scaling.md
       - Operations:
           - Backup and restore: reference/operations/backup-restore.md
+          - Monitoring and health checks: reference/operations/monitoring.md
           - Upgrades and migrations: reference/operations/upgrades.md
           - Released metadata: reference/web-ui/released-metadata.md
       - Configuration:

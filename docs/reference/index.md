@@ -43,7 +43,8 @@ hosts](deployment/scaling.md) covers dispatcher, web, encoder, database, and
 storage capacity. [Backup and restore](operations/backup-restore.md) covers
 the database, collections, configuration, and recovery order. [Upgrades and
 migrations](operations/upgrades.md) covers schema changes and mixed-version
-hosts.
+hosts. [Monitoring and health checks](operations/monitoring.md) covers
+service health, queue queries, and alerts.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option
