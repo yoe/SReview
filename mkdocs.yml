@@ -130,6 +130,7 @@ nav:
           - Sources and precedence: reference/configuration/index.md
           - Dispatch and scheduling: reference/configuration/dispatch-and-scheduling.md
           - Cutting and audio: reference/configuration/cutting-and-audio.md
+          - Paths and storage: reference/configuration/paths-and-storage.md
           - All options: reference/configuration/all-options.md
       - State machine: reference/state-machine.md
       - Command-line tools:
