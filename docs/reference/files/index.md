@@ -25,11 +25,63 @@ Two additional names are used by some commands:
   `accessmethods`. This is how injection and copy targets are defined.
 
 The input collection is special: `inputglob` is a glob pattern (or an
-equivalent prefix for a remote backend), not a directory path. This is for
-historical reasons; it is the only collection defined by a glob rather than
-a base path or URL. Future versions of SReview may use a different method for
-defining the input collection. The other collections use their configured
-value as a base path or base URL.
+equivalent prefix for a backend that cannot expand globs), not a directory
+path. This is for historical reasons; it is the only collection defined by a
+glob rather than a base path or URL. The other collections use their
+configured value as a base path or base URL.
+
+### How inputglob becomes the collection root
+
+For `direct`, `SFTP`, `HTTP`, and `HTTP::nginx::JSON`, SReview derives the
+collection root from the text before the first `*` in `inputglob` and strips
+trailing slashes. That prefix is the base; everything after it is the
+relative name stored in `raw_files.filename`.
+
+For example:
+
+```text
+inputglob: /srv/sreview/incoming/*/*/*
+root:      /srv/sreview/incoming
+file:      /srv/sreview/incoming/main/2026-06-01/13:00:00.mp4
+relname:   main/2026-06-01/13:00:00.mp4
+```
+
+`direct` expands the glob to enumerate files. `SFTP` and
+`HTTP::nginx::JSON` do not expand it; they use the derived prefix as the
+base and list recursively from there. Plain `HTTP` cannot list files at all,
+so it is suitable for workers that already know the relative name, not for
+detection.
+
+### inputglob with S3
+
+S3 has no glob support. Configure `inputglob` as the bucket name:
+
+```perl
+$inputglob = 'videos-bucket';
+$accessmethods->{input} = 'S3';
+```
+
+S3 uses the bucket name as the collection root and object keys as relative
+names. Do not use a filesystem glob or append a path below the bucket to
+`inputglob`. If the object keys share a prefix, include that prefix in the
+keys themselves; it then becomes part of the relative name.
+
+### Mixed input implementations
+
+Hosts may use different input implementations as long as they produce the
+same relative names. For a file stored as
+`main/2026-06-01/13:00:00.mp4`:
+
+| Host role | Implementation | `inputglob` | Relative name |
+|---|---|---|---|
+| Detection | `HTTP::nginx::JSON` | `https://video.example.org/incoming/*/*/*` | `main/2026-06-01/13:00:00.mp4` |
+| Encoder | `direct` | `/srv/sreview/incoming/*/*/*` | `main/2026-06-01/13:00:00.mp4` |
+| Encoder | `S3` | `videos-bucket` | `main/2026-06-01/13:00:00.mp4` |
+| Encoder | `SFTP` | `sftp://video.example.org/srv/sreview/incoming/*` | `main/2026-06-01/13:00:00.mp4` |
+
+The paths in each backend differ, but the part after the collection root must
+match. A host that derives a different relative name cannot find the raw file
+recorded by detection.
 
 The web interface serves the intermediate collection at the `vid_prefix`
 URL prefix. It must be reachable over HTTP(S) by the reviewer's browser; see
@@ -88,6 +140,12 @@ network filesystems such as NFS or sshfs. The input collection uses
 appears at its final path while it is being written. If that path is a live
 web root, clients can see an incomplete file. Use an upload step or an atomic
 publish if that matters.
+
+A `direct` collection can also be used where the operating system provides
+the connection, for example an sshfs mount. That works, but prefer an
+explicit collection implementation when one exists for the filesystem. A
+FUSE mount may fetch more data than SReview needs; an explicit collection
+implementation only requests the files SReview actually asks for.
 
 ### S3
 

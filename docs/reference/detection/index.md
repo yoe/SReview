@@ -47,6 +47,15 @@ These are ordinary configuration options; see
 [configuration options](../configuration/all-options.md) for how to set
 them.
 
+!!! note "`inputglob` is backend-specific"
+
+    For `direct`, `SFTP`, `HTTP`, and `HTTP::nginx::JSON`, SReview uses the
+    text before the first `*` as the collection root. For S3, configure
+    `inputglob` as the bucket name; S3 does not expand globs and object keys
+    are the relative names. Hosts using different implementations must derive
+    the same relative names. See
+    [how inputglob becomes the collection root](../files/index.md#how-inputglob-becomes-the-collection-root).
+
 ## The default filename pattern
 
 The default `parse_re` is:
