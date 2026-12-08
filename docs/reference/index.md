@@ -44,7 +44,8 @@ storage capacity. [Backup and restore](operations/backup-restore.md) covers
 the database, collections, configuration, and recovery order. [Upgrades and
 migrations](operations/upgrades.md) covers schema changes and mixed-version
 hosts. [Monitoring and health checks](operations/monitoring.md) covers
-service health, queue queries, and alerts.
+service health, queue queries, and alerts. [Security](operations/security.md)
+covers secrets, roles, public links, uploads, and hardening.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option
