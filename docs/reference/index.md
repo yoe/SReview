@@ -40,7 +40,8 @@ OpenShift](deployment/kubernetes.md) covers kubequeue dispatch.
 [Storage layouts](deployment/storage-layouts.md) covers shared filesystems,
 object storage, and host requirements. [Scaling and multiple
 hosts](deployment/scaling.md) covers dispatcher, web, encoder, database, and
-storage capacity.
+storage capacity. [Backup and restore](operations/backup-restore.md) covers
+the database, collections, configuration, and recovery order.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option
