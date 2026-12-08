@@ -61,8 +61,9 @@ A talk can become `broken` because:
 The `/admin/brokens` page lists talks in `broken` or a later state and shows
 their comments. The review page link is available from that table.
 
-Comments are stored in `commentlog`, not only in `talks.comments`. To inspect
-the history:
+Comments are stored in `commentlog`. The `talks.comments` column is a legacy
+alternate field used only by legacy pages, not by the current workflow. To
+inspect the history:
 
 ```sql
 SELECT logdate, state, comment

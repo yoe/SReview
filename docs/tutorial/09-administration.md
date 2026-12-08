@@ -99,10 +99,10 @@ state is `broken` or later in the enum:
   schedule; restored to `waiting_for_files` if it reappears.
 - `uninteresting`: the scheduled item has no useful content.
 
-The table shows the talk ID, title, speakers, track email, comments field,
-state, and a **review** link. The review link opens the normal review page
-with an administrator warning when the talk is not in `preview` or
-`broken`.
+The table shows the talk ID, title, speakers, track email, the legacy
+`comments` column, state, and a **review** link. The review link opens the
+normal review page with an administrator warning when the talk is not in
+`preview` or `broken`.
 
 The view joins the track table, so a problem-state talk without a track
 does not appear. The exercise uses **A second talk**, which has a track.
