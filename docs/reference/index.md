@@ -49,7 +49,9 @@ covers secrets, roles, public links, uploads, and hardening. [Disaster
 recovery](operations/disaster-recovery.md) covers data-loss scenarios and
 recovery procedures. [Production
 examples](operations/production-examples.md) gives starting configurations
-for small, medium, and large events.
+for small, medium, and large events. [Database access and common
+queries](database/index.md) covers the schema, tables, views, and operational
+SQL.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option
