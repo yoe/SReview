@@ -34,7 +34,8 @@ and services; [reverse proxy](deployment/reverse-proxy.md) covers TLS, static
 media, and proxy configuration. [Systemd services and
 cron](deployment/systemd.md) documents the units, dispatcher modes, and
 periodic commands. [Grid Engine](deployment/gridengine.md) covers scheduler
-setup and `qsub` state actions.
+setup and `qsub` state actions. [Docker](deployment/docker.md) documents the
+Compose stack and packaged service images.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option

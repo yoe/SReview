@@ -109,6 +109,7 @@ nav:
           - Authentication: reference/web-ui/authentication.md
       - Deployment:
           - Debian packages: reference/deployment/debian-packages.md
+          - Docker: reference/deployment/docker.md
           - Systemd services and cron: reference/deployment/systemd.md
           - Grid Engine: reference/deployment/gridengine.md
           - Reverse proxy: reference/deployment/reverse-proxy.md
