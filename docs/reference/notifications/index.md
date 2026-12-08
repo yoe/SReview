@@ -124,15 +124,16 @@ A minimal review-notification setup:
 
 ```perl
 $urlbase = 'https://review.example.org';
-$state_actions->{notification} = 'sreview-notify <%== $talkid %>';
 $notify_actions = ['email'];
 $notify_email_template = '/etc/sreview/notify-email.txt';
 $notify_email_subject = 'Review requested: <%== $title %>';
 $email_from = 'SReview <sreview@example.org>';
 ```
 
-Announcements and final-review notifications use the same pattern with the
-`announce` and `notify_final` prefixes and their corresponding state entries.
+Add `notification => 'sreview-notify <%== $talkid %>'` to your existing
+`state_actions` map. Announcements and final-review notifications use the
+same pattern with the `announce` and `notify_final` prefixes and their
+corresponding state entries.
 
 ## Common failures
 

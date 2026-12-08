@@ -143,9 +143,8 @@ For web uploads to work, the `injecting` state action must call
 `sreview-inject-job`, which locates the uploaded file and passes it to
 `sreview-inject`:
 
-```perl
-$state_actions->{injecting} = 'sreview-inject-job <%== $talkid %>';
-```
+Configure `injecting => 'sreview-inject-job <%== $talkid %>'` in the
+`state_actions` map.
 
 `sreview-inject-job` requires the talk's `active_stream` to be `injected` and
 looks up the uploaded file in `inject_collection` through `raw_files`. It

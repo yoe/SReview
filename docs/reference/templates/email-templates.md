@@ -166,9 +166,10 @@ $email_from = 'SReview <sreview@example.org>';
 $notify_actions = ['email'];
 $notify_email_template = '/etc/sreview/notify-email.txt';
 $notify_email_subject = 'Review requested: <%== $title %>';
-
-$state_actions->{notification} = 'sreview-notify <%== $talkid %>';
 ```
+
+Add `notification => 'sreview-notify <%== $talkid %>'` to your existing
+`state_actions` map.
 
 For announcements and final review:
 
@@ -176,13 +177,15 @@ For announcements and final review:
 $announce_actions = ['email'];
 $announce_email_template = '/etc/sreview/announce-email.txt';
 $announce_email_subject = 'Published: <%== $title %>';
-$state_actions->{announcing} = 'sreview-notify <%== $talkid %> announce';
 
 $notify_final_actions = ['email'];
 $notify_final_email_template = '/etc/sreview/final-email.txt';
 $notify_final_email_subject = 'Final review requested: <%== $title %>';
-$state_actions->{notify_final} = 'sreview-notify <%== $talkid %> notify_final';
 ```
+
+Add `announcing => 'sreview-notify <%== $talkid %> announce'` and
+`notify_final => 'sreview-notify <%== $talkid %> notify_final'` to the same
+`state_actions` map.
 
 Command actions in the same lists receive the same body variables and are
 run without a shell. See the

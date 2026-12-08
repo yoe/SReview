@@ -63,17 +63,9 @@ currently only supports transcribing from `.webm` files.
 
 ## State setup
 
-The `transcribing` state action runs the command:
-
-```perl
-$state_actions->{transcribing} = 'sreview-transcribe <%== $talkid %>';
-```
-
-To skip transcription, use:
-
-```perl
-$state_actions->{transcribing} = 'sreview-skip <%== $talkid %>';
-```
+Configure `transcribing => 'sreview-transcribe <%== $talkid %>'` in the
+`state_actions` map. To skip transcription, use
+`transcribing => 'sreview-skip <%== $talkid %>'` instead.
 
 See the [state machine](../state-machine.md) for the surrounding sequence.
 
