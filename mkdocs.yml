@@ -115,6 +115,7 @@ nav:
           - Kubernetes and OpenShift: reference/deployment/kubernetes.md
           - Reverse proxy: reference/deployment/reverse-proxy.md
           - Storage layouts: reference/deployment/storage-layouts.md
+          - Scaling and multiple hosts: reference/deployment/scaling.md
           - Released metadata: reference/web-ui/released-metadata.md
       - Configuration:
           - Sources and precedence: reference/configuration/index.md
