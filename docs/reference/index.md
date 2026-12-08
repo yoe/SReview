@@ -47,7 +47,9 @@ hosts. [Monitoring and health checks](operations/monitoring.md) covers
 service health, queue queries, and alerts. [Security](operations/security.md)
 covers secrets, roles, public links, uploads, and hardening. [Disaster
 recovery](operations/disaster-recovery.md) covers data-loss scenarios and
-recovery procedures.
+recovery procedures. [Production
+examples](operations/production-examples.md) gives starting configurations
+for small, medium, and large events.
 
 The [configuration overview](configuration/index.md) explains how SReview
 finds and merges configuration; the generated [configuration option
