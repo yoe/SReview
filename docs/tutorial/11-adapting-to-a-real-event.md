@@ -151,8 +151,8 @@ high-traffic site.
 
 The repository contains a Helm chart and an OpenShift template for
 container-based deployments. The Helm chart can run an internal PostgreSQL
-and MinIO; for a real large event, use external managed services or carefully
-operated storage. Treat the OpenShift template as a starting point, not as a
+and S3-compatible object store; for a real large event, use external managed
+services or carefully operated storage. Treat the OpenShift template as a starting point, not as a
 production-tested platform.
 
 ### Volunteers and rooms

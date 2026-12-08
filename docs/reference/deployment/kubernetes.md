@@ -10,7 +10,9 @@ jobs instead of running media commands locally.
     guaranteed to work. The external kubequeue controller also works, but it
     is not supported.
 
-SReview does not ship a Kubernetes operator or Helm chart. The dispatcher can
+SReview does not ship a Kubernetes operator. The repository contains a Helm
+chart and an OpenShift template, but neither has been tested recently. The
+dispatcher can
 create an object in the Kubernetes control plane for each job that needs to
 run. An external queue controller such as kubequeue can limit how many jobs
 run at once, but it is not part of SReview.
@@ -147,10 +149,16 @@ OpenShift exposes the Kubernetes API, but:
 
 The SReview configuration model is unchanged.
 
-## Helm
+## Helm and OpenShift templates
 
-There is no Helm chart in this repository. Manage the manifests with your
-normal GitOps or manifest workflow if you need templating.
+The repository contains `helm/sreview`, a Helm chart that deploys the web,
+master, and encoder components together with PostgreSQL and an S3-compatible
+object store. It has not been tested in a while; review `values.yaml`, the
+chart dependencies, and the image versions before using it.
+
+`openshift/sreview.yaml` is an OpenShift v3 template. Its README says it was
+tested on minishift, not in production. Treat both as starting points and
+verify them in your environment.
 
 ## Common failures
 
