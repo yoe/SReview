@@ -129,6 +129,7 @@ nav:
       - Configuration:
           - Sources and precedence: reference/configuration/index.md
           - Dispatch and scheduling: reference/configuration/dispatch-and-scheduling.md
+          - Cutting and audio: reference/configuration/cutting-and-audio.md
           - All options: reference/configuration/all-options.md
       - State machine: reference/state-machine.md
       - Command-line tools:
@@ -153,9 +154,7 @@ nav:
           - sreview-transcribe: reference/cli/sreview-transcribe.md
           - sreview-upload: reference/cli/sreview-upload.md
           - sreview-user: reference/cli/sreview-user.md
-  - How-to guides:
-      - Overview: how-to/index.md
-      - Install on a single host: how-to/install-single-host.md
+  - How-to guides: how-to/index.md
   - Developer manual:
       - Overview: developer/index.md
       - REST API: developer/rest-api.md
