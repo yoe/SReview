@@ -224,6 +224,7 @@ sreview-config --action=dump
 ## See also
 
 - [Configuration options](all-options.md)
+- [Dispatch and scheduling](dispatch-and-scheduling.md)
 - [`sreview-config`](../cli/sreview-config.md)
 - [Tutorial chapter 2: Set up a lab](../../tutorial/02-lab-setup.md)
 - [Tutorial chapter 10: Running the system](../../tutorial/10-running-the-system.md)
