@@ -161,6 +161,7 @@ nav:
       - Install on a single host: how-to/install-single-host.md
   - Developer manual:
       - Overview: developer/index.md
+      - Internal API overview: developer/internal-api/index.md
       - Testing: developer/testing.md
       - REST API: developer/rest-api.md
   - Current documentation:
