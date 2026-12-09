@@ -9,6 +9,8 @@ talk and adjust.
 The collections themselves are described in
 [Storage layouts](storage-layouts.md) and
 [Paths and storage configuration](../configuration/paths-and-storage.md).
+For an NFS example, see
+[Configure shared NFS storage](../../how-to/nfs-storage.md).
 
 ## Workdir
 
@@ -147,5 +149,6 @@ concurrent jobs.
 
 - [Storage layouts](storage-layouts.md)
 - [Paths and storage configuration](../configuration/paths-and-storage.md)
+- [Configure shared NFS storage](../../how-to/nfs-storage.md)
 - [Scaling and multiple hosts](scaling.md)
 - [Media processing](../media-processing/index.md)

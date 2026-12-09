@@ -131,7 +131,9 @@ Other sizing guidance:
 
 ## Storage and network scaling
 
-- Shared NFS or object storage lets workers run on separate hosts.
+- Shared NFS or object storage lets workers run on separate hosts. For a
+  tested NFS export and mount recipe, see
+  [Configure shared NFS storage](../../how-to/nfs-storage.md).
 - Local disks on each worker are fine for `workdir`, but not for the shared
   collections unless every host has the same data.
 - Object-store listings can become a bottleneck for detection; keep buckets

@@ -104,9 +104,11 @@ there.
 
 On every host that runs media jobs, create the same template and start the
 same number of instances. Each host needs its own `/etc/sreview/config.pm`,
-database access, and shared collections. If a host should handle only some
-states, omit the other states from its `state_actions`; a state absent from
-the map is ignored by that host's dispatchers.
+database access, and shared collections; see
+[Configure shared NFS storage](nfs-storage.md) for a tested layout. If a host
+should handle only some states, omit the other states from its
+`state_actions`; a state absent from the map is ignored by that host's
+dispatchers.
 
 ## Verify
 

@@ -16,6 +16,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Configure systemd services and cron](systemd-cron.md) | Debian system administrators |
 | [Configure multiple dispatchers without a DRM](multiple-dispatchers.md) | Debian system administrators |
 | [Set up a Grid Engine DRM](gridengine-drm.md) | Debian system administrators |
+| [Configure shared NFS storage](nfs-storage.md) | Debian system administrators |
 | [Set up volunteer reviewers](volunteer-reviewers.md) | Event organisers and administrators |
 
 More recipes will be added as the reference manual matures. Until then, see

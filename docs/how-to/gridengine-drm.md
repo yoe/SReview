@@ -19,7 +19,8 @@ The example uses two hosts:
 | `sreview-worker.example.org` | Grid Engine execution daemon, `sreview-encoder` |
 
 All hosts share PostgreSQL, the input collection, the intermediate and output
-collections, and `/etc/sreview/config.pm`. For a single host without a
+collections, and `/etc/sreview/config.pm`. For a shared NFS layout, see
+[Configure shared NFS storage](nfs-storage.md). For a single host without a
 scheduler, see [Configure systemd services and cron](systemd-cron.md).
 
 ## Prerequisites

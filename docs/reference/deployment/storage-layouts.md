@@ -62,6 +62,9 @@ Requirements:
 - read permission on the input collection for detection and encoding;
 - read access to `pubdir` for the web application.
 
+For a tested export and mount recipe, see
+[Configure shared NFS storage](../../how-to/nfs-storage.md).
+
 With `direct`, multipass logs and other sidecar files are written beside the
 output and remain visible to every process. With S3 or SFTP, they are not
 stored in the collection.

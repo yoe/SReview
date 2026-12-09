@@ -164,6 +164,7 @@ nav:
       - Configure systemd services and cron: how-to/systemd-cron.md
       - Configure multiple dispatchers without a DRM: how-to/multiple-dispatchers.md
       - Set up a Grid Engine DRM: how-to/gridengine-drm.md
+      - Configure shared NFS storage: how-to/nfs-storage.md
       - Set up volunteer reviewers: how-to/volunteer-reviewers.md
   - Developer manual:
       - Overview: developer/index.md

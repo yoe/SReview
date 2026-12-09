@@ -5,7 +5,8 @@ intermediate, and output files.
 
 SReview never opens a media path directly. Each collection has a base location
 and an access method. The relative names inside the collection are what every
-host and every component must agree on.
+host and every component must agree on. For a tested multi-host NFS setup, see
+[Configure shared NFS storage](../../how-to/nfs-storage.md).
 
 ## Collections and base locations
 
