@@ -30,12 +30,14 @@ perldoc -Ilib SReview::Files::Factory
 | `SReview::Template` | Mojo::Template wrapper with the talk object and legacy replacements. |
 | `SReview::Template::SVG` / `Synfig` | Credit-template rendering. |
 | `SReview::Credits` | Credit rendering, previews, and template selection. |
-| `SReview::Dispatch` | Selects pending talks for the dispatcher. |
 | `SReview::Web` | Mojolicious application, routes, helpers, sessions, and CSP. |
 | `SReview::Web::Controller::*` | Web and API request handlers. |
 | `SReview::API` | Embedded OpenAPI specification and API helpers. |
 | `SReview::Schedule::Base` and subclasses | Schedule parsing and import. |
-| `SReview::CodecMap` | Maps detected codec names to ffmpeg encoder names. |
+
+Small helpers used by individual scripts, such as `SReview::Dispatch` and
+`SReview::CodecMap`, are intentionally omitted from this conceptual map. Their
+POD is the reference for their behaviour.
 
 ## Typical call paths
 
