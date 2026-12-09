@@ -121,7 +121,8 @@ this is not the default mode of operation.
 
 Since the author is most familiar with `gridengine`, a short tutorial on
 how to set up a gridengine-based system follows. Instructions for other
-Distributed Resource Managers are welcome.
+Distributed Resource Managers are welcome. For a tested two-host example,
+see [Set up a Grid Engine DRM](how-to/gridengine-drm.md).
 
 - Make sure all hosts have a fixed IP address of some sort. This may be
   a VPN IP or something, but it must exist.
@@ -169,8 +170,10 @@ To add more worker machines to the system, install `gridengine-exec` on
 all other machines in the network. Then, perform the following tasks on
 the master:
 
-- Run `qconf -ae <hostname>` for each of the other hosts. This creates
-  "exec hosts" in the gridengine configuration.
+- Run `qconf -ae` for each of the other hosts. In the editor, set
+  `hostname` to the host's FQDN. This creates "exec hosts" in the gridengine
+  configuration. Do not pass the hostname as an argument; in SGE 8.1.9 that
+  argument is treated as a template name.
 - Run `qconf -mhgrp @allhosts`, and add the hostnames of the exechosts
   to the `hostlist` line.
 - If one or more of the newly added exec hosts have more or less CPU
@@ -196,6 +199,9 @@ the master:
 - If you prefer that the master host does not run any jobs (e.g.,
   because it is your fileserver and you don't want it to be distracted
   transcoding things), set its number of slots for a given queue to 0.
+- Add the master as a submit host with `qconf -as <master-fqdn>`. The package
+  adds it as an administrative host, but `qsub` is denied until it is also a
+  submit host.
 - Now run `qsub -q lowprio.q sleep 100`, and then run `qstat -q
   lowprio.q` a few times. You should see your job listed as `pending`
   first, and then after a few seconds it should be queued on a host.
@@ -203,6 +209,9 @@ the master:
   system (you can remove it forcibly before its time is up by way of
   `qdel <jobid>`, where jobid is the number of the job that `qstat` will
   show you and which `qsub` returned in its output).
+- If `qsub` fails with `your user id ... is lower than minimum user id
+  1000`, lower `min_uid` and `min_gid` in `qconf -mconf` to below the
+  `sreview` UID and GID, for example 100.
 - If that worked, make sure that all exechosts have access to the files
   they need (e.g., through NFS or Samba), that they have
   the `sreview-encoder` package installed, and that their

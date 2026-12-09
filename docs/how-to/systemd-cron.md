@@ -166,6 +166,7 @@ you remove the package, the packaged unit can no longer start. Remove the
 ## Related
 
 - [Single-host installation](install-single-host.md)
+- [Set up a Grid Engine DRM](gridengine-drm.md)
 - [Systemd services and cron reference](../reference/deployment/systemd.md)
 - [Dispatch and scheduling configuration](../reference/configuration/dispatch-and-scheduling.md)
 - [Monitoring and health checks](../reference/operations/monitoring.md)

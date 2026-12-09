@@ -58,24 +58,33 @@ shortest-running low-priority job when all slots are busy.
 
 ## Grid Engine setup
 
+The [Grid Engine DRM how-to](../../how-to/gridengine-drm.md) walks through a
+two-host master-plus-worker installation with tested commands.
+
 On the master host:
 
-1. Install `gridengine-master`, `gridengine-exec`, and
-   `gridengine-client`.
-2. Create the `smp` parallel environment with `qconf -ap smp`. Set its slot
-   count high enough for all hosts.
-3. Create the `@allhosts` host group with `qconf -ahgrp @allhosts` and add
-   the master hostname.
-4. Create `lowprio.q` with `qconf -aq lowprio.q`:
+1. Install `gridengine-master` and `gridengine-client`. Wait until
+   `gridengine-master.service` is active, then install `gridengine-exec`.
+   Installing all three in one transaction can leave `act_qmaster` empty.
+2. Add the master as a submit host with `qconf -as <master-fqdn>`. The
+   package adds the master as an administrative host, but not as a submit
+   host; `qsub` is denied until it is added.
+3. Create the `smp` parallel environment with `qconf -ap smp`. Set its slot
+   count to the total number of cores on all hosts.
+4. Create the `@allhosts` host group with `qconf -ahgrp @allhosts` and add
+   every execution host.
+5. Create `lowprio.q` with `qconf -aq lowprio.q`:
    - `slots` set to the per-host core count;
    - `pe_list` set to `smp`;
    - `hostlist` set to `@allhosts`.
-5. Create `hiprio.q` with `qconf -aq hiprio.q` using the same settings, plus
+6. Create `hiprio.q` with `qconf -aq hiprio.q` using the same settings, plus
    `subordinate_list = slots=X(lowprio.q:0:sr)`, where `X` matches its
    `slots` value.
 
-Add more execution hosts with `qconf -ae <hostname>`, then add them to
-`@allhosts` with `qconf -mhgrp @allhosts`.
+Add each additional execution host with `qconf -ae`, which opens an editor.
+Set `hostname` to the host's FQDN. Do not pass the hostname as an argument:
+in SGE 8.1.9, `qconf -ae <hostname>` treats the argument as a template name.
+Then add it to `@allhosts` with `qconf -mhgrp @allhosts`.
 
 If hosts have different core counts, set per-host slots:
 
@@ -86,7 +95,34 @@ slots 8,[newbox.example.com=16],[oldthing.example.com=4]
 To keep a host out of a queue, set its slots to `0` for that queue. Running
 jobs are allowed to finish; no new jobs start there.
 
+## Allow the sreview user
+
+Grid Engine defaults `min_uid` and `min_gid` to `1000`. Debian creates
+`sreview` as a system user, so job submission is rejected with
+`your user id ... is lower than minimum user id 1000`.
+
+Run `id -u sreview` and `id -g sreview`, then lower both values in
+`qconf -mconf` to below those IDs, for example `100`. Use the smallest value
+that admits `sreview`; lowering the floor also affects other system users.
+
+Alternatively, give `sreview` a UID and GID above `1000` on every host and
+keep Grid Engine's defaults. With shared NFS storage, the `sreview` UID and
+GID must match on every host either way; NFS ownership is numeric, not
+name-based. Changing the UID after data exists also requires updating file
+ownership.
+
 ## Verifying Grid Engine
+
+Check that every execution host is visible and active:
+
+```bash
+qhost
+qstat -f
+```
+
+`qhost` lists each host with load and memory values. `qstat -f` lists the
+queue instances on each host; a blank `states` column means the host is
+active.
 
 Submit a test job and watch it:
 
@@ -95,7 +131,9 @@ qsub -q lowprio.q sleep 100
 qstat -q lowprio.q
 ```
 
-The job should move from pending to running. Remove it early with:
+The job should move from pending to running. After it finishes,
+`qacct -j <jobid>` shows the execution host and exit status. Remove it early
+with:
 
 ```bash
 qdel <jobid>
@@ -140,8 +178,19 @@ submission command while keeping the same state keys and template variables.
   host, or the host group is incomplete.
 - **`qsub: command not found`.** Install `gridengine-client` on the
   dispatcher host.
+- **`your user id ... is lower than minimum user id 1000`.** Lower
+  `min_uid` and `min_gid` in `qconf -mconf` to below the `sreview` UID and
+  GID.
+- **`host ... is neither submit nor admin host`.** Add the master with
+  `qconf -as <master-fqdn>` and run `qconf` from that host.
+- **`act_qmaster` is empty.** Install the master before the execution daemon,
+  or write the master FQDN to
+  `/var/lib/gridengine/default/common/act_qmaster` and restart qmaster.
 - **Jobs fail immediately.** The execution host lacks `sreview-encoder`, the
   configuration is not synchronized, or the collections are not mounted.
+- **`can't chdir to ...`.** `-cwd` uses the submitting directory. Run the
+  dispatcher from a directory the `sreview` user can read, such as `/`, or
+  remove `-cwd` from the state action.
 - **DNS or hostname errors.** Ensure fixed addresses and working forward and
   reverse resolution for every host.
 - **A stage never runs.** It has no `state_actions` entry, or the dispatcher
@@ -151,10 +200,12 @@ submission command while keeping the same state keys and template variables.
 - **Output files are missing.** Check the `-e` and `-o` directories and
   `script_output`.
 - **The dispatcher will not start.** The packaged unit requires
-  `gridengine-master.service`; adjust it if the master runs elsewhere.
+  `gridengine-master.service`; run the dispatcher on the master host or
+  provide that unit locally.
 
 ## See also
 
+- [Set up a Grid Engine DRM](../../how-to/gridengine-drm.md)
 - [Systemd services and cron](systemd.md)
 - [Debian packages](debian-packages.md)
 - [`sreview-dispatch`](../cli/sreview-dispatch.md)

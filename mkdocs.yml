@@ -161,6 +161,7 @@ nav:
       - Install on a single host: how-to/install-single-host.md
       - Put SReview behind TLS: how-to/tls-reverse-proxy.md
       - Configure systemd services and cron: how-to/systemd-cron.md
+      - Set up a Grid Engine DRM: how-to/gridengine-drm.md
       - Set up volunteer reviewers: how-to/volunteer-reviewers.md
   - Developer manual:
       - Overview: developer/index.md
