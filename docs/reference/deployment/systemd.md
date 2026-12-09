@@ -51,7 +51,8 @@ $query_limit = 1;
 
 Each dispatcher claims at most one job per loop, leaving work for the others.
 The dispatcher releases its database lock before running the state command so
-the worker can proceed.
+the worker can proceed. For the systemd units, see
+[Configure multiple dispatchers without a DRM](../../how-to/multiple-dispatchers.md).
 
 ### With an external scheduler
 

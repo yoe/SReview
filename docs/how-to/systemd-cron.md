@@ -73,8 +73,9 @@ That command rewrites the whole file and removes custom comments; edit
 `/etc/sreview/config.pm` directly if you have local comments to keep.
 
 The packaged unit is a single dispatcher instance. For one dispatcher per
-worker core without a scheduler, use template units or separate instances;
-with an external scheduler, keep `query_limit=0` and one dispatcher.
+worker core without a scheduler, see
+[Configure multiple dispatchers without a DRM](multiple-dispatchers.md). With
+an external scheduler, keep `query_limit=0` and one dispatcher.
 
 ### 4. Make sure cron is installed
 

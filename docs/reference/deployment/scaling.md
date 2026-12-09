@@ -23,6 +23,10 @@ the command, leaving work for the other instances.
 
 Do not run more dispatchers than you have useful worker capacity.
 
+For a tested systemd template that keeps the packaged unit as the first
+instance, see
+[Configure multiple dispatchers without a DRM](../../how-to/multiple-dispatchers.md).
+
 ### With an external scheduler
 
 Run one dispatcher for the whole network and set:
