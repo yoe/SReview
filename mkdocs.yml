@@ -165,6 +165,7 @@ nav:
       - Configure multiple dispatchers without a DRM: how-to/multiple-dispatchers.md
       - Set up a Grid Engine DRM: how-to/gridengine-drm.md
       - Configure shared NFS storage: how-to/nfs-storage.md
+      - Import a Pentabarf XML schedule: how-to/pentabarf-import.md
       - Set up volunteer reviewers: how-to/volunteer-reviewers.md
   - Developer manual:
       - Overview: developer/index.md

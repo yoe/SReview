@@ -17,6 +17,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Configure multiple dispatchers without a DRM](multiple-dispatchers.md) | System administrators |
 | [Set up a Grid Engine DRM](gridengine-drm.md) | System administrators |
 | [Configure shared NFS storage](nfs-storage.md) | System administrators |
+| [Import a Pentabarf XML schedule](pentabarf-import.md) | System administrators |
 | [Set up volunteer reviewers](volunteer-reviewers.md) | Event organisers and administrators |
 
 More recipes will be added as the reference manual matures. Until then, see
