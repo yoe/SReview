@@ -46,23 +46,8 @@ When `vid_prefix` contains a host, the application adds that host to its
 The `sreview-web` package installs an example site at
 `/etc/apache2/sites-available/sreview-web.conf`. It proxies the application to
 `localhost:8080`, serves the public assets, aliases the JavaScript libraries,
-and leaves `/video` to Apache.
-
-For the default `/video` prefix, add an alias from the URL to `pubdir`:
-
-```apache
-Alias /video /srv/sreview/web/public
-<Directory /srv/sreview/web/public>
-    Require all granted
-    Options +Indexes
-</Directory>
-
-ProxyPass /video !
-ProxyPass /.well-known !
-ProxyPass / http://127.0.0.1:8080/ keepalive=on
-ProxyPassReverse / http://127.0.0.1:8080/
-RequestHeader set X-Forwarded-Proto "https"
-```
+maps `/video/` to `pubdir` with directory listing disabled, and sets an
+upload-size limit and proxy timeouts for injection uploads.
 
 The packaged example also sets HSTS, `X-Frame-Options: DENY`, and
 `X-Content-Type-Options: nosniff`. Replace the example hostname and enable
