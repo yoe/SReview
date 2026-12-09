@@ -197,6 +197,7 @@ database load, and queue wait time before adding hardware.
 - [Grid Engine](gridengine.md)
 - [Kubernetes and OpenShift](kubernetes.md)
 - [Storage layouts](storage-layouts.md)
+- [Storage sizing](storage-sizing.md)
 - [Reverse proxy](reverse-proxy.md)
 - [State machine](../state-machine.md)
 - [Configuration options](../configuration/all-options.md)

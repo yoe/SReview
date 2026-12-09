@@ -20,6 +20,9 @@ name for S3), and its collection root is derived from the text before the
 first `*`. See
 [how inputglob becomes the collection root](../files/index.md#how-inputglob-becomes-the-collection-root).
 
+For per-talk sizing of the intermediate and output collections, see
+[Storage sizing](../deployment/storage-sizing.md).
+
 For `direct`, `SFTP`, `HTTP`, and `HTTP::nginx::JSON`, the collection root is
 the configured base path or URL. For S3, use the bucket name as the base.
 
@@ -109,6 +112,12 @@ $script_output = '/srv/sreview/script-output';
 
 Both directories are host-local concerns; other components do not need the
 same values, although they must be writable by the `sreview` user.
+
+S3, SFTP, and HTTP input access also download collection objects into
+`workdir` before processing. Size `workdir` for those downloads as well as for
+cut and transcode output. For a sizing method based on the files
+`sreview-cut` writes, see
+[Storage sizing](../deployment/storage-sizing.md#workdir).
 
 ## Extra collections
 

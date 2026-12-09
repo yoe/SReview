@@ -167,6 +167,9 @@ The intermediate collection is usually the largest and fastest-growing:
 Plan cleanup and retention. The output collection grows more slowly but must
 be backed up or published. PostgreSQL needs its own space and backup.
 
+For a per-talk estimate covering cut output, previews, output profiles, and
+`cleanup` retention, see [Storage sizing](storage-sizing.md).
+
 With `direct`, multipass logs add a small amount per output file. With S3 or
 SFTP, plan for object-store growth instead.
 
@@ -219,6 +222,7 @@ re-running the pipeline.
 ## See also
 
 - [Files and collections](../files/index.md)
+- [Storage sizing](storage-sizing.md)
 - [Reverse proxy](reverse-proxy.md)
 - [Systemd services and cron](systemd.md)
 - [Grid Engine](gridengine.md)

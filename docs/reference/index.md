@@ -38,7 +38,9 @@ setup and `qsub` state actions. [Docker](deployment/docker.md) documents the
 Compose stack and packaged service images. [Kubernetes and
 OpenShift](deployment/kubernetes.md) covers kubequeue dispatch.
 [Storage layouts](deployment/storage-layouts.md) covers shared filesystems,
-object storage, and host requirements. [Scaling and multiple
+object storage, and host requirements. [Storage
+sizing](deployment/storage-sizing.md) covers workdir, intermediate, and
+output capacity, including the effect of `cleanup`. [Scaling and multiple
 hosts](deployment/scaling.md) covers dispatcher, web, encoder, database, and
 storage capacity. [Backup and restore](operations/backup-restore.md) covers
 the database, collections, configuration, and recovery order. [Upgrades and

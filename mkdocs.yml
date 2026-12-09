@@ -115,6 +115,7 @@ nav:
           - Kubernetes and OpenShift: reference/deployment/kubernetes.md
           - Reverse proxy: reference/deployment/reverse-proxy.md
           - Storage layouts: reference/deployment/storage-layouts.md
+          - Storage sizing: reference/deployment/storage-sizing.md
           - Scaling and multiple hosts: reference/deployment/scaling.md
       - Operations:
           - Backup and restore: reference/operations/backup-restore.md
