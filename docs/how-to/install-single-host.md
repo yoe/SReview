@@ -3,7 +3,7 @@
 **Goal:** install a working SReview instance on one Debian host for a real
 event.
 
-**Audience:** Debian system administrators.
+**Audience:** System administrators.
 
 ## When to use this
 

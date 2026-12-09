@@ -3,7 +3,7 @@
 **Goal:** run one `sreview-dispatch` process per CPU core without using a
 Distributed Resource Manager.
 
-**Audience:** Debian system administrators.
+**Audience:** System administrators.
 
 ## When to use this
 

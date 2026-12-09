@@ -3,7 +3,7 @@
 **Goal:** expose SReview over HTTPS through Apache while keeping the
 application on localhost.
 
-**Audience:** Debian system administrators.
+**Audience:** System administrators.
 
 ## When to use this
 

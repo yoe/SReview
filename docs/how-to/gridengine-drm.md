@@ -2,7 +2,7 @@
 
 **Goal:** make SReview submit media jobs to a two-host Grid Engine cluster.
 
-**Audience:** Debian system administrators.
+**Audience:** System administrators.
 
 ## When to use this
 

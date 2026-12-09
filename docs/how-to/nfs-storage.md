@@ -3,7 +3,7 @@
 **Goal:** put SReview's input, intermediate, and output collections on one NFS
 export so every host sees the same relative names.
 
-**Audience:** Debian system administrators.
+**Audience:** System administrators.
 
 ## When to use this
 

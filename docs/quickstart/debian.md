@@ -1,6 +1,6 @@
 # Debian package quickstart
 
-**Audience:** Debian system administrators who want the shortest tested path
+**Audience:** System administrators who want the shortest tested path
 from Debian packages to a reviewed, transcoded SReview talk.
 
 This path installs SReview system-wide on one Debian host. Use a disposable

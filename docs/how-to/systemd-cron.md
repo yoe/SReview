@@ -3,7 +3,7 @@
 **Goal:** make SReview’s web and dispatch services persistent and schedule
 detection and schedule import.
 
-**Audience:** Debian system administrators.
+**Audience:** System administrators.
 
 ## When to use this
 
