@@ -160,6 +160,7 @@ nav:
       - Overview: how-to/index.md
       - Install on a single host: how-to/install-single-host.md
       - Put SReview behind TLS: how-to/tls-reverse-proxy.md
+      - Set up volunteer reviewers: how-to/volunteer-reviewers.md
   - Developer manual:
       - Overview: developer/index.md
       - Internal API overview: developer/internal-api/index.md
