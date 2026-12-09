@@ -231,6 +231,7 @@ and recovering from a failed job.
 
 ## See also
 
+- [Database schema](schema.md)
 - [Architecture and data model](../concepts/architecture.md)
 - [State machine](../state-machine.md)
 - [Monitoring and health checks](../operations/monitoring.md)
