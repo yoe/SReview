@@ -23,8 +23,9 @@ Requires=postgresql.service
 Requires=gridengine-master.service
 ```
 
-A host without Grid Engine must adjust or replace the unit before the service
-can start.
+A host without Grid Engine must install `gridengine-master` before the service
+can start. The package is a unit dependency even when SReview does not use a
+scheduler. See [Configure systemd services and cron](../../how-to/systemd-cron.md).
 
 The `sreview-detect` package installs this cron job:
 
@@ -42,7 +43,7 @@ deployment modes.
 ### Without an external scheduler
 
 This is the default mode. Run one dispatcher per CPU core on every host that
-performs work, and set:
+performs work, and keep the default `$query_limit = 1`:
 
 ```perl
 $query_limit = 1;
@@ -138,7 +139,7 @@ with `systemctl start`; add a drop-in if you want automatic restarts.
 ## Common failures
 
 - **`sreview-dispatch` does not start.** The packaged unit requires
-  `gridengine-master.service`; adjust it if Grid Engine is not used.
+  `gridengine-master.service`; install `gridengine-master` if it is missing.
 - **The dispatcher does nothing.** No state in `state_actions` matches the
   pending talks, the event name is wrong, or the talks are not at progress
   `waiting`.

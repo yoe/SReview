@@ -13,6 +13,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 |---|---|
 | [Install SReview on a single host](install-single-host.md) | Debian system administrators |
 | [Put SReview behind a TLS reverse proxy](tls-reverse-proxy.md) | Debian system administrators |
+| [Configure systemd services and cron](systemd-cron.md) | Debian system administrators |
 | [Set up volunteer reviewers](volunteer-reviewers.md) | Event organisers and administrators |
 
 More recipes will be added as the reference manual matures. Until then, see
