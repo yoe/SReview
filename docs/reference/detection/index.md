@@ -252,6 +252,7 @@ media produces no overlap and leaves the talk waiting.
 ## See also
 
 - [Configure filename detection](../../how-to/filename-detection.md)
+- [Fix timezone or start-time mismatches](../../how-to/timezone-mismatch.md)
 - [Tutorial chapter 5: Add recordings and run detection](../../tutorial/05-recordings-detection.md)
 - [Tutorial chapter 6: Cutting and previews](../../tutorial/06-cutting-previews.md)
 - [`sreview-detect`](../cli/sreview-detect.md)

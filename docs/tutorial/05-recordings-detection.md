@@ -61,7 +61,9 @@ system, detection places the file at the wrong time and the talk does not
 match.
 
 For a recorder with a different directory or time layout, see
-[Configure filename detection](../how-to/filename-detection.md).
+[Configure filename detection](../how-to/filename-detection.md). If a
+recording exists but has no overlap with its talk, see
+[Fix timezone or start-time mismatches](../how-to/timezone-mismatch.md).
 
 `starttime_source` is `parse_re` in the lab, so the start time comes from the
 filename. The alternative, `attribute`, reads the file's creation time from

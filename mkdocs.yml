@@ -168,6 +168,7 @@ nav:
       - Import a Pentabarf XML schedule: how-to/pentabarf-import.md
       - Import a Wafer schedule: how-to/wafer-import.md
       - Configure filename detection: how-to/filename-detection.md
+      - Fix timezone or start-time mismatches: how-to/timezone-mismatch.md
       - Set up volunteer reviewers: how-to/volunteer-reviewers.md
   - Developer manual:
       - Overview: developer/index.md
