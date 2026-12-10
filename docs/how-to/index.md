@@ -19,6 +19,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Configure shared NFS storage](nfs-storage.md) | System administrators |
 | [Import a Pentabarf XML schedule](pentabarf-import.md) | System administrators |
 | [Import a Wafer schedule](wafer-import.md) | System administrators |
+| [Configure filename detection](filename-detection.md) | System administrators |
 | [Set up volunteer reviewers](volunteer-reviewers.md) | Event organisers and administrators |
 
 More recipes will be added as the reference manual matures. Until then, see

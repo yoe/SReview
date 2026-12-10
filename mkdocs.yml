@@ -167,6 +167,7 @@ nav:
       - Configure shared NFS storage: how-to/nfs-storage.md
       - Import a Pentabarf XML schedule: how-to/pentabarf-import.md
       - Import a Wafer schedule: how-to/wafer-import.md
+      - Configure filename detection: how-to/filename-detection.md
       - Set up volunteer reviewers: how-to/volunteer-reviewers.md
   - Developer manual:
       - Overview: developer/index.md
