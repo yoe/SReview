@@ -113,6 +113,10 @@ $anonreviews = 1;
 1;
 ```
 
+The file must end with `1;`. SReview loads it with Perl's `do`, so the final
+expression must be true. Put assignments before the final `1;`; appending a
+false value after it makes the loader reject the file.
+
 Values use Perl syntax, so arrays and hashes use normal Perl references.
 The generated file uses `Data::Dumper` formatting. It uses single-quoted
 strings; use single quotes for values containing `@`, such as email
