@@ -225,7 +225,8 @@ Vera has `isadmin = f` and `isvolunteer = t`.
 - **Anonymous reviewer**: no login at all. Review URLs use a talk nonce, and
   the `anonreviews` configuration value controls whether the overview and
   review links are discoverable without credentials. The review URL itself
-  does not require authentication.
+  does not require authentication. See
+  [Enable anonymous reviews](../how-to/anonymous-reviews.md).
 
 A speaker is not automatically a user. The speaker record carries the
 email address used for notifications; a login account is a separate object.

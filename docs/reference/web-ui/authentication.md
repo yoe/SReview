@@ -129,6 +129,7 @@ who are not logged in. Review links themselves are always anonymous.
 ## See also
 
 - [Web routes](routes.md)
+- [Enable anonymous reviews](../../how-to/anonymous-reviews.md)
 - [Volunteer workflow](volunteer-workflow.md)
 - [Reviewing a talk](review-workflow.md)
 - [Configuration options](../configuration/all-options.md)
