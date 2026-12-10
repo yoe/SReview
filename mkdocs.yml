@@ -166,6 +166,7 @@ nav:
       - Set up a Grid Engine DRM: how-to/gridengine-drm.md
       - Configure shared NFS storage: how-to/nfs-storage.md
       - Import a Pentabarf XML schedule: how-to/pentabarf-import.md
+      - Import a Wafer schedule: how-to/wafer-import.md
       - Set up volunteer reviewers: how-to/volunteer-reviewers.md
   - Developer manual:
       - Overview: developer/index.md

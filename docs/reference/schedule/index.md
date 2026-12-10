@@ -74,6 +74,7 @@ supports them, or accept the duplicate rows for now.
 ## See also
 
 - [Import a Pentabarf XML schedule](../../how-to/pentabarf-import.md)
+- [Import a Wafer schedule](../../how-to/wafer-import.md)
 - [YAML schedule format](yaml.md)
 - [`sreview-import`](../cli/sreview-import.md)
 - [Configuration sources and precedence](../configuration/index.md)

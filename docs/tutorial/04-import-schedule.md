@@ -215,7 +215,8 @@ and options:
 
 - **Pentabarf XML** (`penta`) uses the conference management XML format.
   See [Import a Pentabarf XML schedule](../how-to/pentabarf-import.md).
-- **Wafer** (`wafer`) uses the Wafer schedule format.
+- **Wafer** (`wafer`) uses the Wafer schedule format. See
+  [Import a Wafer schedule](../how-to/wafer-import.md).
 - **iCalendar** (`ics`) uses an ICS export; its filtering support is
   parser-specific.
 - **Multi** (`multi`) combines schedules from several sources.
