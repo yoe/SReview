@@ -208,7 +208,8 @@ An apology slide is inserted after the opening credits when the talk has a
 non-empty `apologynote` and `apology_template` is configured. The template
 is required as soon as any talk has an apology note. The lab has neither an
 apology note nor an `apology_template`, so the apology path is not
-exercised here.
+exercised here. See [Add an apology slide](../how-to/apology-slide.md) for a
+tested configuration.
 
 ## 6. Profiles and multi-pass encoding
 

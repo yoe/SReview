@@ -173,6 +173,7 @@ nav:
       - Set up volunteer reviewers: how-to/volunteer-reviewers.md
       - Configure notifications: how-to/notifications.md
       - Manage talk review states: how-to/manage-review-states.md
+      - Add an apology slide: how-to/apology-slide.md
   - Developer manual:
       - Overview: developer/index.md
       - Internal API overview: developer/internal-api/index.md

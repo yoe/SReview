@@ -25,6 +25,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Set up volunteer reviewers](volunteer-reviewers.md) | Event organisers and administrators |
 | [Configure notifications](notifications.md) | System administrators |
 | [Manage talk review states](manage-review-states.md) | System administrators and event organisers |
+| [Add an apology slide](apology-slide.md) | System administrators |
 
 More recipes will be added as the reference manual matures. Until then, see
 the [installation](../installation.md) and [production](../production.md)
