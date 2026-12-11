@@ -173,14 +173,7 @@ you need to compare it.
 - SVG and Synfig templates cannot be mixed; `template_format` selects one for
   all credit and apology slides.
 - The apology text is XML-escaped for SVG templates.
-- Tested on Debian 13 with SReview 0.11.1-1 using `title.svg` for the credits
-  and a custom SVG apology template. The transcode log included
-  `quickstart-talk-sorry.mkv` in the concat list, and the output duration was
-  35.1 seconds for a 20-second main video with two five-second credits and a
-  five-second apology. `sreview-titles` generated `pre.png`, `post.png`, and
-  `sorry.png`, and the review `sorry` endpoint returned a PNG image after the
-  web service reloaded the template configuration. Test output and templates
-  were removed afterward.
+- Tested on Debian 13 with SReview 0.12.0-1 and Media::Convert 1.6.1-2~1.
 
 ## Related
 

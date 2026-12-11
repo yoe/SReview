@@ -112,11 +112,7 @@ those files manually if they are no longer wanted.
   credit rendering.
 - The parent profile and settings must be supported by the installed
   Media::Convert and ffmpeg.
-- Tested on Debian 13 with SReview 0.11.1-1 using `webm` plus an
-  `archivevp9` profile derived from `vp9` with `exten = archive.webm` and
-  `videobitrate = 1500k`. The transcode produced both files, and `ffprobe`
-  reported VP9 video and Opus audio in the custom output. Test output and
-  configuration were removed afterward.
+- Tested on Debian 13 with SReview 0.11.1-1 and Media::Convert 1.4.1-1.
 
 ## Related
 
