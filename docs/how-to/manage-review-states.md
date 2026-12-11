@@ -105,7 +105,37 @@ Requirements:
 `sreview-reply` does not change the talk state or progress. It is a
 communication tool, not a recovery action.
 
-### 3. Check before changing a state
+### 3. Reset a review submitted incorrectly
+
+When a reviewer submitted wrong start/end or audio corrections, or approved a
+bad preview, choose the recovery path based on the current state:
+
+- **Still in `preview` or `broken`:** open the review page and use **Restore
+  original**. This clears the accumulated corrections and sets the state to
+  `cutting`, so the talk is cut and previewed again.
+- **Already in `transcoding`, `uploading`, or later:** open the overview as an
+  administrator and set the state to `cutting`. Do not try to undo corrections
+  by entering reverse values; corrections are cumulative.
+- **Already published:** use the unpublish/remove path first. Moving a
+  published talk to `broken` does not remove the video.
+
+!!! warning "Changing state does not stop state jobs"
+
+    Changing a talk's state does not interrupt a job that is already running
+    for the previous state. State jobs are also not guaranteed to check the
+    talk's current state before performing their actions.
+
+    Before changing the state in the web interface, abort any running job for
+    the talk.
+
+    If a Distributed Resource Manager (DRM) is used, also remove jobs that are
+    queued but not yet running.
+
+A reset or a broken review can change the correction serial, so existing
+review or video links may stop pointing at the current material. Re-cutting
+creates a fresh preview and new links.
+
+### 4. Check before changing a state
 
 Before moving a talk, confirm:
 
@@ -169,8 +199,10 @@ add a new comment explaining the correction.
   cannot express the change.
 - Tested on Debian 13 with SReview 0.11.1-1. The `commentlog` and
   `sreview-reply` path was exercised with a scripted editor: the reply was
-  delivered to the speaker address and stored as a new comment. The overview
-  page remains the documented path for the state changes themselves.
+  delivered to the speaker address and stored as a new comment. The review
+  page's complete-reset action was exercised and set a preview talk to
+  `cutting`. The overview page remains the documented path for the other
+  state changes.
 
 ## Related
 
