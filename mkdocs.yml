@@ -171,7 +171,7 @@ nav:
       - Fix timezone or start-time mismatches: how-to/timezone-mismatch.md
       - Enable anonymous reviews: how-to/anonymous-reviews.md
       - Set up volunteer reviewers: how-to/volunteer-reviewers.md
-      - Send email notifications to speakers: how-to/email-notifications.md
+      - Configure notifications: how-to/notifications.md
   - Developer manual:
       - Overview: developer/index.md
       - Internal API overview: developer/internal-api/index.md

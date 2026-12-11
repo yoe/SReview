@@ -153,7 +153,7 @@ corresponding state entries.
 
 ## See also
 
-- [Send email notifications to speakers](../../how-to/email-notifications.md)
+- [Configure notifications](../../how-to/notifications.md)
 - [`sreview-notify`](../cli/sreview-notify.md)
 - [`sreview-reply`](../cli/sreview-reply.md)
 - [Email templates](../templates/email-templates.md)
