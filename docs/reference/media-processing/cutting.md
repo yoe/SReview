@@ -170,6 +170,7 @@ finishes.
 
 ## See also
 
+- [Change audio normalization](../../how-to/audio-normalization.md)
 - [`sreview-cut`](../cli/sreview-cut.md)
 - [`sreview-previews`](../cli/sreview-previews.md)
 - [`sreview-transcode`](../cli/sreview-transcode.md)

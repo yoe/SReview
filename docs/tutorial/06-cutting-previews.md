@@ -65,7 +65,9 @@ remains unchanged from chapter 5.
 It uses stream copy for the video where possible, so most of the cut is not
 re-encoded.[^keyframe] Audio is normalized (the lab uses the `ffmpeg`
 normalizer), and the audio channels are handled according to
-`audio_multiplex_mode` and any audio-channel correction.
+`audio_multiplex_mode` and any audio-channel correction. See
+[Change audio normalization](../how-to/audio-normalization.md) to switch
+normalizers or disable normalization.
 
 The lab recordings start at the talk start, so there is no pre-context
 video. The post-context is five seconds for the workshop talk. The
