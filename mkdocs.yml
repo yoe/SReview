@@ -172,6 +172,7 @@ nav:
       - Enable anonymous reviews: how-to/anonymous-reviews.md
       - Set up volunteer reviewers: how-to/volunteer-reviewers.md
       - Configure notifications: how-to/notifications.md
+      - Manage talk review states: how-to/manage-review-states.md
   - Developer manual:
       - Overview: developer/index.md
       - Internal API overview: developer/internal-api/index.md

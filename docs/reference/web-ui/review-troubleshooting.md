@@ -144,6 +144,7 @@ preview --reset----> cutting
 
 ## See also
 
+- [Manage talk review states](../../how-to/manage-review-states.md)
 - [Reviewing a talk](review-workflow.md)
 - [Web routes](routes.md)
 - [Cleanup and removal](../media-processing/cleanup.md)
