@@ -218,6 +218,9 @@ tested configuration.
 profile and overriding settings. `input_profile` describes the properties
 the slide clips must have; it is not an output profile.
 
+For a tested custom profile example, see
+[Use a custom output profile](../how-to/custom-output-profile.md).
+
 `video_multi_profiles` decides which profiles use multi-pass encoding.
 Profiles not listed there default to multi-pass enabled. The default table
 disables it for `av1` (which does not support it in the current tooling)

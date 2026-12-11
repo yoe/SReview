@@ -167,6 +167,7 @@ step.
 
 ## See also
 
+- [Use a custom output profile](../../how-to/custom-output-profile.md)
 - [`sreview-transcode`](../cli/sreview-transcode.md)
 - [`sreview-inject`](../cli/sreview-inject.md)
 - [`sreview-previews`](../cli/sreview-previews.md)
