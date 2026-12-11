@@ -17,6 +17,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Configure multiple dispatchers without a DRM](multiple-dispatchers.md) | System administrators |
 | [Set up a Grid Engine DRM](gridengine-drm.md) | System administrators |
 | [Configure shared NFS storage](nfs-storage.md) | System administrators |
+| [Configure S3-compatible object storage](s3-storage.md) | System administrators |
 | [Import a Pentabarf XML schedule](pentabarf-import.md) | System administrators |
 | [Import a Wafer schedule](wafer-import.md) | System administrators |
 | [Configure filename detection](filename-detection.md) | System administrators |

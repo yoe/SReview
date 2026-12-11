@@ -171,7 +171,8 @@ The common credentials can also be supplied through
 Listing an S3 collection enumerates bucket keys. Very large buckets can be
 expensive to enumerate, so keep input and intermediate buckets scoped and
 use lifecycle rules carefully. The S3 path is not exercised by the tutorial,
-but it has production use and CI coverage.
+but it has production use and CI coverage. For a tested configuration, see
+[Configure S3-compatible object storage](../../how-to/s3-storage.md).
 
 ### SFTP
 

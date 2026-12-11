@@ -13,7 +13,8 @@ files; NFS gives them one shared collection.
 
 For a single host, keep the collections on local disk. For object storage or
 remote read-only access, see
-[Storage layouts](../reference/deployment/storage-layouts.md) and
+[Configure S3-compatible object storage](s3-storage.md),
+[Storage layouts](../reference/deployment/storage-layouts.md), and
 [Paths and storage configuration](../reference/configuration/paths-and-storage.md).
 
 ## Prerequisites

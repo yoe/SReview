@@ -78,7 +78,9 @@ $s3_access_config = {
 module supports.
 
 For an S3 input collection, set `inputglob` to the bucket name. Multipass logs
-are not stored as collection objects.
+are not stored as collection objects. For bucket layout, credentials, and a
+tested end-to-end setup, see
+[Configure S3-compatible object storage](../../how-to/s3-storage.md).
 
 ## SFTP configuration
 

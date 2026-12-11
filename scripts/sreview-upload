@@ -66,8 +66,12 @@ as a Mojo::Template with these variables:
 The path returned by the
 L<SReview::Files::Access::Base/valid_path_filename> method on the file
 object. The file object is an L<SReview::Files::Access::Base> subclass. For
-direct file access this is the normal path; other access methods may return a
-downloaded temporary file.
+direct file access this is the normal path. For an access method that
+downloads the file, this is a path below a temporary directory. As required
+by C<valid_path_filename>, that path ends in the file's full relative name.
+An action such as C<rsync -avR> can therefore preserve the collection layout
+when it uses the relative portion of the path; if the path is a temporary
+symlink, the action must follow it (for example, with C<rsync -L>).
 
 =item C<relative_file>
 
@@ -75,7 +79,10 @@ The file's L<SReview::Files::Access::Base/relname> within the collection.
 
 =item C<base>
 
-The file's L<SReview::Files::Access::Base/basepath>.
+The file's L<SReview::Files::Access::Base/basepath>. For direct access this
+is the collection's base path. For an access method that downloads files,
+this is the base path reported by that implementation; it may be the
+temporary download directory or the remote collection path.
 
 =item C<talk>
 
@@ -188,6 +195,12 @@ the file is created as
 F</srv/video/EVENT/ROOM/DATE/TALK.EXT> instead of directly under
 F</srv/video/>. On rsync versions that support it, C<--mkpath> can create the
 base destination path if it does not exist yet.
+
+The same command works when C<$base> is the temporary directory for a
+downloaded file, provided the action follows the temporary symlink; for
+C<rsync>, add C<-L> or C<--copy-links>. In that case C<$relative_file> keeps
+the event, room, date, and slug path below it. The C</./> marker tells
+C<rsync -R> to start the preserved path after the temporary directory.
 
 The example uses the output file's C<relname> through C<$relative_file>.
 L<SReview::Talk/relative_name> is a different, nonce-based path used for

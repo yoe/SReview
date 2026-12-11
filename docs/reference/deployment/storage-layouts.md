@@ -83,7 +83,9 @@ S3 takes the bucket name instead. See
 ## Object storage
 
 S3 can hold the input, intermediate, or output collection. For the input
-collection, set `inputglob` to the bucket name; S3 does not expand globs.
+collection, set `inputglob` to the bucket name; S3 does not expand globs. For
+the bucket setup, relative keys, and tested commands, see
+[Configure S3-compatible object storage](../../how-to/s3-storage.md).
 
 ```perl
 $accessmethods = {

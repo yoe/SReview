@@ -165,6 +165,7 @@ nav:
       - Configure multiple dispatchers without a DRM: how-to/multiple-dispatchers.md
       - Set up a Grid Engine DRM: how-to/gridengine-drm.md
       - Configure shared NFS storage: how-to/nfs-storage.md
+      - Configure S3-compatible object storage: how-to/s3-storage.md
       - Import a Pentabarf XML schedule: how-to/pentabarf-import.md
       - Import a Wafer schedule: how-to/wafer-import.md
       - Configure filename detection: how-to/filename-detection.md
