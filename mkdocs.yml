@@ -168,6 +168,7 @@ nav:
       - Configure S3-compatible object storage: how-to/s3-storage.md
       - Import a schedule: how-to/import-schedule.md
       - Configure filename detection: how-to/filename-detection.md
+      - Force a raw-file reprobe: how-to/reprobe-raw-files.md
       - Fix timezone or start-time mismatches: how-to/timezone-mismatch.md
       - Enable anonymous reviews: how-to/anonymous-reviews.md
       - Set up volunteer reviewers: how-to/volunteer-reviewers.md
@@ -183,6 +184,7 @@ nav:
       - Apply a custom cut fixup: how-to/cut-fixups.md
       - Back up and restore SReview data: how-to/backup.md
       - Recover from a failed transcode: how-to/recover-failed-transcode.md
+      - Inspect and repair a stuck job: how-to/repair-stuck-job.md
       - Rotate secrets and API keys: how-to/rotate-secrets.md
       - Move a collection: how-to/move-collection.md
       - Change the active event: how-to/change-active-event.md

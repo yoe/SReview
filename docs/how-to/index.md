@@ -20,6 +20,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Configure S3-compatible object storage](s3-storage.md) | System administrators |
 | [Import a schedule](import-schedule.md) | System administrators and event organisers |
 | [Configure filename detection](filename-detection.md) | System administrators |
+| [Force a raw-file reprobe](reprobe-raw-files.md) | System administrators |
 | [Fix timezone or start-time mismatches](timezone-mismatch.md) | System administrators |
 | [Enable anonymous reviews](anonymous-reviews.md) | System administrators |
 | [Set up volunteer reviewers](volunteer-reviewers.md) | Event organisers and administrators |
@@ -35,6 +36,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Apply a custom cut fixup](cut-fixups.md) | System administrators |
 | [Back up and restore SReview data](backup.md) | System administrators |
 | [Recover from a failed transcode](recover-failed-transcode.md) | System administrators |
+| [Inspect and repair a stuck job](repair-stuck-job.md) | System administrators |
 | [Rotate secrets and API keys](rotate-secrets.md) | System administrators |
 | [Move a collection](move-collection.md) | System administrators |
 | [Change the active event](change-active-event.md) | System administrators and event organisers |

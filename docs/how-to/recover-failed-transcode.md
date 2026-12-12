@@ -166,6 +166,7 @@ clear and retry once; repeated retries without a fix only consume resources.
 
 ## Related
 
+- [Inspect and repair a stuck job](repair-stuck-job.md)
 - [Transcoding](../reference/media-processing/transcoding.md)
 - [Monitoring and health checks](../reference/operations/monitoring.md)
 - [State machine](../reference/state-machine.md)
