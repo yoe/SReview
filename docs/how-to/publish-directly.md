@@ -179,6 +179,7 @@ transcode path.
 
 ## Related
 
+- [Inject an existing prerecording](inject-prerecording.md)
 - [No-transcode output](../reference/media-processing/notranscode.md)
 - [Injection](../reference/media-processing/injection.md)
 - [Previews](../reference/media-processing/previews.md)

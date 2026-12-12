@@ -298,7 +298,8 @@ state. Keep the talk in `preview` until the upload succeeds. If it moves to
 The relevant options are `inject_collection`, `inject_fatal_checks`, and
 `inject_transcode_skip_checks`. The
 [`sreview-inject` reference](../reference/cli/sreview-inject.md) documents
-them. The lab exercise does not upload a replacement, because it would
+them. For an administrator-side CLI injection, see
+[Inject an existing prerecording](../how-to/inject-prerecording.md). The lab exercise does not upload a replacement, because it would
 replace the synthetic recording that later chapters use.
 
 ## 7. Final review and released metadata

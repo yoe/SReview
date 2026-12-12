@@ -205,6 +205,7 @@ passes `--audionormal` unless the talk's `keep_audio` flag is true.
 - [Previews](previews.md)
 - [Transcoding](transcoding.md)
 - [Publish cut or injected files directly](../../how-to/publish-directly.md)
+- [Inject an existing prerecording](../../how-to/inject-prerecording.md)
 - [No-transcode output](notranscode.md)
 - [Media processing overview](index.md)
 - [State machine](../state-machine.md)
