@@ -189,6 +189,7 @@ After a restore:
 
 ## See also
 
+- [Back up the database and collections](../../how-to/backup.md)
 - [Storage layouts](../deployment/storage-layouts.md)
 - [Systemd services and cron](../deployment/systemd.md)
 - [Debian packages](../deployment/debian-packages.md)

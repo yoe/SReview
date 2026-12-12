@@ -181,6 +181,7 @@ nav:
       - Change audio normalization: how-to/audio-normalization.md
       - Handle stereo versus separate audio streams: how-to/audio-streams.md
       - Apply a custom cut fixup: how-to/cut-fixups.md
+      - Back up the database and collections: how-to/backup.md
   - Developer manual:
       - Overview: developer/index.md
       - Internal API overview: developer/internal-api/index.md
