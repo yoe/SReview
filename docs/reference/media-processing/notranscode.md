@@ -87,6 +87,7 @@ and `year`. The output file is named after the talk's slug:
 
 ## See also
 
+- [Publish cut or injected files directly](../../how-to/publish-directly.md)
 - [`sreview-notranscode`](../cli/sreview-notranscode.md)
 - [`sreview-transcode`](../cli/sreview-transcode.md)
 - [`sreview-previews`](../cli/sreview-previews.md)

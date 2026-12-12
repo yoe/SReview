@@ -175,6 +175,7 @@ nav:
       - Manage talk review states: how-to/manage-review-states.md
       - Add an apology slide: how-to/apology-slide.md
       - Configure opening and closing credits: how-to/opening-closing-credits.md
+      - Publish cut or injected files directly: how-to/publish-directly.md
       - Use a custom output profile: how-to/custom-output-profile.md
       - Change audio normalization: how-to/audio-normalization.md
   - Developer manual:

@@ -343,7 +343,8 @@ videos, and when credits and a high-quality transcode are not needed.
 Configure the `transcoding` state action to call `sreview-notranscode`
 instead of `sreview-transcode`. The
 [`sreview-notranscode` reference](../reference/cli/sreview-notranscode.md)
-covers its configuration.
+covers its configuration. For the setup and verification, see
+[Publish cut or injected files directly](../how-to/publish-directly.md).
 
 The lab does not use this path; its quickstart talk was transcoded to VP9
 and Opus.
