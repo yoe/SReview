@@ -182,6 +182,7 @@ nav:
       - Handle stereo versus separate audio streams: how-to/audio-streams.md
       - Apply a custom cut fixup: how-to/cut-fixups.md
       - Back up and restore SReview data: how-to/backup.md
+      - Recover from a failed transcode: how-to/recover-failed-transcode.md
   - Developer manual:
       - Overview: developer/index.md
       - Internal API overview: developer/internal-api/index.md

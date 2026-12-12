@@ -249,6 +249,7 @@ adapt.
 
 ## See also
 
+- [Recover from a failed transcode](../../how-to/recover-failed-transcode.md)
 - [Systemd services and cron](../deployment/systemd.md)
 - [Scaling and multiple hosts](../deployment/scaling.md)
 - [Storage layouts](../deployment/storage-layouts.md)
