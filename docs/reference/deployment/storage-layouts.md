@@ -226,6 +226,7 @@ re-running the pipeline.
 
 ## See also
 
+- [Move a collection](../../how-to/move-collection.md)
 - [Files and collections](../files/index.md)
 - [Storage sizing](storage-sizing.md)
 - [Reverse proxy](reverse-proxy.md)

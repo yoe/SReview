@@ -36,6 +36,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Back up and restore SReview data](backup.md) | System administrators |
 | [Recover from a failed transcode](recover-failed-transcode.md) | System administrators |
 | [Rotate secrets and API keys](rotate-secrets.md) | System administrators |
+| [Move a collection](move-collection.md) | System administrators |
 
 More recipes will be added as the reference manual matures. Until then, see
 the [installation](../installation.md) and [production](../production.md)

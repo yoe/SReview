@@ -184,6 +184,7 @@ nav:
       - Back up and restore SReview data: how-to/backup.md
       - Recover from a failed transcode: how-to/recover-failed-transcode.md
       - Rotate secrets and API keys: how-to/rotate-secrets.md
+      - Move a collection: how-to/move-collection.md
   - Developer manual:
       - Overview: developer/index.md
       - Internal API overview: developer/internal-api/index.md
