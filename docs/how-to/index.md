@@ -26,6 +26,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Configure notifications](notifications.md) | System administrators |
 | [Manage talk review states](manage-review-states.md) | System administrators and event organisers |
 | [Add an apology slide](apology-slide.md) | System administrators |
+| [Configure opening and closing credits](opening-closing-credits.md) | System administrators |
 | [Use a custom output profile](custom-output-profile.md) | System administrators |
 | [Change audio normalization](audio-normalization.md) | System administrators |
 

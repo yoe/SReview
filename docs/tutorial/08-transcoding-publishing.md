@@ -202,7 +202,8 @@ unset, as in the lab, the main input video is used as the reference.
 `template_format` selects `svg` or `synfig` for all templates. You cannot
 mix the two formats in one installation. If no `postroll_template` is set,
 you can provide a static PNG through `postroll`; that PNG is also shown for
-five seconds.
+five seconds. For the SVG setup steps and verification, see
+[Configure opening and closing credits](../how-to/opening-closing-credits.md).
 
 An apology slide is inserted after the opening credits when the talk has a
 non-empty `apologynote` and `apology_template` is configured. The template

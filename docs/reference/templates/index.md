@@ -101,7 +101,8 @@ five-second segment.
 talk's intermediate directory for preview. It only processes SVG templates
 that are local files: it skips unset templates, URLs, and non-files, and it
 always uses the SVG renderer regardless of `template_format`. See
-[`sreview-titles`](../cli/sreview-titles.md).
+[`sreview-titles`](../cli/sreview-titles.md). For a task-oriented setup, see
+[Configure opening and closing credits](../../how-to/opening-closing-credits.md).
 
 ### SVG example
 

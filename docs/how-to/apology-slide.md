@@ -177,6 +177,7 @@ you need to compare it.
 
 ## Related
 
+- [Configure opening and closing credits](opening-closing-credits.md)
 - [Transcoding](../reference/media-processing/transcoding.md)
 - [Templates](../reference/templates/index.md)
 - [Cleanup and removal](../reference/media-processing/cleanup.md)

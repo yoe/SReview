@@ -135,6 +135,7 @@ from the transcoding progress. These fields describe progress within the
 
 ## See also
 
+- [Configure opening and closing credits](../../how-to/opening-closing-credits.md)
 - [Add an apology slide](../../how-to/apology-slide.md)
 - [`sreview-transcode`](../cli/sreview-transcode.md)
 - [`sreview-notranscode`](../cli/sreview-notranscode.md)
