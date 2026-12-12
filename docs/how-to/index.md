@@ -33,7 +33,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Change audio normalization](audio-normalization.md) | System administrators |
 | [Handle stereo versus separate audio streams](audio-streams.md) | System administrators |
 | [Apply a custom cut fixup](cut-fixups.md) | System administrators |
-| [Back up the database and collections](backup.md) | System administrators |
+| [Back up and restore SReview data](backup.md) | System administrators |
 
 More recipes will be added as the reference manual matures. Until then, see
 the [installation](../installation.md) and [production](../production.md)

@@ -1,7 +1,7 @@
-# Back up the database and collections
+# Back up and restore SReview data
 
 **Goal:** create a restorable backup of the SReview database, published
-videos, and configuration.
+videos, and configuration, and restore it when needed.
 
 **Audience:** system administrators.
 
@@ -10,9 +10,10 @@ videos, and configuration.
 Use this before upgrades, migrations, storage changes, or other risky work,
 and on a regular schedule. A useful backup contains more than the database:
 the output collection and the configuration are also required to rebuild a
-working installation.
+working installation. The restore section at the end covers recovery on the
+same host or a replacement host.
 
-For the complete backup model and restore procedure, see
+For the complete backup model, see
 [Backup and restore](../reference/operations/backup-restore.md).
 
 ## Prerequisites
@@ -144,6 +145,111 @@ incomplete timestamped directory and rerun the job; do not keep a partial
 backup as if it were complete. Restoring a database and media backup is a
 separate operation.
 
+---
+
+## Restore from backup
+
+Use this on the original host or a replacement host. The restored
+configuration, database, and media must describe the same collections and
+relative names.
+
+### 1. Stop the services
+
+Stop the web interface and dispatcher before replacing the database and
+media:
+
+```bash
+sudo systemctl stop sreview-web sreview-dispatch
+```
+
+### 2. Restore the configuration
+
+Extract the configuration archive first and adjust paths, URLs, and
+`accessmethods` for the target host:
+
+```bash
+sudo tar -C /etc -xzf "$backup/sreview-etc-$stamp.tar.gz"
+```
+
+Check the collection roots, `dbistring`, `urlbase`, `vid_prefix`, and any S3,
+SFTP, or extra-collection settings. If the host layout changed, update them
+before starting the application.
+
+### 3. Create an empty database
+
+```bash
+sudo -u postgres createdb sreview
+sudo -u postgres psql -d sreview -c \
+  'CREATE EXTENSION IF NOT EXISTS pgcrypto;
+   CREATE EXTENSION IF NOT EXISTS plpgsql;'
+```
+
+Do not run `sreview-config --action=initdb` against a database that already
+contains restored data.
+
+### 4. Restore the database
+
+```bash
+sudo -u postgres pg_restore --dbname=sreview --clean --if-exists \
+  "$backup/sreview-$stamp.dump"
+```
+
+Restore as a superuser if the dump carries ownership or role settings, or
+adjust ownership afterward. `--clean --if-exists` drops existing objects, so
+prefer a fresh database over restoring on top of live data.
+
+### 5. Restore the media
+
+Place the output collection and any extra collections at the paths or URLs
+selected by `accessmethods`:
+
+```bash
+sudo tar -C /srv/sreview -xzf "$backup/output-$stamp.tar.gz"
+```
+
+Restore extra collections in the same way. The relative names must match what
+the database expects; a different absolute collection root is fine if the
+configuration points there.
+
+If a restored media file is missing or incomplete, rerun the stage that
+produces it rather than trying to repair the backup.
+
+### 6. Start the services
+
+```bash
+sudo systemctl start sreview-web sreview-dispatch
+```
+
+### Verify the restore
+
+Check the important configuration values:
+
+```bash
+sreview-config --action=dump
+```
+
+Check the restored rows:
+
+```bash
+sudo -u postgres psql -d sreview -c \
+  "select (select count(*) from talks) as talks,
+          (select count(*) from events) as events,
+          (select count(*) from users) as users;"
+```
+
+Then:
+
+- open `/overview` and a review link;
+- confirm preview videos and audio samples load;
+- check `/released` for completed talks;
+- run `sreview-detect --verbose` and confirm it does not create duplicate
+  raw-file records;
+- run one dispatcher loop or a single media command on a test talk.
+
+For missing or incomplete media, rerun the affected cut, preview, transcode,
+or upload. A database/media mismatch is recoverable; the database itself must
+be consistent.
+
 ## Notes
 
 - Back up the database, output collection, configuration, templates, and
@@ -163,6 +269,8 @@ separate operation.
 - Test a restore before you need it. A backup that has never been restored is
   unverified.
 - The test used `pg_dump -Fc`, `tar`, and `sha256sum`.
+- The restore test loaded the dump into a temporary database and extracted
+  the media archive.
 - Tested on Debian 13 with SReview 0.12.0-1.
 
 ## Related
