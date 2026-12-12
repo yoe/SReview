@@ -214,9 +214,9 @@ The other parsers read the same logical objects but have different syntax
 and options:
 
 - **Pentabarf XML** (`penta`) uses the conference management XML format.
-  See [Import a Pentabarf XML schedule](../how-to/pentabarf-import.md).
-- **Wafer** (`wafer`) uses the Wafer schedule format. See
-  [Import a Wafer schedule](../how-to/wafer-import.md).
+  **Wafer** (`wafer`) uses the Wafer variant of the same format. **YAML**
+  (`yaml`) uses a small SReview-specific format. See
+  [Import a schedule](../how-to/import-schedule.md).
 - **iCalendar** (`ics`) uses an ICS export; its filtering support is
   parser-specific.
 - **Multi** (`multi`) combines schedules from several sources.

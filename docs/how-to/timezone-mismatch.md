@@ -142,9 +142,9 @@ source and re-import it. Talks are matched by their stable upstream ID, so the
 re-import updates the existing rows.
 
 - Pentabarf: fix `day/@date` and `event/start`, then follow
-  [Import a Pentabarf XML schedule](pentabarf-import.md).
+  [Import a schedule](import-schedule.md).
 - Wafer: fix `event/date`, then follow
-  [Import a Wafer schedule](wafer-import.md).
+  [Import a schedule](import-schedule.md).
 
 Do not edit the talk times directly in the database unless the schedule source
 cannot be fixed; the next import can overwrite manual changes.
@@ -231,7 +231,6 @@ sudo systemctl restart sreview-web sreview-dispatch
 
 - [Detection and filename conventions](../reference/detection/index.md)
 - [Configure filename detection](filename-detection.md)
-- [Import a Pentabarf XML schedule](pentabarf-import.md)
-- [Import a Wafer schedule](wafer-import.md)
+- [Import a schedule](import-schedule.md)
 - [`sreview-detect`](../reference/cli/sreview-detect.md)
 - [Tutorial chapter 5: Add recordings and run detection](../tutorial/05-recordings-detection.md)

@@ -18,8 +18,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Set up a Grid Engine DRM](gridengine-drm.md) | System administrators |
 | [Configure shared NFS storage](nfs-storage.md) | System administrators |
 | [Configure S3-compatible object storage](s3-storage.md) | System administrators |
-| [Import a Pentabarf XML schedule](pentabarf-import.md) | System administrators |
-| [Import a Wafer schedule](wafer-import.md) | System administrators |
+| [Import a schedule](import-schedule.md) | System administrators and event organisers |
 | [Configure filename detection](filename-detection.md) | System administrators |
 | [Fix timezone or start-time mismatches](timezone-mismatch.md) | System administrators |
 | [Enable anonymous reviews](anonymous-reviews.md) | System administrators |
