@@ -170,6 +170,7 @@ finishes.
 
 ## See also
 
+- [Apply a custom cut fixup](../../how-to/cut-fixups.md)
 - [Handle stereo versus separate audio streams](../../how-to/audio-streams.md)
 - [Change audio normalization](../../how-to/audio-normalization.md)
 - [`sreview-cut`](../cli/sreview-cut.md)

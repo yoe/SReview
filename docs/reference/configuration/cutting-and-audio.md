@@ -91,7 +91,8 @@ fixup command failed
 ```
 
 Use fixups for checks or transformations that must happen immediately after
-the cut, before previews and transcoding.
+the cut, before previews and transcoding. For a task-oriented setup, see
+[Apply a custom cut fixup](../../how-to/cut-fixups.md).
 
 ## keep_audio
 

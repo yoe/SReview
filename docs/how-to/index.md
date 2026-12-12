@@ -31,6 +31,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Use a custom output profile](custom-output-profile.md) | System administrators |
 | [Change audio normalization](audio-normalization.md) | System administrators |
 | [Handle stereo versus separate audio streams](audio-streams.md) | System administrators |
+| [Apply a custom cut fixup](cut-fixups.md) | System administrators |
 
 More recipes will be added as the reference manual matures. Until then, see
 the [installation](../installation.md) and [production](../production.md)
