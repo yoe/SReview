@@ -38,6 +38,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Recover from a failed transcode](recover-failed-transcode.md) | System administrators |
 | [Inspect and repair a stuck job](repair-stuck-job.md) | System administrators |
 | [Rotate secrets and API keys](rotate-secrets.md) | System administrators |
+| [Change an administrator password](change-admin-password.md) | System administrators |
 | [Move a collection](move-collection.md) | System administrators |
 | [Change the active event](change-active-event.md) | System administrators and event organisers |
 
