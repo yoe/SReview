@@ -184,6 +184,7 @@ the integration's secret mechanism instead of ordinary configuration values.
 
 ## See also
 
+- [Rotate secrets and API keys](../../how-to/rotate-secrets.md)
 - [Authentication](../web-ui/authentication.md)
 - [Reverse proxy](../deployment/reverse-proxy.md)
 - [Storage layouts](../deployment/storage-layouts.md)
