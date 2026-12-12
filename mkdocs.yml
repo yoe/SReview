@@ -185,6 +185,7 @@ nav:
       - Recover from a failed transcode: how-to/recover-failed-transcode.md
       - Rotate secrets and API keys: how-to/rotate-secrets.md
       - Move a collection: how-to/move-collection.md
+      - Change the active event: how-to/change-active-event.md
   - Developer manual:
       - Overview: developer/index.md
       - Internal API overview: developer/internal-api/index.md
