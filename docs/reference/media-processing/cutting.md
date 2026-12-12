@@ -170,6 +170,7 @@ finishes.
 
 ## See also
 
+- [Handle stereo versus separate audio streams](../../how-to/audio-streams.md)
 - [Change audio normalization](../../how-to/audio-normalization.md)
 - [`sreview-cut`](../cli/sreview-cut.md)
 - [`sreview-previews`](../cli/sreview-previews.md)

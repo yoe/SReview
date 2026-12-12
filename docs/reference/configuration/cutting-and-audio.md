@@ -18,7 +18,9 @@ in the raw files:
 | `none` | Only one audio stream; a stereo right channel is not backup audio. |
 
 Set this to match the recording system. If it is wrong, the backup channel
-may be missing or a normal stereo track may be treated as two channels.
+may be missing or a normal stereo track may be treated as two channels. For
+the setup and verification, see
+[Handle stereo versus separate audio streams](../../how-to/audio-streams.md).
 
 The reviewer chooses one of the available audio channels during review; the
 choice is stored as the `audio_channel` correction.

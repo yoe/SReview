@@ -67,7 +67,9 @@ re-encoded.[^keyframe] Audio is normalized (the lab uses the `ffmpeg`
 normalizer), and the audio channels are handled according to
 `audio_multiplex_mode` and any audio-channel correction. See
 [Change audio normalization](../how-to/audio-normalization.md) to switch
-normalizers or disable normalization.
+normalizers or disable normalization, and
+[Handle stereo versus separate audio streams](../how-to/audio-streams.md) to
+match the recording system's channel layout.
 
 The lab recordings start at the talk start, so there is no pre-context
 video. The post-context is five seconds for the workshop talk. The

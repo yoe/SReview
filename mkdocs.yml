@@ -178,6 +178,7 @@ nav:
       - Publish cut or injected files directly: how-to/publish-directly.md
       - Use a custom output profile: how-to/custom-output-profile.md
       - Change audio normalization: how-to/audio-normalization.md
+      - Handle stereo versus separate audio streams: how-to/audio-streams.md
   - Developer manual:
       - Overview: developer/index.md
       - Internal API overview: developer/internal-api/index.md

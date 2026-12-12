@@ -93,6 +93,7 @@ next cut of every talk.
 
 ## Related
 
+- [Handle stereo versus separate audio streams](audio-streams.md)
 - [Cutting](../reference/media-processing/cutting.md)
 - [Transcoding](../reference/media-processing/transcoding.md)
 - [`sreview-cut`](../reference/cli/sreview-cut.md)
