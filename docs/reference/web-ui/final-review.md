@@ -87,6 +87,7 @@ on the final-review players.
 
 ## See also
 
+- [Unpublish a video after final review](../../how-to/unpublish-video.md)
 - [Reviewing a talk](review-workflow.md)
 - [Web routes](routes.md)
 - [Released metadata](released-metadata.md)

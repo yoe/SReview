@@ -26,6 +26,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Set up volunteer reviewers](volunteer-reviewers.md) | Event organisers and administrators |
 | [Configure notifications](notifications.md) | System administrators |
 | [Manage talk review states](manage-review-states.md) | System administrators and event organisers |
+| [Unpublish a video after final review](unpublish-video.md) | System administrators and event organisers |
 | [Add an apology slide](apology-slide.md) | System administrators |
 | [Configure opening and closing credits](opening-closing-credits.md) | System administrators |
 | [Publish cut or injected files directly](publish-directly.md) | System administrators and event organisers |
