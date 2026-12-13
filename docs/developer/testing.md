@@ -35,7 +35,7 @@ You also need:
 | Mojolicious and API | `t/100-mojo.t`, `t/110-api.t`, `t/014-api-helpers.t` |
 | Credits | `t/115-credit-previews.t` |
 | Data types | `t/120-types.t` |
-| Documentation | `t/140-pod-syntax.t`, `t/141-state-docs.t`, `t/142-api-docs.t` |
+| Documentation | `docs/tests/140-pod-syntax.t`, `docs/tests/141-state-docs.t`, `docs/tests/142-api-docs.t` |
 | JavaScript | `t/js/*.test.js` |
 
 Fixtures live in `t/testvids/` and `t/test.cf`.
@@ -86,12 +86,15 @@ scratch checkout or clean up afterwards.
 
 ## Documentation tests
 
+Documentation tests are kept out of `t/` so the normal Perl test suite does not
+depend on generated documentation. Run them separately:
+
 ```bash
-prove -l t/140-pod-syntax.t t/141-state-docs.t t/142-api-docs.t
+prove -l docs/tests/140-pod-syntax.t docs/tests/141-state-docs.t docs/tests/142-api-docs.t
 ```
 
-`t/142-api-docs.t` reads the generated `docs/developer/rest-api.md`. Generate
-the documentation first:
+`docs/tests/142-api-docs.t` reads the generated `docs/developer/rest-api.md`.
+Generate the documentation first:
 
 ```bash
 make -C docs generate
@@ -144,7 +147,7 @@ passes locally should still be checked against that job's service setup.
   permissions.
 - **The full pipeline test fails early.** Check `ffmpeg`, `inkscape`, and
   `Media::Convert`, then inspect the test's script output.
-- **`t/142-api-docs.t` cannot open the REST page.** Run
+- **`docs/tests/142-api-docs.t` cannot open the REST page.** Run
   `make -C docs generate`.
 - **JavaScript tests cannot find modules.** Install `node-jsdom`,
   `node-jquery`, and `node-nyc`.

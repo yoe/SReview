@@ -125,7 +125,7 @@ docs:build:
       --module lib/SReview/Schedule/Wafer.pm \
       --output docs/reference/schedule/wafer.md
   - perl docs/tools/gen-openapi-reference.pl
-  - prove -l t/140-pod-syntax.t t/141-state-docs.t t/142-api-docs.t
+  - prove -l docs/tests/140-pod-syntax.t docs/tests/141-state-docs.t docs/tests/142-api-docs.t
   - mkdocs build --strict
   artifacts:
     paths:
