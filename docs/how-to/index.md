@@ -30,6 +30,7 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Configure opening and closing credits](opening-closing-credits.md) | System administrators |
 | [Publish cut or injected files directly](publish-directly.md) | System administrators and event organisers |
 | [Inject an existing prerecording](inject-prerecording.md) | System administrators and event organisers |
+| [Enable transcription and subtitles](transcription-subtitles.md) | System administrators |
 | [Use a custom output profile](custom-output-profile.md) | System administrators |
 | [Change audio normalization](audio-normalization.md) | System administrators |
 | [Handle stereo versus separate audio streams](audio-streams.md) | System administrators |

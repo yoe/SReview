@@ -100,6 +100,7 @@ See the [state machine](../state-machine.md) for the surrounding sequence.
 
 ## See also
 
+- [Enable transcription and subtitles](../../how-to/transcription-subtitles.md)
 - [`sreview-transcribe`](../cli/sreview-transcribe.md)
 - [`sreview-transcode`](../cli/sreview-transcode.md)
 - [`sreview-notranscode`](../cli/sreview-notranscode.md)
