@@ -223,7 +223,9 @@ nav:
           - Speaker: developer/internal-api/schedule/speaker.md
       - Testing: developer/testing.md
       - Extension recipes: developer/extension-recipes.md
-      - REST API: developer/rest-api.md
+      - REST API:
+          - Reference: developer/rest-api.md
+          - Usage and examples: developer/rest-api-usage.md
   - Current documentation:
       - Installation: installation.md
       - Production examples: production.md

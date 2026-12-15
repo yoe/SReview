@@ -129,6 +129,7 @@ who are not logged in. Review links themselves are always anonymous.
 ## See also
 
 - [Web application internals](../../developer/web-application.md)
+- [REST API usage](../../developer/rest-api-usage.md)
 - [Web routes](routes.md)
 - [Enable anonymous reviews](../../how-to/anonymous-reviews.md)
 - [Volunteer workflow](volunteer-workflow.md)

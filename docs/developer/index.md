@@ -23,6 +23,8 @@ APIs, database migrations, testing, and extension recipes.
 
 - [REST API reference](rest-api.md) — generated list of the documented API
   operations.
+- [REST API usage](rest-api-usage.md) — authentication, common read/create
+  workflows, and examples.
 - [Internal API overview](internal-api/index.md) — the main Perl modules and
   their call paths.
 - [Configuration API](internal-api/config/index.md) — loading, defining, and
