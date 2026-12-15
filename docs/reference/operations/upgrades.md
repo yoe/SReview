@@ -41,8 +41,8 @@ the latest procedures.[^code-order]
     of upgrade failure. This is an internal implementation detail; you do not
     need to manage it manually.
 
-The temporary rollback of `code` is part of the upgrade. Downgrading SReview
-itself is not supported; restore a backup if you need to go back.
+The temporary rollback of `code` is part of the upgrade. To return to an
+earlier release, use the matching database backup.
 
 The `sreview-web` service also runs the migration at startup. Running
 `initdb` explicitly is still preferable during an upgrade, so a failed
@@ -108,7 +108,7 @@ fail on missing columns or types.
 
 ## Rolling back
 
-There is no supported schema downgrade procedure. To roll back:
+To roll back to an earlier release:
 
 1. stop the services;
 2. restore the database backup;
@@ -143,3 +143,4 @@ the output collection or regenerate it.
 - [Debian packages](../deployment/debian-packages.md)
 - [Systemd services and cron](../deployment/systemd.md)
 - [Configuration sources and precedence](../configuration/index.md)
+- [Add a database migration](../../developer/database-migrations.md)

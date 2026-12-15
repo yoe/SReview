@@ -314,5 +314,6 @@ functions; `plpgsql` supplies the procedural language.
 
 - [Database access and common queries](index.md)
 - [Upgrades and migrations](../operations/upgrades.md)
+- [Add a database migration](../../developer/database-migrations.md)
 - [Architecture and data model](../concepts/architecture.md)
 - [State machine](../state-machine.md)
