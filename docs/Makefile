@@ -44,7 +44,23 @@ generate:
 		--module lib/SReview/Schedule/Base/Track.pm \
 		--output docs/developer/internal-api/schedule/track.md \
 		--module lib/SReview/Schedule/Base/Speaker.pm \
-		--output docs/developer/internal-api/schedule/speaker.md
+		--output docs/developer/internal-api/schedule/speaker.md \
+		--module lib/SReview/Access.pm \
+		--output docs/developer/internal-api/access.md \
+		--module lib/SReview/API.pm \
+		--output docs/developer/internal-api/api.md \
+		--module lib/SReview/API/Helpers.pm \
+		--output docs/developer/internal-api/api-helpers.md \
+		--module lib/SReview/Credits.pm \
+		--output docs/developer/internal-api/credits.md \
+		--module lib/SReview/Db.pm \
+		--output docs/developer/internal-api/db.md \
+		--module lib/SReview/Dispatch.pm \
+		--output docs/developer/internal-api/dispatch.md \
+		--module lib/SReview/Web.pm \
+		--output docs/developer/internal-api/web.md \
+		--module lib/SReview/Files/Base.pm \
+		--output docs/developer/internal-api/files/base.md
 	cd $(ROOT) && $(PERL) docs/tools/gen-openapi-reference.pl
 
 build: generate

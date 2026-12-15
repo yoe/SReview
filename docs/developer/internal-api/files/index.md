@@ -156,6 +156,8 @@ for the application-side pattern, and the
 
 ## See also
 
+- [`SReview::Files::Base`](base.md)
+- [`SReview::Files::Base`](base.md)
 - [`SReview::Files::Factory`](factory.md)
 - [`SReview::Files::Collection::Base`](collection.md)
 - [`SReview::Files::Access::Base`](access.md)

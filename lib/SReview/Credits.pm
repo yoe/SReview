@@ -120,3 +120,61 @@ sub ensure_credit_png($suffix, $talk, $config, $output_coll, $force) {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Credits - render credit templates and generate credit previews
+
+=head1 DESCRIPTION
+
+This module renders the opening, closing, and apology credit templates and
+creates the preview artefacts used by the web interface and transcode process.
+
+=head1 FUNCTIONS
+
+=head2 process_template($template, $output, $talk, $config)
+
+Render a credit template to C<$output>. The C<template_format> configuration
+selects SVG or Synfig rendering.
+
+For SVG, the output is a PNG and the function returns the output path, an empty
+input option list, and a five-second duration. For Synfig, the output name is
+treated as a frame pattern and the function returns the pattern, loop options,
+and duration metadata.
+
+=head2 ensure_credit_preview($suffix, $talk, $config, $output_coll, $force)
+
+Generate a credit preview in the output collection and return a hash describing
+the preview:
+
+=over
+
+=item C<filename>
+
+The local or collection filename.
+
+=item C<content_type>
+
+The MIME type.
+
+=item C<is_video>
+
+True for a Synfig video preview.
+
+=back
+
+C<$suffix> is C<pre>, C<post>, or C<sorry>. For C<post>, a configured static
+C<postroll> PNG is used before the template. C<sorry> requires an apology note.
+With C<$force>, an existing preview is regenerated; otherwise it is reused.
+
+=head2 ensure_credit_png($suffix, $talk, $config, $output_coll, $force)
+
+Return the filename of a PNG credit preview, or C<undef> when the suffix is
+not configured or the preview is a video.
+
+=head1 SEE ALSO
+
+L<SReview::Template>, L<SReview::Template::SVG>,
+L<SReview::Template::Synfig>, L<sreview-transcode>

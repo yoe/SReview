@@ -36,6 +36,37 @@ sub init {
 
 1;
 
+=head1 NAME
+
+SReview::API - OpenAPI specification and plugin setup for the SReview API
+
+=head1 DESCRIPTION
+
+C<SReview::API> embeds the SReview OpenAPI document in the C<__DATA__>
+section and installs the L<Mojolicious::Plugin::OpenAPI> plugin used by the web
+application.
+
+The specification defines the API paths, schemas, security schemes, and the
+controller/action mapping in each operation's C<x-mojo-to> field.
+
+=head1 FUNCTIONS
+
+=head2 init($app)
+
+Install the OpenAPI plugin on the Mojolicious application. The plugin validates
+requests and responses against the embedded specification.
+
+The C<api_key> security scheme accepts either the session's API key or the
+global C<api_key> configuration value. The C<sreview_auth> OAuth2 placeholder
+currently reports that OAuth2 is not implemented.
+
+=head1 SEE ALSO
+
+L<SReview::API::Helpers>, L<SReview::Web>, L<Mojolicious::Plugin::OpenAPI>
+
+
+=cut
+
 __DATA__
 @@ api.yml
 openapi: 3.0.1

@@ -187,3 +187,57 @@ sub add_with_json {
 sub is_authed($c) {
 	return defined($c->req->headers->header("X-SReview-Key"));
 }
+
+__END__
+
+=head1 NAME
+
+SReview::API::Helpers - database and OpenAPI helpers for API controllers
+
+=head1 DESCRIPTION
+
+This module provides the query, insert, update, and delete helpers used by the
+SReview API controllers. It also provides the small helpers used by tests and
+by controllers that need to inspect authentication.
+
+=head1 FUNCTIONS
+
+=head2 db_query($dbh, $query, @args)
+
+Run a query and return an array reference of rows. A query with more than one
+selected column returns hash references keyed by the lower-case column names.
+A query with one column returns the scalar values.
+
+=head2 db_query_log($app, $dbh, $query, @args)
+
+The logging variant of C<db_query>. The first argument is reserved for a
+Mojolicious application object; the current implementation does not use it.
+
+=head2 add_with_json($c, $json, $table, $fields, $fixup)
+
+Insert the fields in C<$json> that are present in the schema's C<$fields>
+hash, returning the inserted row as JSON. Unknown fields and an explicit
+C<id> are ignored. The optional C<$fixup> callback can adjust the returned
+row before rendering. A failed insert returns HTTP 400.
+
+=head2 update_with_json($c, $json, $table, $fields, $fixup)
+
+Update the fields in C<$json> that are present in the schema's C<$fields>
+hash. The row's C<id> is required and is not updated. Date-time fields are
+converted to ISO 8601 in the response. A missing row returns HTTP 404 and a
+database error returns HTTP 500.
+
+=head2 delete_with_query($c, $query, @args)
+
+Run a delete query and render the deleted ID. A database error returns HTTP
+400; a query that deleted no row returns HTTP 404.
+
+=head2 is_authed($c)
+
+Return true when the request contains an C<X-SReview-Key> header. This checks
+presence only; the OpenAPI security handler performs the key comparison.
+
+=head1 SEE ALSO
+
+L<SReview::API>, L<SReview::Web::Controller::Event>,
+L<SReview::Web::Controller::Talk>, L<Mojolicious::Plugin::OpenAPI>

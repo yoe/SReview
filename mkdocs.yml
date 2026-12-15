@@ -200,6 +200,14 @@ nav:
       - Web application: developer/web-application.md
       - Database migrations: developer/database-migrations.md
       - Internal API overview: developer/internal-api/index.md
+      - Core modules:
+          - Access: developer/internal-api/access.md
+          - API: developer/internal-api/api.md
+          - API helpers: developer/internal-api/api-helpers.md
+          - Credits: developer/internal-api/credits.md
+          - Database: developer/internal-api/db.md
+          - Dispatcher: developer/internal-api/dispatch.md
+          - Web application: developer/internal-api/web.md
       - Configuration API:
           - Overview: developer/internal-api/config/index.md
           - SReview::Config: developer/internal-api/config/config.md
@@ -210,6 +218,7 @@ nav:
           - Progress enum: developer/internal-api/talk/progress.md
       - Files API:
           - Overview: developer/internal-api/files/index.md
+          - Base object: developer/internal-api/files/base.md
           - Factory: developer/internal-api/files/factory.md
           - Collections: developer/internal-api/files/collection.md
           - File access: developer/internal-api/files/access.md

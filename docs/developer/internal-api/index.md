@@ -170,6 +170,19 @@ When adding a parser:
 | New API operation | `lib/SReview/API.pm`, web controller, OpenAPI docs test |
 | New credit or metadata behaviour | `SReview::Template`, `Credits`, `Talk::get_metadata` |
 
+## Core module reference
+
+| Module | Reference |
+|---|---|
+| `SReview::Access` | [Access](access.md) |
+| `SReview::API` | [API](api.md) |
+| `SReview::API::Helpers` | [API helpers](api-helpers.md) |
+| `SReview::Credits` | [Credits](credits.md) |
+| `SReview::Db` | [Database](db.md) |
+| `SReview::Dispatch` | [Dispatcher](dispatch.md) |
+| `SReview::Web` | [Web application](web.md) |
+| `SReview::Files::Base` | [Files base object](files/base.md) |
+
 ## Testing and generated documentation
 
 - Developer tests: [testing guide](../testing.md).

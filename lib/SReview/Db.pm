@@ -44,6 +44,58 @@ sub init {
 }
 
 1;
+
+=head1 NAME
+
+SReview::Db - initialize and migrate the SReview database
+
+=head1 DESCRIPTION
+
+C<SReview::Db> creates and upgrades the PostgreSQL schema from the Mojo::Pg
+migrations embedded in this module's C<__DATA__> section.
+
+The migrations are split into two sets:
+
+=over
+
+=item C<init>
+
+Schema creation and schema changes, such as tables, columns, types, and
+constraints.
+
+=item C<code>
+
+Views and stored procedures that are recreated around schema changes.
+
+=back
+
+The upgrade order is deliberate: the C<code> migrations are migrated down to
+zero, the C<init> migrations are migrated up, and then the C<code> migrations
+are migrated up again.
+
+=head1 FUNCTIONS
+
+=head2 init($config)
+
+Create a Mojo::Pg connection from C<dbistring>, apply the migrations, and
+optionally create the initial administrator from C<adminuser> and C<adminpw>.
+Returns true on success and false when a migration fails.
+
+The web application calls this at startup. `sreview-config --action=initdb`
+calls it explicitly.
+
+=head2 selfdestruct(%targets)
+
+Migrate the C<code> and C<init> streams back to the requested versions. Omitted
+targets default to version 0. This is intended for disposable test databases.
+
+=head1 SEE ALSO
+
+L<SReview::Config>, L<SReview::Talk>, L<SReview::Web>,
+L<SReview::Db> source migrations, L<Mojo::Pg::Migrations>
+
+=cut
+
 __DATA__
 @@ init
 -- 1 up
