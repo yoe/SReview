@@ -80,7 +80,9 @@ modules by subsystem and shows where their responsibilities meet.
 The module boundaries matter. For example, media scripts use
 `SReview::Files::Factory` rather than constructing paths under `pubdir` or
 `outputdir`, and web controllers load talks through `SReview::Talk` rather
-than issuing ad hoc queries for each property.
+than issuing ad hoc queries for each property. See
+[the talk object and path model](lifecycle/talk-object.md) for the object's
+lazy loading and path handling.
 
 ## Call flows
 

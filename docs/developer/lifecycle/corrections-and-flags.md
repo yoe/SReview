@@ -230,4 +230,5 @@ SREVIEWTEST_DB=sreview-test prove -lv t/090-talk.t t/091-fragments.t
 - [State machine](../../reference/state-machine.md)
 - [`sreview-cut`](../../reference/cli/sreview-cut.md)
 - [Architecture and module map](../architecture.md)
+- [The talk object and path model](talk-object.md)
 - [Add a state action](../extension-recipes.md)
