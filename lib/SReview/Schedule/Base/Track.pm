@@ -49,7 +49,7 @@ __END__
 
 =head1 NAME
 
-SReview::Schedule::Base::Track
+SReview::Schedule::Base::Track - base class for schedule tracks
 
 =head1 DESCRIPTION
 

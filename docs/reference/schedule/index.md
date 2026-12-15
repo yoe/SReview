@@ -44,7 +44,9 @@ parser for events and then pulls the talk attributes it needs. The base
 classes provide the object model and default stubs for every attribute, so a
 new parser only needs to implement the fields its format can provide. See
 [add a schedule parser](../../developer/extension-recipes.md#add-a-schedule-parser)
-for a complete worked example.
+for a complete worked example and the
+[Schedule API](../../developer/internal-api/schedule/index.md) for the base
+classes.
 
 ## Import model
 

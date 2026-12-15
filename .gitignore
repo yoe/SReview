@@ -33,3 +33,9 @@ docs/developer/internal-api/talk/state.md
 docs/developer/internal-api/talk/progress.md
 docs/developer/internal-api/config/config.md
 docs/developer/internal-api/config/common.md
+docs/developer/internal-api/schedule/base.md
+docs/developer/internal-api/schedule/event.md
+docs/developer/internal-api/schedule/talk.md
+docs/developer/internal-api/schedule/room.md
+docs/developer/internal-api/schedule/track.md
+docs/developer/internal-api/schedule/speaker.md

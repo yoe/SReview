@@ -183,7 +183,7 @@ __END__
 
 =head1 NAME
 
-SReview::Schedule::Base::Talk
+SReview::Schedule::Base::Talk - base class for schedule talks
 
 =head1 DESCRIPTION
 

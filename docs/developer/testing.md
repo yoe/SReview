@@ -35,7 +35,7 @@ You also need:
 | Mojolicious and API | `t/100-mojo.t`, `t/110-api.t`, `t/014-api-helpers.t` |
 | Credits | `t/115-credit-previews.t` |
 | Data types | `t/120-types.t` |
-| Documentation | `docs/tests/140-pod-syntax.t`, `docs/tests/141-state-docs.t`, `docs/tests/142-api-docs.t`, `docs/tests/143-files-api-docs.t`, `docs/tests/144-talk-api-docs.t`, `docs/tests/145-talk-enum-docs.t`, `docs/tests/146-config-api-docs.t` |
+| Documentation | `docs/tests/140-pod-syntax.t`, `docs/tests/141-state-docs.t`, `docs/tests/142-api-docs.t`, `docs/tests/143-files-api-docs.t`, `docs/tests/144-talk-api-docs.t`, `docs/tests/145-talk-enum-docs.t`, `docs/tests/146-config-api-docs.t`, `docs/tests/147-schedule-api-docs.t` |
 | JavaScript | `t/js/*.test.js` |
 
 Fixtures live in `t/testvids/` and `t/test.cf`.
@@ -93,15 +93,17 @@ depend on generated documentation. Run them separately:
 prove -l docs/tests/140-pod-syntax.t docs/tests/141-state-docs.t \
   docs/tests/142-api-docs.t docs/tests/143-files-api-docs.t \
   docs/tests/144-talk-api-docs.t docs/tests/145-talk-enum-docs.t \
-  docs/tests/146-config-api-docs.t
+  docs/tests/146-config-api-docs.t docs/tests/147-schedule-api-docs.t
 ```
 
 `docs/tests/142-api-docs.t` reads the generated
 `docs/developer/rest-api.md`, `docs/tests/143-files-api-docs.t` reads the
 generated Files API pages, `docs/tests/144-talk-api-docs.t` reads the
 generated Talk API page, `docs/tests/145-talk-enum-docs.t` reads the
-generated state and progress enum pages, and `docs/tests/146-config-api-docs.t`
-reads the generated Configuration API pages. Generate the documentation first:
+generated state and progress enum pages,
+`docs/tests/146-config-api-docs.t` reads the generated Configuration API
+pages, and `docs/tests/147-schedule-api-docs.t` reads the generated Schedule
+API pages. Generate the documentation first:
 
 ```bash
 make -C docs generate

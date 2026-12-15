@@ -32,7 +32,19 @@ generate:
 		--module lib/SReview/Config.pm \
 		--output docs/developer/internal-api/config/config.md \
 		--module lib/SReview/Config/Common.pm \
-		--output docs/developer/internal-api/config/common.md
+		--output docs/developer/internal-api/config/common.md \
+		--module lib/SReview/Schedule/Base.pm \
+		--output docs/developer/internal-api/schedule/base.md \
+		--module lib/SReview/Schedule/Base/Event.pm \
+		--output docs/developer/internal-api/schedule/event.md \
+		--module lib/SReview/Schedule/Base/Talk.pm \
+		--output docs/developer/internal-api/schedule/talk.md \
+		--module lib/SReview/Schedule/Base/Room.pm \
+		--output docs/developer/internal-api/schedule/room.md \
+		--module lib/SReview/Schedule/Base/Track.pm \
+		--output docs/developer/internal-api/schedule/track.md \
+		--module lib/SReview/Schedule/Base/Speaker.pm \
+		--output docs/developer/internal-api/schedule/speaker.md
 	cd $(ROOT) && $(PERL) docs/tools/gen-openapi-reference.pl
 
 build: generate

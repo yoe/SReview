@@ -117,7 +117,7 @@ __END__
 
 =head1 NAME
 
-SReview::Schedule::Base
+SReview::Schedule::Base - base class for SReview schedule parsers
 
 =head1 DESCRIPTION
 

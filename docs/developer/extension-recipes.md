@@ -759,9 +759,10 @@ done_testing;
 
 - [Architecture and module map](architecture.md)
 - [Schedule formats](../reference/schedule/index.md)
+- [Schedule API](internal-api/schedule/index.md)
 - [Import a schedule](../how-to/import-schedule.md)
 - [`sreview-import`](../reference/cli/sreview-import.md)
-- [`SReview::Schedule::Base`](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3ABase)
+- [`SReview::Schedule::Base`](internal-api/schedule/base.md)
 - [`sreview-dispatch`](../reference/cli/sreview-dispatch.md)
 - [State machine](../reference/state-machine.md)
 - [Database migrations](database-migrations.md)

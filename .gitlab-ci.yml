@@ -139,9 +139,21 @@ docs:build:
       --module lib/SReview/Config.pm \
       --output docs/developer/internal-api/config/config.md \
       --module lib/SReview/Config/Common.pm \
-      --output docs/developer/internal-api/config/common.md
+      --output docs/developer/internal-api/config/common.md \
+      --module lib/SReview/Schedule/Base.pm \
+      --output docs/developer/internal-api/schedule/base.md \
+      --module lib/SReview/Schedule/Base/Event.pm \
+      --output docs/developer/internal-api/schedule/event.md \
+      --module lib/SReview/Schedule/Base/Talk.pm \
+      --output docs/developer/internal-api/schedule/talk.md \
+      --module lib/SReview/Schedule/Base/Room.pm \
+      --output docs/developer/internal-api/schedule/room.md \
+      --module lib/SReview/Schedule/Base/Track.pm \
+      --output docs/developer/internal-api/schedule/track.md \
+      --module lib/SReview/Schedule/Base/Speaker.pm \
+      --output docs/developer/internal-api/schedule/speaker.md
   - perl docs/tools/gen-openapi-reference.pl
-  - prove -l docs/tests/140-pod-syntax.t docs/tests/141-state-docs.t docs/tests/142-api-docs.t docs/tests/143-files-api-docs.t docs/tests/144-talk-api-docs.t docs/tests/145-talk-enum-docs.t docs/tests/146-config-api-docs.t
+  - prove -l docs/tests/140-pod-syntax.t docs/tests/141-state-docs.t docs/tests/142-api-docs.t docs/tests/143-files-api-docs.t docs/tests/144-talk-api-docs.t docs/tests/145-talk-enum-docs.t docs/tests/146-config-api-docs.t docs/tests/147-schedule-api-docs.t
   - mkdocs build --strict
   artifacts:
     paths:

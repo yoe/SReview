@@ -149,6 +149,7 @@ REST reference and OpenAPI YAML are produced during the documentation build.
 
 Parsers subclass `SReview::Schedule::Base` and return event, room, track,
 speaker, and talk objects. `sreview-import` synchronizes them into the database.
+See the [Schedule API](schedule/index.md) for the base classes.
 
 When adding a parser:
 

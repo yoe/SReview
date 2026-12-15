@@ -56,7 +56,7 @@ __END__
 
 =head1 NAME
 
-SReview::Schedule::Base::Event
+SReview::Schedule::Base::Event - base class for schedule events
 
 =head1 DESCRIPTION
 

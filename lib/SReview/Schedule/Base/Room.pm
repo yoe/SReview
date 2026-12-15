@@ -48,7 +48,7 @@ __END__
 
 =head1 NAME
 
-SReview::Schedule::Base::Room
+SReview::Schedule::Base::Room - base class for schedule rooms
 
 =head1 DESCRIPTION
 

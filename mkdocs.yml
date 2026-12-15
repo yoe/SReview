@@ -213,6 +213,14 @@ nav:
           - Factory: developer/internal-api/files/factory.md
           - Collections: developer/internal-api/files/collection.md
           - File access: developer/internal-api/files/access.md
+      - Schedule API:
+          - Overview: developer/internal-api/schedule/index.md
+          - Parser base: developer/internal-api/schedule/base.md
+          - Event: developer/internal-api/schedule/event.md
+          - Talk: developer/internal-api/schedule/talk.md
+          - Room: developer/internal-api/schedule/room.md
+          - Track: developer/internal-api/schedule/track.md
+          - Speaker: developer/internal-api/schedule/speaker.md
       - Testing: developer/testing.md
       - Extension recipes: developer/extension-recipes.md
       - REST API: developer/rest-api.md
