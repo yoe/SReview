@@ -68,3 +68,19 @@ sub DEMOLISH {
 no Moose;
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Files::Access::Net - base class for network-backed file access
+
+=head1 DESCRIPTION
+
+Provides temporary download storage, upload support, and a valid-path symlink for network access implementations.
+
+=head1 SEE ALSO
+
+L<SReview::Files::Access::Base>, L<SReview::Files::Collection::Base>, L<SReview::Files::Factory>
+
+=cut

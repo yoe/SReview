@@ -104,9 +104,9 @@ generated Talk API page, `docs/tests/145-talk-enum-docs.t` reads the
 generated state and progress enum pages,
 `docs/tests/146-config-api-docs.t` reads the generated Configuration API
 pages, `docs/tests/147-schedule-api-docs.t` reads the generated Schedule API
-pages, and `docs/tests/149-remaining-api-docs.t` reads the remaining core
-module pages, and `docs/tests/150-web-controller-docs.t` reads the generated
-web controller pages. Generate the documentation first:
+pages, `docs/tests/149-remaining-api-docs.t` reads the remaining core module
+pages, and `docs/tests/150-web-controller-docs.t` reads the generated web
+controller pages. Generate the documentation first:
 
 ```bash
 make -C docs generate

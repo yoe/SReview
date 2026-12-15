@@ -116,6 +116,14 @@ Read one configuration value as JSON:
 
   sreview-config --get=inputglob
 
+=head1 CONFIGURATION
+
+The command reads the SReview configuration selected by C<--config-file>,
+C<SREVIEW_WDIR>, or the default file search order. It uses C<dbistring> for
+C<initdb> and the configured environment overrides for all other actions.
+
+See L<SReview::Config> and L<SReview::Config::Common>.
+
 =head1 SEE ALSO
 
 L<sreview-detect>, L<sreview-import>, L<sreview-dispatch>, L<sreview-web>

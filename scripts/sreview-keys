@@ -81,6 +81,12 @@ Display help and exit.
 
 =back
 
+=head1 CONFIGURATION
+
+The command reads C<dbistring>, C<inputglob>, and the configured C<event>.
+The event may also be selected with C<--event>. The generated key restricts
+the recording host to the event's input directory.
+
 =head1 SEE ALSO
 
 L<sreview-config>, L<SReview::Model::Event>

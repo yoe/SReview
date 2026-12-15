@@ -60,3 +60,19 @@ sub DEMOLISH {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Files::Access::HTTP - read-only HTTP file access
+
+=head1 DESCRIPTION
+
+Downloads a known file from an HTTP URL into a temporary file. It cannot create files, list directories, or upload.
+
+=head1 SEE ALSO
+
+L<SReview::Files::Access::Base>, L<SReview::Files::Collection::Base>, L<SReview::Files::Factory>
+
+=cut

@@ -68,6 +68,12 @@ Delete a user:
 
   sreview-user -u user@example.com -a delete
 
+=head1 CONFIGURATION
+
+The command uses C<dbistring> and requires the database user to be able to
+insert, update, and delete rows in the C<users> table. Passwords are generated
+with C<pwgen> and stored with PostgreSQL C<crypt()>.
+
 =head1 SEE ALSO
 
 L<sreview-config>

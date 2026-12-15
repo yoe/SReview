@@ -245,6 +245,12 @@ stderr and a file for stdout for each script run.
 	sleep 10;
 }
 
+=head1 SEE ALSO
+
+L<sreview-config>, L<sreview-cut>, L<sreview-previews>, L<sreview-transcode>,
+L<sreview-upload>, L<SReview::Dispatch>, L<SReview::Talk>,
+L<SReview::Talk::State>
+
 =head1 BUGS
 
 C<sreview-dispatch> currently polls the database every 10 seconds. This
