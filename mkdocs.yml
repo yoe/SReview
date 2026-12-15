@@ -200,7 +200,10 @@ nav:
       - Web application: developer/web-application.md
       - Database migrations: developer/database-migrations.md
       - Internal API overview: developer/internal-api/index.md
-      - Talk API: developer/internal-api/talk/index.md
+      - Talk API:
+          - Overview: developer/internal-api/talk/index.md
+          - State enum: developer/internal-api/talk/state.md
+          - Progress enum: developer/internal-api/talk/progress.md
       - Files API:
           - Overview: developer/internal-api/files/index.md
           - Factory: developer/internal-api/files/factory.md

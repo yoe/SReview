@@ -187,6 +187,8 @@ skips states that are not relevant to a deployment.
 ## See also
 
 - [Add a state action](../developer/extension-recipes.md)
+- [Talk state enum](../developer/internal-api/talk/state.md)
+- [Progress enum](../developer/internal-api/talk/progress.md)
 - [Command-line tools](cli/index.md)
 - [sreview-dispatch](cli/sreview-dispatch.md)
 - [sreview-inject](cli/sreview-inject.md)

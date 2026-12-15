@@ -95,8 +95,10 @@ The generated option list is produced by
 enums; their order is significant for comparisons such as “before preview”.
 
 The full module reference is on the [Talk API](talk/index.md) page. The
-narrative [talk object and path model](../lifecycle/talk-object.md) explains
-loading, lazy values, and paths.
+[state enum](talk/state.md) and [progress enum](talk/progress.md) pages
+document the ordering rules used by the pipeline. The narrative
+[talk object and path model](../lifecycle/talk-object.md) explains loading,
+lazy values, and paths.
 
 Changes to states or transitions affect the dispatcher, web controllers,
 documentation tests, and existing rows. Treat them as schema changes, not as

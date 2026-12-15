@@ -240,4 +240,6 @@ SREVIEWTEST_DB=sreview-test prove -lv t/090-talk.t
 - [Transcoding and publishing](../../reference/media-processing/index.md)
 - [`sreview-upload`](../../reference/cli/sreview-upload.md)
 - [Talk API reference](../internal-api/talk/index.md)
+- [Talk state enum](../internal-api/talk/state.md)
+- [Progress enum](../internal-api/talk/progress.md)
 - [Internal API overview](../internal-api/index.md)
