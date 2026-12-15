@@ -22,6 +22,9 @@ Approval is rejected while the correction serial is `0`. The controller
 decrements the serial before marking approval done, so approval does not
 create a correction round.
 
+For the code-level storage, commit path, and `SReview::Talk` methods, see
+[Corrections, flags, and active stream](../../developer/lifecycle/corrections-and-flags.md).
+
 ## Correction storage
 
 The review form can set:

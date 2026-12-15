@@ -194,6 +194,8 @@ nav:
   - Developer manual:
       - Overview: developer/index.md
       - Architecture: developer/architecture.md
+      - Lifecycle:
+          - Corrections and flags: developer/lifecycle/corrections-and-flags.md
       - Database migrations: developer/database-migrations.md
       - Internal API overview: developer/internal-api/index.md
       - Testing: developer/testing.md

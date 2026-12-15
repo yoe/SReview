@@ -163,6 +163,7 @@ When adding a parser:
 
 - [Developer manual](../index.md)
 - [Architecture and module map](../architecture.md)
+- [Corrections, flags, and active stream](../lifecycle/corrections-and-flags.md)
 - [Testing](../testing.md)
 - [REST API](../rest-api.md)
 - [Architecture and data model](../../reference/concepts/architecture.md)

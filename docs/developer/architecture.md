@@ -52,6 +52,9 @@ The dispatcher only selects talks whose progress is `waiting` and whose state
 has an entry in `state_actions`. The state action updates progress; the next
 dispatcher loop advances the state when progress is `done`. For the full
 state list and ordering, see the [state machine](../reference/state-machine.md).
+For the correction, flag, and active-stream data that changes paths and
+media selection, see
+[corrections, flags, and active stream](lifecycle/corrections-and-flags.md).
 
 Active job progress lives in the `talks` row. `perc`, `current_step`, and
 `total_steps` are the counters used by long-running commands; currently
