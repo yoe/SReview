@@ -2,67 +2,102 @@
 
 **Audience:** all SReview users.
 
-This section is the exhaustive lookup manual. It will cover configuration, CLI tools, states and progress, schedule parsers, file collections, media processing, templates, notifications, deployment, operations, and the database.
+This is the exhaustive lookup manual. It describes how SReview works and
+documents its configuration options, commands, states, schedule formats,
+storage backends, media stages, templates, notifications, deployment, and
+operational procedures.
 
-Start with [Architecture and data model](concepts/architecture.md) for the
-runtime components, processing flow, database model, and file collections.
-The [glossary](concepts/glossary.md) defines the core terms.
-[Files and collections](files/index.md) documents the
-storage backends, relative paths, extra collections, and the input,
-intermediate, and output layouts. [Schedule formats](schedule/index.md)
-introduces the import model, with the full
-[YAML schedule format](schedule/yaml.md) documented separately.
-[Detection](detection/index.md) explains how recordings are discovered,
-parsed, and matched to talks. [Media processing](media-processing/index.md)
-covers cutting and the later stages that produce reviewable and final media.
-[Templates](templates/index.md) describes the template syntax, variables, and
-contexts used for credits, metadata, email, and commands.
-[Notifications](notifications/index.md) covers review notifications,
-announcements, final-review mail, and command actions. The
-[released metadata](web-ui/released-metadata.md) page documents the public
-JSON catalogue at `/released`. [Web routes](web-ui/routes.md) lists the public,
-review, volunteer, and administration URLs. [Reviewing a
-talk](web-ui/review-workflow.md) is the short guide for reviewers;
-[review troubleshooting](web-ui/review-troubleshooting.md) covers the
-controller details and broken-talk recovery for administrators.
-[Volunteer workflow](web-ui/volunteer-workflow.md) explains automatic review
-queue claiming. [Final review](web-ui/final-review.md) documents the release
-and unpublish decisions. [Authentication](web-ui/authentication.md) covers
-sessions, user flags, and API keys. [Debian
-packages](deployment/debian-packages.md) describes the packaged components
-and services; [reverse proxy](deployment/reverse-proxy.md) covers TLS, static
-media, and proxy configuration. [Systemd services and
-cron](deployment/systemd.md) documents the units, dispatcher modes, and
-periodic commands. [Grid Engine](deployment/gridengine.md) covers scheduler
-setup and `qsub` state actions. [Docker](deployment/docker.md) documents the
-Compose stack and packaged service images. [Kubernetes and
-OpenShift](deployment/kubernetes.md) covers kubequeue dispatch.
-[Storage layouts](deployment/storage-layouts.md) covers shared filesystems,
-object storage, and host requirements. [Storage
-sizing](deployment/storage-sizing.md) covers workdir, intermediate, and
-output capacity, including the effect of `cleanup`. [Scaling and multiple
-hosts](deployment/scaling.md) covers dispatcher, web, encoder, database, and
-storage capacity. [Backup and restore](operations/backup-restore.md) covers
-the database, collections, configuration, and recovery order. [Upgrades and
-migrations](operations/upgrades.md) covers schema changes and mixed-version
-hosts. [Monitoring and health checks](operations/monitoring.md) covers
-service health, queue queries, and alerts. [Security](operations/security.md)
-covers secrets, roles, public links, uploads, and hardening. [Disaster
-recovery](operations/disaster-recovery.md) covers data-loss scenarios and
-recovery procedures. [Production
-examples](operations/production-examples.md) gives starting configurations
-for small, medium, and large events. [Database access and common
-queries](database/index.md) covers the schema, tables, views, and operational
-SQL. The [database schema](database/schema.md) reference lists columns,
-constraints, views, and functions.
+## Start here
 
-The [configuration overview](configuration/index.md) explains how SReview
-finds and merges configuration; the generated [configuration option
-list](configuration/all-options.md) lists every option. The
-[command-line tools](cli/index.md) are documented separately. The
-[state machine reference](state-machine.md) describes talk and job states.
+| Page | Use it for |
+|---|---|
+| [Architecture and data model](concepts/architecture.md) | Runtime components, processing flow, database model, and file collections. |
+| [Glossary](concepts/glossary.md) | Definitions of the core terms. |
+| [State machine](state-machine.md) | Talk states, job progress, and transitions. |
+| [Configuration overview](configuration/index.md) | How SReview finds and merges configuration. |
+| [Command-line tools](cli/index.md) | Index of the `sreview-*` commands. |
 
-The reference is being built in later phases. Until then, the existing
-[installation](../installation.md), [production](../production.md),
+## Schedule and storage
+
+- [Schedule formats](schedule/index.md) — the import model and parser
+  overview.
+- [YAML schedule format](schedule/yaml.md) — the full SReview YAML schema.
+- [Detection](detection/index.md) — filename parsing and matching recordings
+  to talks.
+- [Files and collections](files/index.md) — input, intermediate, output, and
+  extra collections, plus access methods.
+
+## Media and messaging
+
+- [Media processing](media-processing/index.md) — cutting, previews,
+  transcoding, and publishing.
+- [Templates](templates/index.md) — template syntax and variables for
+  credits, metadata, email, and commands.
+- [Notifications](notifications/index.md) — review, final-review, and
+  announcement delivery.
+
+## Web interface
+
+- [Web routes](web-ui/routes.md) — public, review, volunteer, and
+  administration URLs.
+- [Reviewing a talk](web-ui/review-workflow.md) — reviewer-facing corrections
+  and decisions.
+- [Review troubleshooting](web-ui/review-troubleshooting.md) — controller
+  behaviour, conflict handling, and broken-talk recovery.
+- [Volunteer workflow](web-ui/volunteer-workflow.md) — queue claiming and
+  assignment.
+- [Final review](web-ui/final-review.md) — release and unpublish decisions.
+- [Authentication](web-ui/authentication.md) — sessions, user flags, and API
+  keys.
+- [Released metadata](web-ui/released-metadata.md) — the public JSON
+  catalogue at `/released`.
+
+## Deployment
+
+- [Debian packages](deployment/debian-packages.md) — packaged components and
+  services.
+- [Reverse proxy](deployment/reverse-proxy.md) — TLS, static media, and proxy
+  configuration.
+- [Systemd services and cron](deployment/systemd.md) — units, dispatcher
+  modes, and periodic commands.
+- [Grid Engine](deployment/gridengine.md) — scheduler setup and `qsub` state
+  actions.
+- [Docker](deployment/docker.md) — Compose stack and service images.
+- [Kubernetes and OpenShift](deployment/kubernetes.md) — kubequeue dispatch
+  and cluster deployment.
+- [Storage layouts](deployment/storage-layouts.md) — shared filesystems,
+  object storage, and host requirements.
+- [Storage sizing](deployment/storage-sizing.md) — workdir, intermediate, and
+  output capacity, including the effect of `cleanup`.
+- [Scaling and multiple hosts](deployment/scaling.md) — dispatcher, web,
+  encoder, database, and storage capacity.
+
+## Operations
+
+- [Backup and restore](operations/backup-restore.md) — database, collections,
+  configuration, and recovery order.
+- [Upgrades and migrations](operations/upgrades.md) — schema changes and
+  mixed-version hosts.
+- [Monitoring and health checks](operations/monitoring.md) — service health,
+  queue queries, and alerts.
+- [Security](operations/security.md) — secrets, roles, public links, uploads,
+  and hardening.
+- [Disaster recovery](operations/disaster-recovery.md) — data-loss scenarios
+  and recovery procedures.
+- [Production examples](operations/production-examples.md) — starting
+  configurations for small, medium, and large events.
+
+## Database and generated references
+
+- [Database access and common queries](database/index.md) — schema overview,
+  tables, views, and operational SQL.
+- [Database schema](database/schema.md) — columns, constraints, views, and
+  functions.
+- [Configuration option list](configuration/all-options.md) — generated list
+  of every option and its default.
+
+## Older pages
+
+The previous [installation](../installation.md), [production](../production.md),
 [components](../components.md), and [internal API](../internal-api.md) pages
-contain additional technical material.
+remain available for material that has not yet been migrated.
