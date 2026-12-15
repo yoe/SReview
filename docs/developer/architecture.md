@@ -99,7 +99,8 @@ schedule file or URL
 parser's objects, and synchronizes them into the database. Stable upstream
 IDs make a re-import an update rather than a new row. A talk that disappears
 from the schedule is marked `ignored` while it is still in or before
-`waiting_for_files`; importing it again restores it.
+`waiting_for_files`; importing it again restores it. For a complete parser
+example, see [add a schedule parser](extension-recipes.md#add-a-schedule-parser).
 
 ### Detection
 

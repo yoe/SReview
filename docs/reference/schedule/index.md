@@ -42,9 +42,9 @@ If an event's schedule cannot be exported as Pentabarf XML or Wafer, a custom
 parser can be written. `sreview-import` uses a pull-based API: it asks a
 parser for events and then pulls the talk attributes it needs. The base
 classes provide the object model and default stubs for every attribute, so a
-new parser only needs to implement the fields its format can provide. This is
-a developer task; the implementation walkthrough will be part of the
-[Developer manual](../../developer/index.md).
+new parser only needs to implement the fields its format can provide. See
+[add a schedule parser](../../developer/extension-recipes.md#add-a-schedule-parser)
+for a complete worked example.
 
 ## Import model
 

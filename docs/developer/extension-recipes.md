@@ -235,9 +235,533 @@ The tested example used `syncing`:
   dispatcher advance the state.
 - Do not open media paths directly. Use the Files API described above.
 
+## Add a schedule parser
+
+**Goal:** import a schedule format that SReview does not support.
+
+`sreview-import` loads `SReview::Schedule::<Format>`, where `<Format>` is the
+capitalised value of `schedule_format`. A parser subclasses
+`SReview::Schedule::Base` and returns event and talk objects. The importer
+pulls data from those objects; the parser does not write to the database.
+
+### The parser contract
+
+A parser is constructed with the values from `schedule_options`. The base
+class requires `url`, and its `_get_raw` helper reads that URL as a local
+`file://` path or as an HTTP(S) URL.
+
+The importer pulls these objects and attributes:
+
+| Object | Attributes the importer uses |
+|---|---|
+| Parser | `events` |
+| Event | `name`, `timezone`, `talks` |
+| Talk | `title`, `subtitle`, `description`, `starttime`, `endtime`, `room`, `track`, `speakers`, `slug`, `upstreamid`, `flags`, `extra_data` |
+| Room | `name`, `altname`, `outputname` |
+| Track | `name`, `email`, `upstreamid` |
+| Speaker | `name`, `email`, `upstreamid` |
+
+Attributes are lazy. Each `_load_<attribute>` method runs only when the
+importer asks for that attribute. The base classes provide defaults for
+optional fields, so a parser only implements what its format provides.
+
+The base classes also expose type attributes:
+
+- `event_type`
+- `talk_type`
+- `room_type`
+- `track_type`
+- `speaker_type`
+
+Each returns a class name. The base implementations return the corresponding
+`SReview::Schedule::Base::*` class, but a parser can override any of them to
+use a subclass. This is why the examples below create objects through:
+
+```perl
+$self->event_object->root_object->room_type->new(...)
+```
+
+rather than calling `SReview::Schedule::Base::Room->new(...)` directly.
+`$self` is the talk, `event_object` is its event, and `root_object` is the
+parser that owns the type attributes. The chain asks the parser which room
+class to use, so replacing the room implementation in one place affects every
+talk.
+
+### The example format
+
+The example uses JSON because the mapping is easy to see. It has one event,
+one room, one track, one speaker, and two talks:
+
+```json
+{
+  "event": "ExampleConf 2026",
+  "timezone": "Europe/Brussels",
+  "talks": [
+    {
+      "id": "talk-1",
+      "title": "Opening talk",
+      "subtitle": "Welcome",
+      "description": "An example talk.",
+      "room": {"name": "Main", "altname": "main", "outputname": "main"},
+      "track": {"id": "plenary", "name": "Plenary", "email": "plenary@example.org"},
+      "start": "2026-05-01T10:00:00+02:00",
+      "end": "2026-05-01T10:30:00+02:00",
+      "speakers": [
+        {"id": "sammy", "name": "Sammy Speaker", "email": "sammy@example.org"}
+      ],
+      "flags": {"can_inject": true}
+    },
+    {
+      "id": "talk-2",
+      "title": "Second talk",
+      "room": {"name": "Main"},
+      "start": "2026-05-01T11:00:00+02:00",
+      "end": "2026-05-01T11:30:00+02:00",
+      "speakers": []
+    }
+  ]
+}
+```
+
+### Step 1: the parser class
+
+Start with the parser. It reads and decodes the JSON, then returns one event
+object:
+
+```perl
+package SReview::Schedule::Example;
+
+use Moose;
+use Mojo::JSON qw/decode_json/;
+
+extends 'SReview::Schedule::Base';
+
+sub _load_event_type { return 'SReview::Schedule::Example::Event'; }
+sub _load_talk_type { return 'SReview::Schedule::Example::Talk'; }
+
+sub _load_events {
+    my $self = shift;
+    my $data = decode_json($self->_get_raw);
+    return [ $self->event_type->new(root_object => $self, data => $data) ];
+}
+```
+
+`_get_raw` is inherited from the base class. It reads the `url` passed through
+`schedule_options`, downloads it when necessary, and caches the result on the
+parser object.
+
+The two `_load_*_type` overrides tell the base event and talk code which
+classes to create. `_load_events` returns an array reference because a parser
+may return several events. This example format has one.
+
+### Step 2: the event class
+
+The event class holds the decoded event data and describes its talks:
+
+```perl
+package SReview::Schedule::Example::Event;
+
+use Moose;
+use DateTime::TimeZone;
+
+extends 'SReview::Schedule::Base::Event';
+
+has 'data' => (
+    is => 'ro',
+    isa => 'HashRef',
+    required => 1,
+);
+
+sub _load_name { return shift->data->{event}; }
+
+sub _load_timezone {
+    my $self = shift;
+    return DateTime::TimeZone->new(name => $self->data->{timezone} // 'local');
+}
+
+sub _load_talks {
+    my $self = shift;
+    my $talks = $self->data->{talks} // [];
+    return [ map {
+        $self->root_object->talk_type->new(
+            event_object => $self,
+            data => $_,
+        );
+    } @$talks ];
+}
+```
+
+`data` is the event hash from the JSON document. `_load_name` and
+`_load_timezone` expose two fields from it.
+
+`_load_talks` maps each talk hash to a talk object. The map uses
+`$self->root_object->talk_type`, not a hard-coded class: the event asks its
+parser which talk class to instantiate. `event_object => $self` gives each
+talk a back-reference to its event, which the talk uses when it creates its
+room, track, and speakers.
+
+### Step 3: the talk class and simple fields
+
+The talk class starts with the fields that do not need other objects:
+
+```perl
+package SReview::Schedule::Example::Talk;
+
+use Moose;
+use DateTime::Format::ISO8601;
+
+extends 'SReview::Schedule::Base::Talk';
+
+has 'data' => (
+    is => 'ro',
+    isa => 'HashRef',
+    required => 1,
+);
+
+sub _load_title { return shift->data->{title}; }
+sub _load_subtitle { return shift->data->{subtitle}; }
+sub _load_description { return shift->data->{description}; }
+
+sub _load_upstreamid {
+    my $self = shift;
+    return $self->data->{id} if defined($self->data->{id});
+    return $self->SUPER::_load_upstreamid;
+}
+
+sub _load_slug {
+    my $self = shift;
+    return $self->data->{slug} if defined($self->data->{slug});
+    return $self->SUPER::_load_slug;
+}
+
+sub _load_starttime {
+    return DateTime::Format::ISO8601->parse_datetime(shift->data->{start});
+}
+
+sub _load_endtime {
+    return DateTime::Format::ISO8601->parse_datetime(shift->data->{end});
+}
+```
+
+The `id` field becomes `upstreamid`. A stable upstream ID lets the importer
+update an existing talk instead of creating a new one on every import. If the
+format has a separate slug field, `_load_slug` uses it; otherwise it delegates
+to the base class, which derives a slug from the title.
+
+The start and end values include an explicit timezone offset, so
+`DateTime::Format::ISO8601` produces `DateTime` objects with the right zone.
+The importer formats those objects for PostgreSQL.
+
+### Step 4: rooms, tracks, and speakers
+
+The remaining talk methods create the related objects:
+
+```perl
+sub _load_room {
+    my $self = shift;
+    my $room = $self->data->{room};
+    return $self->event_object->root_object->room_type->new(
+        event_object => $self->event_object,
+        name => $room->{name},
+        altname => $room->{altname},
+        outputname => $room->{outputname},
+    );
+}
+
+sub _load_track {
+    my $self = shift;
+    my $track = $self->data->{track};
+    return undef unless defined($track);
+    return $self->event_object->root_object->track_type->new(
+        talk_object => $self,
+        name => $track->{name},
+        email => $track->{email},
+        upstreamid => $track->{id},
+    );
+}
+
+sub _load_speakers {
+    my $self = shift;
+    my $speakers = $self->data->{speakers} // [];
+    return [ map {
+        $self->event_object->root_object->speaker_type->new(
+            talk_object => $self,
+            name => $_->{name},
+            email => $_->{email},
+            upstreamid => $_->{id},
+        );
+    } @$speakers ];
+}
+```
+
+These methods follow the same type-indirection pattern:
+
+- `room_type` creates the room class chosen by the parser;
+- `track_type` creates the track class;
+- `speaker_type` creates the speaker class.
+
+The base room, track, and speaker classes already accept the constructor
+attributes used here, so this parser does not need subclasses for them. A
+parser with extra fields can override the corresponding `_load_*_type` method
+and provide subclasses.
+
+The track and speaker objects need a `talk_object` back-reference. The talk
+creates them lazily, so there is no circular construction problem: the talk
+already exists when its `_load_track` or `_load_speakers` method runs. A talk
+with no track returns `undef`; an empty speaker list returns an empty array.
+
+### Step 5: flags
+
+Flags are a boolean hash:
+
+```perl
+sub _load_flags {
+    my $self = shift;
+    my $flags = $self->data->{flags};
+    return undef unless defined($flags);
+    return { map { $_ => ($flags->{$_} ? 1 : 0) } keys %$flags };
+}
+```
+
+The conversion to `1` and `0` matches the `HashRef[Bool]` type on the base
+class. The importer later converts those values into JSON booleans for the
+`talks.flags` column.
+
+### Complete example
+
+Put all the pieces in `lib/SReview/Schedule/Example.pm`:
+
+```perl
+package SReview::Schedule::Example;
+
+use Moose;
+use Mojo::JSON qw/decode_json/;
+
+extends 'SReview::Schedule::Base';
+
+sub _load_event_type { return 'SReview::Schedule::Example::Event'; }
+sub _load_talk_type { return 'SReview::Schedule::Example::Talk'; }
+
+sub _load_events {
+    my $self = shift;
+    my $data = decode_json($self->_get_raw);
+    return [ $self->event_type->new(root_object => $self, data => $data) ];
+}
+
+no Moose;
+
+package SReview::Schedule::Example::Event;
+
+use Moose;
+use DateTime::TimeZone;
+
+extends 'SReview::Schedule::Base::Event';
+
+has 'data' => (
+    is => 'ro',
+    isa => 'HashRef',
+    required => 1,
+);
+
+sub _load_name { return shift->data->{event}; }
+
+sub _load_timezone {
+    my $self = shift;
+    return DateTime::TimeZone->new(name => $self->data->{timezone} // 'local');
+}
+
+sub _load_talks {
+    my $self = shift;
+    my $talks = $self->data->{talks} // [];
+    return [ map {
+        $self->root_object->talk_type->new(
+            event_object => $self,
+            data => $_,
+        );
+    } @$talks ];
+}
+
+no Moose;
+
+package SReview::Schedule::Example::Talk;
+
+use Moose;
+use DateTime::Format::ISO8601;
+
+extends 'SReview::Schedule::Base::Talk';
+
+has 'data' => (
+    is => 'ro',
+    isa => 'HashRef',
+    required => 1,
+);
+
+sub _load_title { return shift->data->{title}; }
+sub _load_subtitle { return shift->data->{subtitle}; }
+sub _load_description { return shift->data->{description}; }
+
+sub _load_upstreamid {
+    my $self = shift;
+    return $self->data->{id} if defined($self->data->{id});
+    return $self->SUPER::_load_upstreamid;
+}
+
+sub _load_slug {
+    my $self = shift;
+    return $self->data->{slug} if defined($self->data->{slug});
+    return $self->SUPER::_load_slug;
+}
+
+sub _load_starttime {
+    return DateTime::Format::ISO8601->parse_datetime(shift->data->{start});
+}
+
+sub _load_endtime {
+    return DateTime::Format::ISO8601->parse_datetime(shift->data->{end});
+}
+
+sub _load_room {
+    my $self = shift;
+    my $room = $self->data->{room};
+    return $self->event_object->root_object->room_type->new(
+        event_object => $self->event_object,
+        name => $room->{name},
+        altname => $room->{altname},
+        outputname => $room->{outputname},
+    );
+}
+
+sub _load_track {
+    my $self = shift;
+    my $track = $self->data->{track};
+    return undef unless defined($track);
+    return $self->event_object->root_object->track_type->new(
+        talk_object => $self,
+        name => $track->{name},
+        email => $track->{email},
+        upstreamid => $track->{id},
+    );
+}
+
+sub _load_speakers {
+    my $self = shift;
+    my $speakers = $self->data->{speakers} // [];
+    return [ map {
+        $self->event_object->root_object->speaker_type->new(
+            talk_object => $self,
+            name => $_->{name},
+            email => $_->{email},
+            upstreamid => $_->{id},
+        );
+    } @$speakers ];
+}
+
+sub _load_flags {
+    my $self = shift;
+    my $flags = $self->data->{flags};
+    return undef unless defined($flags);
+    return { map { $_ => ($flags->{$_} ? 1 : 0) } keys %$flags };
+}
+
+no Moose;
+
+1;
+```
+
+### Register and run
+
+Add the format to the configuration:
+
+```perl
+$schedule_format = 'example';
+$schedule_options = {
+    url => 'file:///etc/sreview/example-schedule.json',
+};
+```
+
+Then run the importer:
+
+```bash
+sreview-import
+```
+
+The parser name is derived from `schedule_format`; no separate registration is
+needed. Add parser POD and a reference page if the format is generally useful.
+
+### Stable identities
+
+The importer matches:
+
+- events by name;
+- rooms by name;
+- tracks by upstream ID;
+- speakers by upstream ID and event;
+- talks by upstream ID within the event.
+
+Set stable `id` fields for talks, tracks, and speakers. A missing speaker ID
+causes the importer to create another speaker row on every run. A missing talk
+ID falls back to the slug and can create a new talk after a title or slug
+change. A talk that disappears from the schedule is marked `ignored` while it
+is still in or before `waiting_for_files`; importing it again restores it.
+
+### Test the parser
+
+Use a disposable database and a temporary configuration:
+
+```bash
+createdb sreview-test
+perl -Ilib scripts/sreview-config --action=initdb \
+  --set="dbistring=dbi:Pg:dbname=sreview-test"
+SREVIEW_WDIR=/path/to/test-config perl -Ilib scripts/sreview-import
+```
+
+A test configuration points at the fixture:
+
+```perl
+$dbistring = 'dbi:Pg:dbname=sreview-test';
+$schedule_format = 'example';
+$schedule_options = {
+    url => 'file:///path/to/example-schedule.json',
+};
+```
+
+Verify the event, room, track, speaker, talk, flags, and start/end times. Run
+the importer again and confirm the row counts do not change. Remove one talk
+from the fixture, import again, and confirm it is `ignored` rather than
+deleted.
+
+Add a parser test modeled on `t/130-schedule.t`:
+
+```perl
+use Test::More;
+use_ok("SReview::Schedule::Example");
+
+my $parser = SReview::Schedule::Example->new(
+    url => "file://./t/example-schedule.json",
+);
+my $event = $parser->events->[0];
+is($event->name, "ExampleConf 2026", "event name");
+is(scalar(@{$event->talks}), 2, "two talks");
+is($event->talks->[0]->title, "Opening talk", "first talk title");
+done_testing;
+```
+
+### Caveats
+
+- Parsers return objects; they do not write to the database.
+- Use stable upstream IDs for idempotent re-imports.
+- Times must carry a timezone or be interpreted against the event timezone.
+- Optional fields can use the base-class defaults.
+- Do not confuse an input-format parser with the `multi` or `filtered`
+  metaparsers, which wrap another parser.
+
 ## See also
 
 - [Architecture and module map](architecture.md)
+- [Schedule formats](../reference/schedule/index.md)
+- [Import a schedule](../how-to/import-schedule.md)
+- [`sreview-import`](../reference/cli/sreview-import.md)
+- [`SReview::Schedule::Base`](https://metacpan.org/pod/SReview%3A%3ASchedule%3A%3ABase)
 - [`sreview-dispatch`](../reference/cli/sreview-dispatch.md)
 - [State machine](../reference/state-machine.md)
 - [Database migrations](database-migrations.md)
