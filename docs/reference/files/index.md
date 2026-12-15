@@ -321,6 +321,7 @@ a `vid_prefix`; `vid_prefix` is only for review previews.
 
 ## Related reference
 
+- [Add a state action](../../developer/extension-recipes.md#use-the-files-api-never-direct-paths)
 - [Architecture and data model](../concepts/architecture.md)
 - [Configuration reference](../configuration/all-options.md)
 - [`sreview-detect`](../cli/sreview-detect.md)

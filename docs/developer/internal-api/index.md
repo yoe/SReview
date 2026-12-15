@@ -101,7 +101,8 @@ local refactors.
 ## Files and collections
 
 Use `SReview::Files::Factory` to create a collection; do not open media paths
-directly.
+directly. The [state action recipe](../extension-recipes.md#use-the-files-api-never-direct-paths)
+shows the complete pattern in an action script.
 
 - Collection methods list children and create/delete files.
 - Access methods read, write, and delete a single file.

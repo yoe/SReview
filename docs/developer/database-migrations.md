@@ -231,6 +231,7 @@ and start the services. See
 - [Upgrades and database migrations](../reference/operations/upgrades.md)
 - [Database schema](../reference/database/schema.md)
 - [Database access and common queries](../reference/database/index.md)
+- [Extension recipes](extension-recipes.md)
 - [Testing](testing.md)
 - [State machine](../reference/state-machine.md)
 - [`lib/SReview/Db.pm`](https://salsa.debian.org/debconf-video-team/sreview/blob/main/lib/SReview/Db.pm)

@@ -196,6 +196,7 @@ nav:
       - Database migrations: developer/database-migrations.md
       - Internal API overview: developer/internal-api/index.md
       - Testing: developer/testing.md
+      - Extension recipes: developer/extension-recipes.md
       - REST API: developer/rest-api.md
   - Current documentation:
       - Installation: installation.md

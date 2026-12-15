@@ -111,6 +111,14 @@ The database ID of the talk to work on
 The value of the C<script_output> configuration item, i.e., where to
 redirect output to.
 
+=item <%== $room %>
+
+The name of the room in which the talk was recorded.
+
+=item <%== $length %>
+
+The scheduled length of the talk, in seconds.
+
 =back
 
 =cut
