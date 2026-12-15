@@ -197,6 +197,7 @@ nav:
       - Lifecycle:
           - The talk object: developer/lifecycle/talk-object.md
           - Corrections and flags: developer/lifecycle/corrections-and-flags.md
+      - Web application: developer/web-application.md
       - Database migrations: developer/database-migrations.md
       - Internal API overview: developer/internal-api/index.md
       - Testing: developer/testing.md

@@ -15,6 +15,7 @@ APIs, database migrations, testing, and extension recipes.
 | Understand the runtime components and call flows | [Architecture and module map](architecture.md) |
 | Load, inspect, or change a talk | [The talk object and path model](lifecycle/talk-object.md) |
 | Work with corrections, flags, or the active stream | [Corrections, flags, and active stream](lifecycle/corrections-and-flags.md) |
+| Add or change a web page or route | [Web application internals](web-application.md) |
 | Add a new behaviour | [Extension recipes](extension-recipes.md) |
 | Run the test suite | [Testing](testing.md) |
 

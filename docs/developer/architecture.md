@@ -172,7 +172,9 @@ HTTP request
 The web application does not run media jobs. It reads and writes workflow
 state and serves or links preview files. The route groups and their
 authentication rules are listed in
-[Web routes](../reference/web-ui/routes.md).
+[Web routes](../reference/web-ui/routes.md). For startup, helpers,
+controllers, templates, and the login/API-key flow, see
+[web application internals](web-application.md).
 
 ## Configuration and collections
 

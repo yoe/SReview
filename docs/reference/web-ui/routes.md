@@ -113,6 +113,7 @@ returning 404.
 
 ## See also
 
+- [Web application internals](../../developer/web-application.md)
 - [Released metadata](released-metadata.md)
 - [State machine](../state-machine.md)
 - [Files and collections](../files/index.md)
