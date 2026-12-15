@@ -104,10 +104,15 @@ Use `SReview::Files::Factory` to create a collection; do not open media paths
 directly. The [state action recipe](../extension-recipes.md#use-the-files-api-never-direct-paths)
 shows the complete pattern in an action script.
 
-- Collection methods list children and create/delete files.
-- Access methods read, write, and delete a single file.
-- `direct` works on local/shared filesystems.
-- `S3`, `SFTP`, and HTTP backends implement the same relative-name contract.
+- [Files API overview](files/index.md)
+- [`SReview::Files::Factory`](files/factory.md)
+- [`SReview::Files::Collection::Base`](files/collection.md)
+- [`SReview::Files::Access::Base`](files/access.md)
+
+Collection methods list children and create/delete files. Access methods read,
+write, and delete a single file. `direct` works on local or shared
+filesystems; `S3`, `SFTP`, and HTTP backends implement the same relative-name
+contract.
 
 See [files and collections](../../reference/files/index.md) for the user-facing
 rules.

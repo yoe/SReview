@@ -16,7 +16,13 @@ generate:
 		--module lib/SReview/Schedule/Penta.pm \
 		--output docs/reference/schedule/penta.md \
 		--module lib/SReview/Schedule/Wafer.pm \
-		--output docs/reference/schedule/wafer.md
+		--output docs/reference/schedule/wafer.md \
+		--module lib/SReview/Files/Factory.pm \
+		--output docs/developer/internal-api/files/factory.md \
+		--module lib/SReview/Files/Collection/Base.pm \
+		--output docs/developer/internal-api/files/collection.md \
+		--module lib/SReview/Files/Access/Base.pm \
+		--output docs/developer/internal-api/files/access.md
 	cd $(ROOT) && $(PERL) docs/tools/gen-openapi-reference.pl
 
 build: generate

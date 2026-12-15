@@ -31,7 +31,7 @@ __END__
 
 =head1 NAME
 
-SReview::Files::Factory
+SReview::Files::Factory - create file collection objects from accessmethods
 
 =head1 SYNOPSIS
 

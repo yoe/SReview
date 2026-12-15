@@ -200,6 +200,11 @@ nav:
       - Web application: developer/web-application.md
       - Database migrations: developer/database-migrations.md
       - Internal API overview: developer/internal-api/index.md
+      - Files API:
+          - Overview: developer/internal-api/files/index.md
+          - Factory: developer/internal-api/files/factory.md
+          - Collections: developer/internal-api/files/collection.md
+          - File access: developer/internal-api/files/access.md
       - Testing: developer/testing.md
       - Extension recipes: developer/extension-recipes.md
       - REST API: developer/rest-api.md

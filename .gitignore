@@ -25,3 +25,6 @@ docs/reference/configuration/all-options.md
 docs/reference/schedule/yaml.md
 docs/reference/schedule/penta.md
 docs/reference/schedule/wafer.md
+docs/developer/internal-api/files/factory.md
+docs/developer/internal-api/files/collection.md
+docs/developer/internal-api/files/access.md

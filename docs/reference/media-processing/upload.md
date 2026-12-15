@@ -38,10 +38,10 @@ rendered as a Mojo template with:
 
 | Variable | Meaning |
 |---|---|
-| `$file` | The path returned by the [`valid_path_filename`](../../developer/internal-api/files/#valid_path_filename) method on the [`SReview::Files::Access::Base`](../../developer/internal-api/files/) file object. For direct access this is the normal path; other access methods may use a downloaded temporary file. |
-| `$relative_file` | The file's [`relname`](../../developer/internal-api/files/#relname) within the collection. |
-| `$base` | The file's [`basepath`](../../developer/internal-api/files/#basepath). |
-| `$talk` | The [`SReview::Talk`](../../developer/internal-api/talk/) object for the talk. |
+| `$file` | The path returned by the [`valid_path_filename`](../../developer/internal-api/files/access.md#valid_path_filename) method on the [`SReview::Files::Access::Base`](../../developer/internal-api/files/access.md) file object. For direct access this is the normal path; other access methods may use a downloaded temporary file. |
+| `$relative_file` | The file's [`relname`](../../developer/internal-api/files/access.md#relname) within the collection. |
+| `$base` | The file's [`basepath`](../../developer/internal-api/files/access.md#basepath). |
+| `$talk` | The [`SReview::Talk`](../../developer/lifecycle/talk-object.md) object for the talk. |
 
 The default `upload_actions`, `sync_actions`, and `remove_actions` are
 `echo` placeholders. They do not copy, publish, or remove anything. Configure
@@ -57,7 +57,7 @@ $upload_actions = [
 ```
 
 Use the output file's `$relative_file`, not the talk's intermediate
-[`relative_name`](../../developer/internal-api/talk/#relative_name).
+[`relative_name`](../../developer/lifecycle/talk-object.md#relative_name).
 The latter is a nonce-based path for the working collection.
 
 !!! warning "Action failures are not currently detected"
