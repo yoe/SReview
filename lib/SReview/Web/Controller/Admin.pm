@@ -37,3 +37,28 @@ sub main {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::Admin - legacy administrator talk list
+
+=head1 DESCRIPTION
+
+Renders the legacy administrator talk list, grouped by room. If the session
+has a room restriction, only talks in that room are included.
+
+=head1 ACTIONS
+
+=head2 main
+
+Load the event's talks from C<talk_list>, group them by room, and render the
+administrator template.
+
+=head1 SEE ALSO
+
+L<SReview::Web>, L<SReview::Web::Controller::Review>,
+L<SReview::Talk>
+
+=cut

@@ -54,3 +54,41 @@ sub list {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::Room - room API operations
+
+=head1 DESCRIPTION
+
+Implements the room endpoints declared in the OpenAPI specification.
+
+=head1 ACTIONS
+
+=head2 add
+
+Insert a room.
+
+=head2 update
+
+Update a room by ID.
+
+=head2 getById
+
+Return one room.
+
+=head2 delete
+
+Delete a room by ID.
+
+=head2 list
+
+Return all rooms.
+
+=head1 SEE ALSO
+
+L<SReview::API>, L<SReview::API::Helpers>, L<SReview::Web>
+
+=cut

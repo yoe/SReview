@@ -97,3 +97,53 @@ sub logout {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::User - user API and session operations
+
+=head1 DESCRIPTION
+
+Implements the user endpoints declared in the OpenAPI specification and the
+API login/logout actions. Login stores the user fields in the session and
+returns an API key for non-volunteer accounts.
+
+=head1 ACTIONS
+
+=head2 add
+
+Insert a user.
+
+=head2 update
+
+Update a user by ID.
+
+=head2 getById
+
+Return one user.
+
+=head2 delete
+
+Delete a user by ID.
+
+=head2 list
+
+Return all users.
+
+=head2 login
+
+Check email and password, populate the session, and return a generated API key
+for non-volunteer accounts.
+
+=head2 logout
+
+Clear the session fields.
+
+=head1 SEE ALSO
+
+L<SReview::API>, L<SReview::API::Helpers>, L<SReview::Web>,
+L<SReview::Access>
+
+=cut

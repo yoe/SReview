@@ -91,3 +91,35 @@ sub update {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::Finalreview - final-review page
+
+=head1 DESCRIPTION
+
+Renders and processes the final-review page reached through C</f/:nonce>.
+The page approves the published video or reports a problem that sends the talk
+back through removal and reprocessing.
+
+=head1 ACTIONS
+
+=head2 view
+
+Load the talk by ID or nonce and select the appropriate final-review template
+variant. Administrators can open the page outside the normal final-review
+state; the page marks that case.
+
+=head2 update
+
+Process the final-review decision, store comments and state changes, and render
+the confirmation or error variant.
+
+=head1 SEE ALSO
+
+L<SReview::Talk>, L<SReview::Access>, L<SReview::Web>,
+L<the final-review reference|https://lounge.grep.be/~wouter/sreview-docs/reference/web-ui/final-review/>
+
+=cut

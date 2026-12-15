@@ -160,3 +160,34 @@ sub update {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::Inject - recording injection page
+
+=head1 DESCRIPTION
+
+Renders the injection page and processes uploaded replacement recordings. The
+talk is identified by ID or nonce. The page enforces the current state and the
+C<can_inject> flag for non-administrators.
+
+=head1 ACTIONS
+
+=head2 view
+
+Load the talk and render the injection page, the done page, or an error page
+depending on state, administrator access, and the C<can_inject> flag.
+
+=head2 update
+
+Process the uploaded file, store it in the configured injection collection, and
+start the injection workflow.
+
+=head1 SEE ALSO
+
+L<SReview::Talk>, L<SReview::Files::Factory>, L<SReview::Access>,
+L<sreview-inject>, L<SReview::Web>
+
+=cut

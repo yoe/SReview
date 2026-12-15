@@ -208,6 +208,22 @@ nav:
           - Database: developer/internal-api/db.md
           - Dispatcher: developer/internal-api/dispatch.md
           - Web application: developer/internal-api/web.md
+      - Web controllers:
+          - Overview: developer/internal-api/controllers/index.md
+          - Admin: developer/internal-api/controllers/admin.md
+          - Config: developer/internal-api/controllers/config.md
+          - Credit previews: developer/internal-api/controllers/credit-previews.md
+          - Event: developer/internal-api/controllers/event.md
+          - Final review: developer/internal-api/controllers/finalreview.md
+          - Inject: developer/internal-api/controllers/inject.md
+          - Review: developer/internal-api/controllers/review.md
+          - Room: developer/internal-api/controllers/room.md
+          - Schedule: developer/internal-api/controllers/schedule.md
+          - Speaker: developer/internal-api/controllers/speaker.md
+          - Talk: developer/internal-api/controllers/talk.md
+          - Track: developer/internal-api/controllers/track.md
+          - User: developer/internal-api/controllers/user.md
+          - Volunteer: developer/internal-api/controllers/volunteer.md
       - Configuration API:
           - Overview: developer/internal-api/config/index.md
           - SReview::Config: developer/internal-api/config/config.md

@@ -47,3 +47,17 @@ docs/developer/internal-api/db.md
 docs/developer/internal-api/dispatch.md
 docs/developer/internal-api/web.md
 docs/developer/internal-api/files/base.md
+docs/developer/internal-api/controllers/admin.md
+docs/developer/internal-api/controllers/config.md
+docs/developer/internal-api/controllers/credit-previews.md
+docs/developer/internal-api/controllers/event.md
+docs/developer/internal-api/controllers/finalreview.md
+docs/developer/internal-api/controllers/inject.md
+docs/developer/internal-api/controllers/review.md
+docs/developer/internal-api/controllers/room.md
+docs/developer/internal-api/controllers/schedule.md
+docs/developer/internal-api/controllers/speaker.md
+docs/developer/internal-api/controllers/talk.md
+docs/developer/internal-api/controllers/track.md
+docs/developer/internal-api/controllers/user.md
+docs/developer/internal-api/controllers/volunteer.md

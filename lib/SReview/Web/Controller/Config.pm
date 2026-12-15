@@ -49,3 +49,31 @@ sub get_legend {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::Config - configuration and legend API
+
+=head1 DESCRIPTION
+
+Provides the API endpoints used by the overview page for the active event and
+the state legend.
+
+=head1 ACTIONS
+
+=head2 get_config
+
+Return the active event ID as a JSON object, or an empty object when no event
+is configured.
+
+=head2 get_legend
+
+Return the list of talk-state names and their explanatory text.
+
+=head1 SEE ALSO
+
+L<SReview::API>, L<SReview::Talk::State>, L<SReview::Web>
+
+=cut

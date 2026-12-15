@@ -200,3 +200,39 @@ sub data {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::Review - preview review page
+
+=head1 DESCRIPTION
+
+Renders the reviewer-facing review page and processes review decisions,
+corrections, comments, and reset requests.
+
+=head1 ACTIONS
+
+=head2 view
+
+Load the talk by ID or nonce and select the review template variant for the
+current state and reviewer access.
+
+=head2 update
+
+Validate the submitted serial, apply cumulative corrections, record comments,
+and handle approval, problem reports, broken talks, audio decisions, and
+complete resets.
+
+=head2 data
+
+Return corrected times, video gaps, pre-window length, and the preview filename
+for the review page.
+
+=head1 SEE ALSO
+
+L<SReview::Talk>, L<SReview::Access>, L<SReview::Web>,
+L<the review troubleshooting reference|https://lounge.grep.be/~wouter/sreview-docs/reference/web-ui/review-troubleshooting/>
+
+=cut

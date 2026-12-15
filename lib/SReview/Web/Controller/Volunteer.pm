@@ -29,3 +29,28 @@ sub list {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::Volunteer - volunteer review queue
+
+=head1 DESCRIPTION
+
+Renders the volunteer review queue. The list action claims up to five
+unassigned preview talks for the logged-in volunteer and includes talks already
+assigned to that volunteer.
+
+=head1 ACTIONS
+
+=head2 list
+
+Claim new preview talks and render the volunteer queue.
+
+=head1 SEE ALSO
+
+L<SReview::Web>, L<SReview::Talk>, L<SReview::Access>,
+L<the volunteer workflow reference|https://lounge.grep.be/~wouter/sreview-docs/reference/web-ui/volunteer-workflow/>
+
+=cut

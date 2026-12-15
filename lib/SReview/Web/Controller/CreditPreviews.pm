@@ -43,3 +43,30 @@ sub serve_png {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::CreditPreviews - serve rendered credit previews
+
+=head1 DESCRIPTION
+
+Serves SVG or Synfig credit previews. The talk is identified by slug or nonce;
+the suffix selects the pre, post, or apology preview. The response is the
+rendered PNG, or a generated video preview for Synfig.
+
+=head1 ACTIONS
+
+=head2 serve_png
+
+Validate the request, locate the talk, create the intermediate collection,
+render the requested credit preview through L<SReview::Credits>, and serve the
+result. Returns not found for an unknown talk, suffix, or unavailable preview.
+
+=head1 SEE ALSO
+
+L<SReview::Credits>, L<SReview::Files::Factory>, L<SReview::Talk>,
+L<SReview::Web>
+
+=cut

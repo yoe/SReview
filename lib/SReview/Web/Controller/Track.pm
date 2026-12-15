@@ -52,3 +52,41 @@ sub delete {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::Track - track API operations
+
+=head1 DESCRIPTION
+
+Implements the track endpoints declared in the OpenAPI specification.
+
+=head1 ACTIONS
+
+=head2 add
+
+Insert a track.
+
+=head2 update
+
+Update a track by ID.
+
+=head2 list
+
+Return all tracks.
+
+=head2 getById
+
+Return one track.
+
+=head2 delete
+
+Delete a track by ID.
+
+=head1 SEE ALSO
+
+L<SReview::API>, L<SReview::API::Helpers>, L<SReview::Web>
+
+=cut

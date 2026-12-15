@@ -60,7 +60,35 @@ generate:
 		--module lib/SReview/Web.pm \
 		--output docs/developer/internal-api/web.md \
 		--module lib/SReview/Files/Base.pm \
-		--output docs/developer/internal-api/files/base.md
+		--output docs/developer/internal-api/files/base.md \
+		--module lib/SReview/Web/Controller/Admin.pm \
+		--output docs/developer/internal-api/controllers/admin.md \
+		--module lib/SReview/Web/Controller/Config.pm \
+		--output docs/developer/internal-api/controllers/config.md \
+		--module lib/SReview/Web/Controller/CreditPreviews.pm \
+		--output docs/developer/internal-api/controllers/credit-previews.md \
+		--module lib/SReview/Web/Controller/Event.pm \
+		--output docs/developer/internal-api/controllers/event.md \
+		--module lib/SReview/Web/Controller/Finalreview.pm \
+		--output docs/developer/internal-api/controllers/finalreview.md \
+		--module lib/SReview/Web/Controller/Inject.pm \
+		--output docs/developer/internal-api/controllers/inject.md \
+		--module lib/SReview/Web/Controller/Review.pm \
+		--output docs/developer/internal-api/controllers/review.md \
+		--module lib/SReview/Web/Controller/Room.pm \
+		--output docs/developer/internal-api/controllers/room.md \
+		--module lib/SReview/Web/Controller/Schedule.pm \
+		--output docs/developer/internal-api/controllers/schedule.md \
+		--module lib/SReview/Web/Controller/Speaker.pm \
+		--output docs/developer/internal-api/controllers/speaker.md \
+		--module lib/SReview/Web/Controller/Talk.pm \
+		--output docs/developer/internal-api/controllers/talk.md \
+		--module lib/SReview/Web/Controller/Track.pm \
+		--output docs/developer/internal-api/controllers/track.md \
+		--module lib/SReview/Web/Controller/User.pm \
+		--output docs/developer/internal-api/controllers/user.md \
+		--module lib/SReview/Web/Controller/Volunteer.pm \
+		--output docs/developer/internal-api/controllers/volunteer.md
 	cd $(ROOT) && $(PERL) docs/tools/gen-openapi-reference.pl
 
 build: generate

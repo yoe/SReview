@@ -300,3 +300,60 @@ sub getRelativeName {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::Talk - talk API operations
+
+=head1 DESCRIPTION
+
+Implements the talk endpoints declared in the OpenAPI specification, including
+listing, creation, updates, deletion, speakers, nonce lookup, corrections, and
+relative names.
+
+=head1 ACTIONS
+
+=head2 listByEvent
+
+Return all talks in an event.
+
+=head2 talksByState
+
+Return talks in an event filtered by state.
+
+=head2 add
+
+Create a talk from the JSON request body.
+
+=head2 update
+
+Update a talk by ID.
+
+=head2 delete
+
+Delete a talk by ID.
+
+=head2 setSpeakers, addSpeakers
+
+Replace or add the talk's speaker links.
+
+=head2 getById, getByNonce
+
+Return a talk by database ID or review nonce.
+
+=head2 getCorrections
+
+Return the corrections stored for the talk.
+
+=head2 getRelativeName
+
+Return the talk's nonce-based relative name.
+
+=head1 SEE ALSO
+
+L<SReview::API>, L<SReview::API::Helpers>, L<SReview::Talk>,
+L<SReview::Web>
+
+=cut

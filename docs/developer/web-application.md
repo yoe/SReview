@@ -74,8 +74,10 @@ Routes are grouped with Mojolicious `under` blocks:
 - `/admin/system`, which additionally requires the administrator flag.
 
 Controllers live in `lib/SReview/Web/Controller/`. A route can name a
-controller and action, or use an inline handler for a small page. The
-fallback route redirects unknown paths to `/overview`.
+controller and action, or use an inline handler for a small page. See the
+[web controllers reference](internal-api/controllers/index.md) for the
+individual controller pages. The fallback route redirects unknown paths to
+`/overview`.
 
 The supported route list and their authentication requirements are in
 [Web routes](../reference/web-ui/routes.md). Some older routes remain in

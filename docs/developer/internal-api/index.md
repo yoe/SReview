@@ -144,7 +144,9 @@ the Content-Security-Policy. Controllers implement the pages and API actions.
 
 The embedded OpenAPI specification lives in `SReview::API`. The generated
 REST reference and OpenAPI YAML are produced during the documentation build.
-See [REST API usage](../rest-api-usage.md) for authentication and examples.
+See [REST API usage](../rest-api-usage.md) for authentication and examples,
+and the [web controllers](controllers/index.md) reference for controller
+actions.
 
 ## Schedule parsers
 
