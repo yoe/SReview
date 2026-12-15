@@ -237,6 +237,7 @@ The tested example used `syncing`:
 
 ## See also
 
+- [Architecture and module map](architecture.md)
 - [`sreview-dispatch`](../reference/cli/sreview-dispatch.md)
 - [State machine](../reference/state-machine.md)
 - [Database migrations](database-migrations.md)

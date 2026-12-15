@@ -193,6 +193,7 @@ nav:
       - Change the active event: how-to/change-active-event.md
   - Developer manual:
       - Overview: developer/index.md
+      - Architecture: developer/architecture.md
       - Database migrations: developer/database-migrations.md
       - Internal API overview: developer/internal-api/index.md
       - Testing: developer/testing.md

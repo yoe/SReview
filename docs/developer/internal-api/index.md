@@ -162,6 +162,7 @@ When adding a parser:
 ## See also
 
 - [Developer manual](../index.md)
+- [Architecture and module map](../architecture.md)
 - [Testing](../testing.md)
 - [REST API](../rest-api.md)
 - [Architecture and data model](../../reference/concepts/architecture.md)

@@ -233,3 +233,6 @@ For the meaning and transitions of every state, see the
 [state machine reference](../state-machine.md). For the operational
 consequences of state and progress, see
 [Running the system](../../tutorial/10-running-the-system.md).
+
+For the code-level component and module map, see the
+[developer architecture page](../../developer/architecture.md).
