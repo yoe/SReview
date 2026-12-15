@@ -228,6 +228,7 @@ sreview-config --action=dump
 ## See also
 
 - [Configuration options](all-options.md)
+- [Configuration API](../../developer/internal-api/config/index.md)
 - [Dispatch and scheduling](dispatch-and-scheduling.md)
 - [Cutting and audio](cutting-and-audio.md)
 - [Paths and storage](paths-and-storage.md)

@@ -200,6 +200,10 @@ nav:
       - Web application: developer/web-application.md
       - Database migrations: developer/database-migrations.md
       - Internal API overview: developer/internal-api/index.md
+      - Configuration API:
+          - Overview: developer/internal-api/config/index.md
+          - SReview::Config: developer/internal-api/config/config.md
+          - SReview::Config::Common: developer/internal-api/config/common.md
       - Talk API:
           - Overview: developer/internal-api/talk/index.md
           - State enum: developer/internal-api/talk/state.md

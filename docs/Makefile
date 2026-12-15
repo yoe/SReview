@@ -28,7 +28,11 @@ generate:
 		--module lib/SReview/Talk/State.pm \
 		--output docs/developer/internal-api/talk/state.md \
 		--module lib/SReview/Talk/Progress.pm \
-		--output docs/developer/internal-api/talk/progress.md
+		--output docs/developer/internal-api/talk/progress.md \
+		--module lib/SReview/Config.pm \
+		--output docs/developer/internal-api/config/config.md \
+		--module lib/SReview/Config/Common.pm \
+		--output docs/developer/internal-api/config/common.md
 	cd $(ROOT) && $(PERL) docs/tools/gen-openapi-reference.pl
 
 build: generate

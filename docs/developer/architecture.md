@@ -185,7 +185,8 @@ SReview uses `./config.pm` when present, then `/etc/sreview/config.pm`, and
 finally the built-in defaults. Environment variables named `SREVIEW_*` and
 computed settings such as `dbistring` and the S3 access configuration are
 applied on top. See
-[Configuration sources and precedence](../reference/configuration/index.md).
+[Configuration sources and precedence](../reference/configuration/index.md)
+and the [Configuration API](internal-api/config/index.md).
 
 Collections are selected by `accessmethods`. `SReview::Files::Factory`
 loads the class named by the collection's entry and constructs it from the

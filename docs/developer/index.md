@@ -25,6 +25,8 @@ APIs, database migrations, testing, and extension recipes.
   operations.
 - [Internal API overview](internal-api/index.md) — the main Perl modules and
   their call paths.
+- [Configuration API](internal-api/config/index.md) — loading, defining, and
+  inspecting configuration.
 - [Talk API](internal-api/talk/index.md) — generated method reference for
   `SReview::Talk`.
 - [Files API](internal-api/files/index.md) — collections, file access, and

@@ -135,9 +135,13 @@ docs:build:
       --module lib/SReview/Talk/State.pm \
       --output docs/developer/internal-api/talk/state.md \
       --module lib/SReview/Talk/Progress.pm \
-      --output docs/developer/internal-api/talk/progress.md
+      --output docs/developer/internal-api/talk/progress.md \
+      --module lib/SReview/Config.pm \
+      --output docs/developer/internal-api/config/config.md \
+      --module lib/SReview/Config/Common.pm \
+      --output docs/developer/internal-api/config/common.md
   - perl docs/tools/gen-openapi-reference.pl
-  - prove -l docs/tests/140-pod-syntax.t docs/tests/141-state-docs.t docs/tests/142-api-docs.t docs/tests/143-files-api-docs.t docs/tests/144-talk-api-docs.t docs/tests/145-talk-enum-docs.t
+  - prove -l docs/tests/140-pod-syntax.t docs/tests/141-state-docs.t docs/tests/142-api-docs.t docs/tests/143-files-api-docs.t docs/tests/144-talk-api-docs.t docs/tests/145-talk-enum-docs.t docs/tests/146-config-api-docs.t
   - mkdocs build --strict
   artifacts:
     paths:

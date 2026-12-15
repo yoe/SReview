@@ -86,6 +86,11 @@ Options are defined in `SReview::Config::Common`. Adding one requires:
 3. regenerated `configuration/all-options.md`;
 4. tests for the behaviour.
 
+See the [Configuration API](config/index.md),
+[`SReview::Config`](config/config.md), and
+[`SReview::Config::Common`](config/common.md) pages for the loading and
+definition API.
+
 The generated option list is produced by
 `docs/tools/gen-config-reference.pl`; do not edit it by hand.
 
