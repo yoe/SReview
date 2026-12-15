@@ -35,7 +35,7 @@ its database volume and files are meant to be removed and recreated.
 This tutorial uses the Docker lab because it is the path that has been
 executed end to end. If you already have SReview installed from Debian
 packages, the concepts and checks in this chapter still apply, but the
-Docker commands do not. The [installation documentation](../installation.md)
+Docker commands do not. The [installation documentation](../how-to/install-single-host.md)
 covers the package material; the package installation path is not exercised
 here.
 

@@ -95,9 +95,3 @@ operational procedures.
   functions.
 - [Configuration option list](configuration/all-options.md) — generated list
   of every option and its default.
-
-## Older pages
-
-The previous [installation](../installation.md), [production](../production.md),
-[components](../components.md), and [internal API](../internal-api.md) pages
-remain available for material that has not yet been migrated.

@@ -174,7 +174,6 @@ recordings are backed up elsewhere.
 ## Related
 
 - [Debian package quickstart](../quickstart/debian.md)
-- [Installation](../installation.md)
 - [Debian packages](../reference/deployment/debian-packages.md)
 - [Systemd services and cron](../reference/deployment/systemd.md)
 - [Reverse proxy](../reference/deployment/reverse-proxy.md)

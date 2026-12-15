@@ -1,0 +1,13 @@
+# The GitHub Pages site exists only to redirect old documentation URLs.
+# The current documentation is built by MkDocs and published from GitLab Pages.
+exclude:
+  - index.md
+  - Makefile
+  - requirements-docs.txt
+  - quickstart
+  - tutorial
+  - reference
+  - how-to
+  - developer
+  - examples
+  - tools

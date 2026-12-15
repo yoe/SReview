@@ -10,6 +10,12 @@ exclude_docs: |
   requirements-docs.txt
   tools/
   examples/
+  _config.yml
+  index.html
+  installation.html
+  production.html
+  components.html
+  internal-api.html
 
 repo_url: https://salsa.debian.org/debconf-video-team/sreview
 repo_name: debconf-video-team/sreview
@@ -251,8 +257,3 @@ nav:
       - REST API:
           - Reference: developer/rest-api.md
           - Usage and examples: developer/rest-api-usage.md
-  - Current documentation:
-      - Installation: installation.md
-      - Production examples: production.md
-      - Components: components.md
-      - Internal APIs: internal-api.md

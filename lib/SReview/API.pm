@@ -81,7 +81,7 @@ info:
   version: 1.0.0
 externalDocs:
   description: Find out more about SReview
-  url: https://yoe.github.io/sreview
+  url: https://debconf-video-team.pages.debian.net/sreview/
 servers:
 - url: https://sreview.example.com/api/v1
 tags:

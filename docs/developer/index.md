@@ -37,10 +37,3 @@ APIs, database migrations, testing, and extension recipes.
   view, and function migrations.
 - [Extension recipes](extension-recipes.md) — worked examples, starting with
   a state action that uses the Files API.
-
-## Status
-
-Additional chapters on the web application and generated internal API pages
-are still being written. Until then, the [legacy internal API
-notes](../internal-api.md) and [components overview](../components.md) remain
-useful starting points.

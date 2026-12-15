@@ -121,7 +121,7 @@ priority split is:
   urgent;
 - normal or lower priority for upload and notification after the transcode.
 
-The [installation guide](../installation.md) has a complete gridengine
+The [installation guide](../how-to/install-single-host.md) has a complete gridengine
 example. The important configuration idea is that `state_actions` is the
 integration point; the dispatcher does not know which scheduler you use.
 
@@ -289,7 +289,7 @@ The tutorial ends here, but the system does not. Use these entry points:
   command, state, and API endpoint.
 - [Developer manual](../developer/index.md) for module internals, the REST
   API, database migrations, and extension work.
-- [Installation guide](../installation.md) for the Debian package layout and
+- [Installation guide](../how-to/install-single-host.md) for the Debian package layout and
   the gridengine example.
 - [Docker quickstart](../quickstart/docker.md) and the
   [cheat sheet](../quickstart/cheat-sheet.md) for a disposable environment
@@ -449,7 +449,7 @@ Chapter 10 describes a complete backup and a restore test.
 
 You have completed the tutorial. Re-run the
 [Docker quickstart](../quickstart/docker.md) in a disposable environment,
-then use the [installation guide](../installation.md) and the
+then use the [installation guide](../how-to/install-single-host.md) and the
 [Reference](../reference/index.md) to build the deployment you sketched. The
 [How-to guides](../how-to/index.md) and
 [Developer manual](../developer/index.md) cover the next level of detail.

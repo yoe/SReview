@@ -42,7 +42,7 @@ The dispatcher is a long-running service, not a cron job. The Debian package
 ships a `sreview-dispatch` systemd unit; its packaged dependencies assume a
 scheduler such as gridengine is present. If you do not use one, adapt the
 unit or run the dispatcher under your own supervisor. See the
-[installation guide](../installation.md) for the packaged deployment layout.
+[installation guide](../how-to/install-single-host.md) for the packaged deployment layout.
 
 The lab does not run cron. The `worker` container sleeps, and you start
 `sreview-detect`, `sreview-import`, and `sreview-dispatch` with

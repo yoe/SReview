@@ -267,7 +267,7 @@ section before continuing.
 This chapter has no commands, so there is no runtime failure to fix. If the
 terms are still unclear:
 
-- read the [components overview](../components.md) for a shorter
+- read the [architecture overview](../reference/concepts/architecture.md) for a shorter
   component-by-component description;
 - read the [state machine reference](../reference/state-machine.md) for the
   full state list and transitions;

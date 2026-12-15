@@ -44,6 +44,5 @@ using S3 storage, recovering a broken talk, or integrating with the API.
 | [Move a collection](move-collection.md) | System administrators |
 | [Change the active event](change-active-event.md) | System administrators and event organisers |
 
-More recipes will be added as the reference manual matures. Until then, see
-the [installation](../installation.md) and [production](../production.md)
-pages.
+For background, see the [Reference manual](../reference/index.md) and the
+[Tutorial](../tutorial/index.md).

@@ -211,4 +211,4 @@ submission command while keeping the same state keys and template variables.
 - [`sreview-dispatch`](../cli/sreview-dispatch.md)
 - [State machine](../state-machine.md)
 - [Configuration options](../configuration/all-options.md)
-- [Installation](../../installation.md)
+- [Single-host installation](../../how-to/install-single-host.md)

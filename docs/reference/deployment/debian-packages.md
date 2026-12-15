@@ -141,7 +141,7 @@ A small installation installs `sreview-detect`, `sreview-master`,
 available locally. That creates the user, configures the database, starts the
 web service, and installs the detection cron job.
 
-See [installation](../../installation.md) for the guided single-host setup.
+See [Install SReview on a single host](../../how-to/install-single-host.md) for the guided single-host setup.
 
 ## Common failures
 
@@ -165,7 +165,7 @@ See [installation](../../installation.md) for the guided single-host setup.
 
 ## See also
 
-- [Installation](../../installation.md)
+- [Single-host installation](../../how-to/install-single-host.md)
 - [Configuration sources and precedence](../configuration/index.md)
 - [Web routes](../web-ui/routes.md)
 - [State machine](../state-machine.md)
