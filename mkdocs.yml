@@ -200,6 +200,7 @@ nav:
       - Web application: developer/web-application.md
       - Database migrations: developer/database-migrations.md
       - Internal API overview: developer/internal-api/index.md
+      - Talk API: developer/internal-api/talk/index.md
       - Files API:
           - Overview: developer/internal-api/files/index.md
           - Factory: developer/internal-api/files/factory.md

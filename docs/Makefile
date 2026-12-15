@@ -22,7 +22,9 @@ generate:
 		--module lib/SReview/Files/Collection/Base.pm \
 		--output docs/developer/internal-api/files/collection.md \
 		--module lib/SReview/Files/Access/Base.pm \
-		--output docs/developer/internal-api/files/access.md
+		--output docs/developer/internal-api/files/access.md \
+		--module lib/SReview/Talk.pm \
+		--output docs/developer/internal-api/talk/index.md
 	cd $(ROOT) && $(PERL) docs/tools/gen-openapi-reference.pl
 
 build: generate

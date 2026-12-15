@@ -239,4 +239,5 @@ SREVIEWTEST_DB=sreview-test prove -lv t/090-talk.t
 - [Files and collections](../../reference/files/index.md)
 - [Transcoding and publishing](../../reference/media-processing/index.md)
 - [`sreview-upload`](../../reference/cli/sreview-upload.md)
+- [Talk API reference](../internal-api/talk/index.md)
 - [Internal API overview](../internal-api/index.md)
