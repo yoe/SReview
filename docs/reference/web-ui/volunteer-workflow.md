@@ -19,6 +19,17 @@ Opening `/volunteer/list` claims talks automatically:
 The selection uses a transaction and `FOR UPDATE`, so two volunteers opening
 the list at the same time do not claim the same talk.
 
+The claim query does not filter by the volunteer's room. An account with a
+room restriction can still claim unassigned `preview` talks from every room.
+
+!!! note "Room-limited volunteer claiming"
+
+    Using `users.room` to restrict the claim query would be a possible
+    improvement. It is not implemented; the room limit currently affects the
+    admin talk list, not volunteer claiming.
+
+    [This improvement is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/30)
+
 ## The list page
 
 The page shows a table with:
@@ -39,6 +50,7 @@ fewer than five, and drops talks that have moved past the preview states.
 
 - A volunteer is assigned at most five talks at a time.
 - Only talks in state `preview` are claimed automatically.
+- The room limit does not restrict which talks a volunteer can claim.
 - Talks already assigned to the volunteer remain listed while their state is
   `preview` or earlier.
 - A talk that moves past `preview` disappears from the list.

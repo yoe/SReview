@@ -75,11 +75,18 @@ shows it in a flash message. Copy it before you leave the page; if it is
 lost, use the reset form.
 
 The room limit stores a room on the user account. For an account that can
-open `/admin`, it restricts that talk list to the chosen room. It does
-**not** restrict the volunteer claim query: a volunteer limited to one room
-can still be assigned a talk from another room through `/volunteer/list`.
-[Chapter 7](07-review-web-ui.md) explains this limitation and the database
-workaround.
+open `/admin`, it restricts that talk list to the chosen room. It does not
+restrict the volunteer claim query: a volunteer limited to one room can still
+be assigned a talk from another room through `/volunteer/list`.
+[Chapter 7](07-review-web-ui.md) explains the volunteer queue and the lack of
+a web control to release an assignment.
+
+!!! note "Room-limited volunteer claiming"
+
+    Applying the room limit to the claim query would be a possible
+    improvement. It is not implemented.
+
+    [This improvement is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/30)
 
 The web interface has no user list, edit, or delete page. Use the
 `sreview-user` command from chapter 3 for administrators and ordinary

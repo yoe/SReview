@@ -39,7 +39,17 @@ Use the **Create a new user** form. For the example, use:
 - **Name:** Vera Volunteer;
 - **Is volunteer:** checked;
 - **Is administrator:** unchecked;
-- **Limited to room:** all rooms, unless Vera should be restricted.
+- **Limited to room:** choose a room to restrict the admin talk list, or
+  leave **All rooms** for no limit. It does not restrict the volunteer claim
+  queue.
+
+!!! note "Room-limited volunteer claiming"
+
+    Using the room limit for volunteer claiming would be a possible
+    improvement. It is not implemented; Vera can currently be assigned talks
+    from every room.
+
+    [This improvement is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/30)
 
 Submit the form. SReview creates the account and shows a generated password
 in the confirmation message.

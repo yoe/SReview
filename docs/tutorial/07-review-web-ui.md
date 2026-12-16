@@ -35,6 +35,14 @@ The volunteer list is available to any logged-in account, not only
 the administration pages; a non-volunteer account can also open it. Content
 that needs no credentials remains available to everyone.
 
+!!! note "Room-limited volunteer claiming"
+
+    Applying the room limit to the claim query would be a possible
+    improvement. It is not implemented; a room-limited volunteer can currently
+    receive talks from every room.
+
+    [This improvement is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/30)
+
 !!! warning "Volunteer assignments have no web opt-out"
 
     A volunteer cannot tell SReview to stop reviewing from the web interface.

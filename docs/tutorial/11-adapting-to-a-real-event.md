@@ -163,6 +163,13 @@ room, so a large multi-room event needs either a coordinated small pool,
 manual assignment with SQL, or a code change. Chapter 9 describes the
 current behaviour and its limits.
 
+!!! note "Room-limited volunteer claiming"
+
+    Applying the room limit to the claim query would be a possible
+    improvement. It is not implemented.
+
+    [This improvement is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/30)
+
 For a large event, also consider final review. It catches broken publishes
 and title problems after transcoding, but it adds another human stage and
 requires the `notify_final` action, a configured `finalreview` stage, and
