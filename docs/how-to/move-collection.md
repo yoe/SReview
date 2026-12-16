@@ -274,7 +274,7 @@ delete it immediately after the copy.
 - If the published URL changes, update URL-building settings and upload
   actions, not just the collection root.
 - The test copied the output collection with `rsync`, pointed `outputdir` at
-  the new root, and published a preview with `sreview-notranscode`; the new
+  the new root, and published an output with `sreview-notranscode`; the new
   file appeared under the new root.
 - The test also moved the input root and ran `sreview-detect`, and moved the
   intermediate root and ran `sreview-previews`; both used the new roots.

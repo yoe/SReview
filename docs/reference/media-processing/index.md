@@ -13,7 +13,7 @@ state.
 | Cutting | [`sreview-cut`](../cli/sreview-cut.md) | `cutting` | `main`, `pre`, and `post` fragments, audio samples, and credit previews |
 | [Preview generation](previews.md) | [`sreview-previews`](../cli/sreview-previews.md) | `generating_previews` | Browser-playable preview videos |
 | [Transcoding](transcoding.md) | [`sreview-transcode`](../cli/sreview-transcode.md) | `transcoding` | Final output profiles with credits and metadata |
-| [No-transcode path](notranscode.md) | [`sreview-notranscode`](../cli/sreview-notranscode.md) | `transcoding` | Preview files published without re-encoding or credits |
+| [No-transcode path](notranscode.md) | [`sreview-notranscode`](../cli/sreview-notranscode.md) | `transcoding` | Output published without re-encoding or credits |
 | [Upload and publishing](upload.md) | [`sreview-upload`](../cli/sreview-upload.md) | `uploading`, `publishing`, `syncing` | Files at their final URL |
 | Removal | [`sreview-upload`](../cli/sreview-upload.md) | `remove`, `removing` | Published files removed |
 | [Injection](injection.md) | [`sreview-inject`](../cli/sreview-inject.md) | `injecting` | A supplied recording replacing the raw files |

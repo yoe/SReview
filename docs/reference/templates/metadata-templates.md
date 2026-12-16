@@ -7,9 +7,8 @@ media files.
 strings. [`sreview-transcode`](../cli/sreview-transcode.md) renders them for
 each talk and passes the results to ffmpeg as container metadata.
 
-Metadata is added only by `sreview-transcode`. The no-transcode path copies
-the preview without adding metadata, and preview files do not carry these
-tags.
+Metadata is added only by `sreview-transcode`. The no-transcode path does not
+add metadata.
 
 ## How rendering works
 

@@ -50,10 +50,13 @@ Look up the talk with id TALKID in the database.
 
 =item *
 
-Copy the talk's "preview" video into the output directory under the correct
-name
+Stream-copy the talk's cut C<main.mkv> into the output directory under the
+correct name, using C<preview_exten> as the output container.
 
 =back
+
+The cut's codecs must be compatible with the C<preview_exten> container.
+C<main.mkv> is required; the preview is not used as a fallback.
 
 sreview-notranscode can be used in situations where SReview is only used
 as an upload system for videos that are injected with sreview-inject
@@ -154,7 +157,8 @@ output collections.
 
 =item preview_exten
 
-The extension of the preview video, as well as the output video
+The output container extension, either C<webm> or C<mp4>. The cut's codecs
+must be compatible with this container.
 
 =cut
 
@@ -173,6 +177,15 @@ $dbh = DBI->connect($config->get('dbistring'), '', '') or die "Could not reconne
 $dbh->prepare("UPDATE talks SET progress = 'done' WHERE id = ?")->execute($talkid);
 
 =back
+
+=head1 BUGS
+
+C<sreview-notranscode> currently reads the preview file, C<main> with the
+C<preview_exten> extension, instead of the cut's C<main.mkv>. If
+C<sreview-previews> had to transcode the cut to the low-quality preview
+profile, the published file is lower quality than the cut source.
+
+See L<issue 37|https://salsa.debian.org/debconf-video-team/sreview/-/issues/37>.
 
 =head1 SEE ALSO
 
