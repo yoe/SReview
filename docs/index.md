@@ -25,6 +25,41 @@ the cut, and transcodes approved talks into publishable files.
 - [Publish final videos](reference/media-processing/upload.md)
 - [Back up and restore SReview](how-to/backup.md)
 
+## Documentation conventions
+
+**Bold** marks interface labels and emphasis. `Monospace` marks literal
+text such as commands, options, paths, filenames, configuration keys,
+values, and state names. Shell examples show commands without a prompt
+and use `sudo` explicitly where root is required. The generated
+[command-line reference](reference/cli/index.md) is the exception: it
+uses bold for options and italics for placeholders.
+
+Admonitions carry information you should not miss. Each one has a title,
+and its type tells you how to treat it:
+
+!!! note "Background"
+    Context that helps you understand the task but is not required to
+    complete it.
+
+!!! tip "Shortcut"
+    An easier or safer route, or confirmation that a step is low-risk.
+
+!!! warning "Likely mistake"
+    Something that commonly goes wrong, or a default that is unsafe
+    outside a test setup.
+
+!!! danger "Destructive"
+    An action that can delete data, break a working system, or publish
+    something you cannot easily undo.
+
+!!! bug "Known defect"
+    Current behaviour that differs from what the rest of the documentation
+    leads you to expect.
+
+??? example "Worked example"
+    A longer example, complete file, or extended walkthrough. Expand it to
+    read the details.
+
 ## Project
 
 - [Source repository](https://salsa.debian.org/debconf-video-team/sreview)
