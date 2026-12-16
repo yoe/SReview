@@ -1933,6 +1933,15 @@ components:
           nullable: true
     User:
       type: object
+      description: User account metadata.
+      x-sreview-docs: |
+        !!! bug "The `User` schema omits the password hash"
+
+            The user endpoints return `users.password`, but the `User` schema
+            does not declare a `password` property. Responses therefore contain
+            a field that the OpenAPI definition does not allow.
+
+            [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/28)
       properties:
         id:
           type: integer

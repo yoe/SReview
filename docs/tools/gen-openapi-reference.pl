@@ -144,6 +144,22 @@ if(defined($schemas) && ref($schemas) eq 'HASH' && scalar(keys %{$schemas})) {
 		my $description = ref($schema) eq 'HASH' ? ($schema->{description} // '') : '';
 		push @lines, '| `' . escape_markdown($name) . '` | ' . escape_markdown($description) . ' |';
 	}
+
+	my @schema_docs = grep {
+		ref($schemas->{$_}) eq 'HASH'
+		&& defined($schemas->{$_}{'x-sreview-docs'})
+		&& length($schemas->{$_}{'x-sreview-docs'})
+	} sort keys %{$schemas};
+	if(scalar(@schema_docs)) {
+		push @lines, '';
+		foreach my $name(@schema_docs) {
+			my $docs = $schemas->{$name}{'x-sreview-docs'};
+			$docs =~ s/\s+\z//;
+			push @lines, split /\n/, $docs;
+			push @lines, '';
+		}
+	}
+
 	push @lines, '';
 }
 
@@ -164,6 +180,14 @@ foreach my $path(keys %{$spec->{paths}}) {
 		my $operation = $spec->{paths}{$path}{$method};
 		next unless ref($operation) eq 'HASH';
 		delete $operation->{'x-sreview-docs'};
+	}
+}
+
+if(defined($spec->{components}{schemas}) && ref($spec->{components}{schemas}) eq 'HASH') {
+	foreach my $name(keys %{$spec->{components}{schemas}}) {
+		my $schema = $spec->{components}{schemas}{$name};
+		next unless ref($schema) eq 'HASH';
+		delete $schema->{'x-sreview-docs'};
 	}
 }
 
