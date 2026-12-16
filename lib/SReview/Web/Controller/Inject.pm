@@ -170,8 +170,16 @@ SReview::Web::Controller::Inject - recording injection page
 =head1 DESCRIPTION
 
 Renders the injection page and processes uploaded replacement recordings. The
-talk is identified by ID or nonce. The page enforces the current state and the
-C<can_inject> flag for non-administrators.
+talk is identified by ID or nonce. A non-administrator can upload when
+C<can_inject> is set and the talk is in C<preview> or earlier, or in C<broken>
+or later. Non-administrator uploads are not allowed while the talk is
+C<injecting>; administrators can upload in any state.
+
+!!! bug "Injection access requirements are not fully enforced"
+
+    The access requirements described here are not currently enforced correctly.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/33)
 
 =head1 ACTIONS
 

@@ -20,10 +20,16 @@ The web route is described in
 
 ## Web upload
 
-The injection page accepts an upload while the talk is in `preview` or
-earlier. A non-administrator keeps access after the talk moves to
-`injecting` only when the talk's `can_inject` flag is true. Administrators
-can open the page for any state.
+A non-administrator can upload only when the talk's `can_inject` flag is true
+and the talk is in `preview` or an earlier state, or in `broken` or a later
+state. Non-administrator uploads are not allowed while the talk is `injecting`;
+an administrator can still load the page and upload in any state.
+
+!!! bug "Injection access requirements are not fully enforced"
+
+    The access requirements described here are not currently enforced correctly.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/33)
 
 On upload, [`SReview::Web::Controller::Inject`](../../developer/internal-api/inject/)
 does the following:

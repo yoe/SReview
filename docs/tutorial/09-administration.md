@@ -258,10 +258,12 @@ http://127.0.0.1:3000/i/<nonce>
 They open the URL, choose a video file, and upload it. The page does not
 require an account while the talk is in `preview`.
 
-The intended prerequisites for this hand-off are a talk in `preview` with
-`can_inject: true` in its flags. Set the flag before you send the URL. The
-overview's Edit dialog does not expose flags, so you cannot set it in the web
-interface. Use one of these instead:
+The prerequisites for this hand-off are a talk in `preview` or an earlier
+state, or in `broken` or a later state, with `can_inject: true` in its flags.
+Non-administrator uploads are not allowed while the talk is `injecting`; an
+administrator can still load the page and upload in any state. Set the flag
+before you send the URL. The overview's Edit dialog does not expose flags, so
+you cannot set it in the web interface. Use one of these instead:
 
 - add it to the talk in the schedule and re-import
   ([chapter 4](04-import-schedule.md)):
@@ -283,14 +285,11 @@ interface. Use one of these instead:
 
 The tutorial schedule already sets `can_inject: true` on **A second talk**.
 
-!!! note "The preview state is the enforced gate"
+!!! bug "Injection access requirements are not fully enforced"
 
-    In the current implementation, the injection page accepts an upload for
-    any talk in `preview` or earlier, even when `can_inject` is not set. The
-    flag is what lets the injection page remain available to a
-    non-administrator after the talk moves to `injecting`, so the recipient
-    can retry. Set it to mark the hand-off, but do not rely on it as the only
-    access control.
+    The access requirements described here are not currently enforced correctly.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/33)
 
 After an upload, SReview:
 
@@ -304,10 +303,9 @@ The dispatcher then runs the `injecting` action and advances the talk to
 `generating_previews`, where the normal preview and review pipeline takes
 over.
 
-If the talk has left `preview` and is not in `injecting`, a normal reviewer
-cannot use the hand-off; an administrator can still open the page for any
-state. Keep the talk in `preview` until the upload succeeds. If it moves to
-`injecting`, the `can_inject` flag lets the recipient retry a failed upload.
+A non-administrator can upload only in the states listed above and only with
+`can_inject` set. Non-administrator uploads are not allowed while the talk is
+`injecting`; an administrator can load the page and upload in any state.
 
 The relevant options are `inject_collection`, `inject_fatal_checks`, and
 `inject_transcode_skip_checks`. The
