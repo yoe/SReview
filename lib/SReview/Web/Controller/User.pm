@@ -137,18 +137,18 @@ Return all users.
 Check email and password, populate the session, and return a generated API key
 for administrator accounts.
 
-!!! bug "API key access is not restricted to administrators"
-
-    `POST /login_post` currently issues a session API key to every
-    non-volunteer account, and the API accepts any valid session key without
-    an administrator check. Only administrator accounts should receive a
-    session key and use API-key-protected operations.
-
-    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/27)
-
 =head2 logout
 
 Clear the session fields.
+
+=head1 BUGS
+
+C<POST /login_post> currently issues a session API key to every non-volunteer
+account, and the API accepts any valid session key without an administrator
+check. Only administrator accounts should receive a session key and use
+API-key-protected operations.
+
+See L<issue 27|https://salsa.debian.org/debconf-video-team/sreview/-/issues/27>.
 
 =head1 SEE ALSO
 

@@ -89,14 +89,6 @@ C<timezone> option does not change the imported talk start and end times.
 The event timezone comes from C<conference/time_zone_name>. If that element
 is absent, the parser uses the C<timezone> option or the base event timezone.
 
-!!! bug "The Wafer event timezone is not read"
-
-    The parser currently looks for `time_zone_name` at the wrong XML level and
-    passes an XML object to `DateTime::TimeZone`. Accessing the event timezone
-    without a parser-level option therefore raises an error.
-
-    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/35)
-
 =head2 Differences from Pentabarf
 
 =over 4
@@ -172,6 +164,14 @@ The parser does not expose room alternate/output names or track email/ID
 values. These are inherited from the Pentabarf parser.
 
 =back
+
+=head1 BUGS
+
+The parser currently looks for C<time_zone_name> at the wrong XML level and
+passes an XML object to C<DateTime::TimeZone>. Accessing the event timezone
+without a parser-level option therefore raises an error.
+
+See L<issue 35|https://salsa.debian.org/debconf-video-team/sreview/-/issues/35>.
 
 =head1 SEE ALSO
 

@@ -461,14 +461,6 @@ speaker a stable upstream ID; re-import then updates the existing speaker row
 instead of creating a new one. Without C<id>, the speaker has no stable
 upstream ID and cannot be matched on re-import.
 
-!!! bug "YAML speaker IDs are ignored"
-
-    The YAML parser does not currently expose a speaker `id`, so each import
-    inserts a new speaker row even when the name and email are unchanged. The
-    talk's speaker links remain correct, but the `speakers` table grows.
-
-    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/29)
-
 =head2 Complete example
 
     ---
@@ -554,6 +546,14 @@ Start and end times have minute precision. They do not accept seconds or a
 per-talk timezone.
 
 =back
+
+=head1 BUGS
+
+The YAML parser does not currently expose a speaker C<id>, so each import
+inserts a new speaker row even when the name and email are unchanged. The
+talk's speaker links remain correct, but the C<speakers> table grows.
+
+See L<issue 29|https://salsa.debian.org/debconf-video-team/sreview/-/issues/29>.
 
 =head1 SEE ALSO
 

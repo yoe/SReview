@@ -175,12 +175,6 @@ C<can_inject> is set and the talk is in C<preview> or earlier, or in C<broken>
 or later. Non-administrator uploads are not allowed while the talk is
 C<injecting>; administrators can upload in any state.
 
-!!! bug "Injection access requirements are not fully enforced"
-
-    The access requirements described here are not currently enforced correctly.
-
-    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/33)
-
 =head1 ACTIONS
 
 =head2 view
@@ -192,6 +186,14 @@ depending on state, administrator access, and the C<can_inject> flag.
 
 Process the uploaded file, store it in the configured injection collection, and
 start the injection workflow.
+
+=head1 BUGS
+
+The upload path currently accepts C<preview> and earlier talks without
+checking C<can_inject>, and still accepts uploads while the talk is
+C<injecting>.
+
+See L<issue 33|https://salsa.debian.org/debconf-video-team/sreview/-/issues/33>.
 
 =head1 SEE ALSO
 

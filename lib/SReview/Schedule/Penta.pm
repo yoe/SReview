@@ -287,14 +287,6 @@ the speaker upstream ID; set it so re-import can match the speaker.
 The schedule XSD declares C<persons> optional. A talk without speakers can
 omit the element; the parser returns an empty speaker list.
 
-!!! bug "A missing persons element is rejected"
-
-    The parser currently calls `children` on an undefined `persons` element,
-    so an event without `<persons>` dies instead of importing with no
-    speakers. The schedule XSD declares the element optional.
-
-    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/34)
-
 Elements that are not listed above are not read by this parser. In
 particular, C<event/date>, C<event/room>, C<event/@guid>, C<event/type>,
 C<event/language>, C<event/recording>, C<event/links>, C<event/attachments>,
@@ -305,6 +297,14 @@ and C<event/url> do not affect the imported talk.
 The parser does not expose talk flags, C<extra_data>, or the C<filtered>
 attribute. Use a wrapper parser for filtering. It also does not expose room
 alternate/output names or track email/ID values.
+
+=head1 BUGS
+
+The parser currently calls C<children> on an undefined C<persons> element, so
+an event without C<< <persons> >> dies instead of importing with no speakers.
+The schedule XSD declares the element optional.
+
+See L<issue 34|https://salsa.debian.org/debconf-video-team/sreview/-/issues/34>.
 
 =head1 SEE ALSO
 
