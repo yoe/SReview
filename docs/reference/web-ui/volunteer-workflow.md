@@ -46,6 +46,24 @@ There is no explicit “claim” or “release” button. Revisiting
 `/volunteer/list` claims more unassigned preview talks when the volunteer has
 fewer than five, and drops talks that have moved past the preview states.
 
+!!! note "Releasing assigned talks"
+
+    A volunteer cannot release assignments from the web interface, and there
+    is no administrator control to clear them.
+
+    A global **Release all my reviews** button on `/volunteer/list` is
+    planned. It will clear all of the volunteer's assignments at once and then
+    tell them to open `/volunteer/list` again to request new reviews. An
+    administrator reassignment control is a follow-up.
+
+    A per-talk release is not planned because unpopular talks could be left
+    unclaimed.
+
+    Until this exists, an administrator has to clear `talks.reviewer` in the
+    database.
+
+    [Implementation is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/31)
+
 ## Limits and behaviour
 
 - A volunteer is assigned at most five talks at a time.

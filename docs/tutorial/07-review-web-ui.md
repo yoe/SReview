@@ -43,13 +43,22 @@ that needs no credentials remains available to everyone.
 
     [This improvement is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/30)
 
-!!! warning "Volunteer assignments have no web opt-out"
+!!! note "Releasing assigned talks"
 
-    A volunteer cannot tell SReview to stop reviewing from the web interface.
-    Each volunteer-list load may claim more unassigned `preview` talks up to
-    the five-talk cap. Claimed talks are assigned uniquely and cannot go to
-    another reviewer while assigned. There is no web control to release them;
-    an administrator can clear the assignment in the database:
+    A volunteer cannot release assignments from the web interface, and there
+    is no administrator control to clear them.
+
+    A global **Release all my reviews** button on `/volunteer/list` is
+    planned. It will clear all of the volunteer's assignments at once and then
+    tell them to open `/volunteer/list` again to request new reviews. An
+    administrator reassignment control is a follow-up.
+
+    A per-talk release is not planned because unpopular talks could be left
+    unclaimed.
+
+    Claimed talks are assigned uniquely and cannot go to another reviewer while
+    assigned. Until this exists, an administrator can clear the assignment in
+    the database:
 
     ```sql
     UPDATE talks SET reviewer = NULL WHERE id = <talkid>;
@@ -57,6 +66,8 @@ that needs no credentials remains available to everyone.
 
     The next volunteer-list load can then claim the talk. With a small
     volunteer pool this is manageable, but administrators should monitor it.
+
+    [Implementation is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/31)
 
 The lab uses the administrator account. The review URL still uses the talk
 nonce, not a login check. Recall from chapter 1 that this nonce is a stable
