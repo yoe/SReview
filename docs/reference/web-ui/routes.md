@@ -33,7 +33,18 @@ the user ID, email, administrator flag, volunteer flag, name, and room in the
 session.
 
 - Volunteers are redirected to `/volunteer/list`.
-- Other users are redirected to `/overview` and receive an API-key cookie.
+- Non-volunteer administrators are redirected to `/overview` and receive an
+  API-key cookie.
+- Other non-volunteer users are redirected to `/overview` without an API key.
+
+!!! bug "API key access is not restricted to administrators"
+
+    `POST /login_post` currently issues a session API key to every
+    non-volunteer account, and the API accepts any valid session key without
+    an administrator check. Only administrator accounts should receive a
+    session key and use API-key-protected operations.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/27)
 
 `/admin/logout` clears the session and the API-key cookie.
 

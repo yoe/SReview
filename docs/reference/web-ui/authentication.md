@@ -25,8 +25,9 @@ On success it stores the user ID, email, administrator flag, volunteer flag,
 name, and room in the session.
 
 - Volunteers are redirected to `/volunteer/list`.
-- Other users are redirected to `/overview` and receive a
+- Non-volunteer administrators are redirected to `/overview` and receive a
   `sreview_api_key` cookie containing a generated API key.
+- Other non-volunteer users are redirected to `/overview` without an API key.
 
 On failure, the login page reports an incorrect username or password.
 
@@ -82,6 +83,21 @@ If neither is configured, the API reports that the key is not configured.
 The session key is regenerated at login. The global `api_key` is intended for
 non-interactive integrations.
 
+Only administrator accounts receive a session API key. A non-administrator
+login is authenticated for the web interface but does not receive a key that
+can call the API. All API operations that require an API key require an
+administrator key; see the
+[REST API authentication](../../developer/rest-api.md#authentication).
+
+!!! bug "API key access is not restricted to administrators"
+
+    `POST /login_post` currently issues a session API key to every
+    non-volunteer account, and the API accepts any valid session key without
+    an administrator check. Only administrator accounts should receive a
+    session key and use API-key-protected operations.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/27)
+
 ## Public access
 
 These routes do not require a session:
@@ -118,8 +134,8 @@ who are not logged in. Review links themselves are always anonymous.
 - **A user is redirected to the volunteer list.** The `isvolunteer` flag is
   set.
 - **A system page returns 403.** The user is missing the `isadmin` flag.
-- **The API reports “key not configured”.** Set `api_key`, or log in to get
-  a session key.
+- **The API reports “key not configured”.** Set `api_key`, or log in as an
+  administrator to get a session key.
 - **The API reports “key invalid”.** The `X-SReview-Key` header does not
   match the session key or the global `api_key`.
 - **A review link works for anyone.** That is working as designed; treat the

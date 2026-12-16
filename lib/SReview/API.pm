@@ -1612,7 +1612,7 @@ paths:
             `limitToRoom`, a request containing `limitToRoom` tries to write a
             non-existent column and fails before the user is created or updated.
 
-            [Further information](https://salsa.debian.org/debconf-video-team/sreview/-/issues/26)
+            [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/26)
       operationId: add_user
       requestBody:
         content:

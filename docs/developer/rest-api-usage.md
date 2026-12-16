@@ -37,11 +37,20 @@ curl -fsS \
 The key comes from one of two places:
 
 - the global `api_key` configuration value, for non-interactive clients;
-- the `sreview_api_key` cookie created by a browser login.
+- the `sreview_api_key` cookie created by an administrator browser login.
 
 The browser sends its session key in the same header. A session key does not
 authorize a request without the header. If `api_key` is not configured and
 there is no session key, authenticated operations return `401`.
+
+!!! bug "API key access is not restricted to administrators"
+
+    `POST /login_post` currently issues a session API key to every
+    non-volunteer account, and the API accepts any valid session key without
+    an administrator check. Only administrator accounts should receive a
+    session key and use API-key-protected operations.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/27)
 
 Read-only operations may be public; the generated reference shows the
 security requirement for each operation. OAuth2 is not implemented.
@@ -189,6 +198,15 @@ Use `PATCH /user/<id>` with `{"limitToRoom":2}` to change the restriction.
 The API field maps to the `users.room` column; omitting it leaves the
 restriction unset. The [user endpoint reference](rest-api.md#user) notes a
 current restriction on this field.
+
+!!! bug "`limitToRoom` is passed to SQL unchanged"
+
+    `POST /user` and `PATCH /user/{userId}` currently pass OpenAPI field
+    names directly to SQL. Because the database column is `room`, not
+    `limitToRoom`, a request containing `limitToRoom` tries to write a
+    non-existent column and fails before the user is created or updated.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/26)
 
 ## Update a talk
 
