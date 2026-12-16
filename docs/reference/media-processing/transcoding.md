@@ -130,8 +130,8 @@ from the transcoding progress. These fields describe progress within the
   `sreview-transcode` regenerates credits from the template and overwrites
   manual edits to the generated title output.
 - **The transcode pipe fails.** `sreview-transcode` exits with an error and
-  does not update the talk's state. Inspect the script output and the
-  existing progress fields.
+  does not update the talk's state. The database is not updated, so progress
+  remains `running`; inspect the script output and existing progress fields.
 
 ## See also
 
