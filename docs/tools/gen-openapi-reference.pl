@@ -110,6 +110,17 @@ foreach my $tag(sort keys %groups) {
 		}
 	}
 
+	my @docs = grep { defined($_->{operation}{'x-sreview-docs'}) && length($_->{operation}{'x-sreview-docs'}) } @{$groups{$tag}};
+	if(scalar(@docs)) {
+		push @lines, '';
+		foreach my $entry(sort { $a->{path} cmp $b->{path} || $a->{method} cmp $b->{method} } @docs) {
+			my $docs = $entry->{operation}{'x-sreview-docs'};
+			$docs =~ s/\s+\z//;
+			push @lines, split /\n/, $docs;
+			push @lines, '';
+		}
+	}
+
 	push @lines, '';
 }
 
@@ -135,6 +146,14 @@ make_path("$root/docs/developer");
 open(my $out, '>:encoding(UTF-8)', $output) or die "Could not open $output: $!";
 print $out join("\n", @lines);
 close($out) or die "Could not close $output: $!";
+
+foreach my $path(keys %{$spec->{paths}}) {
+	foreach my $method(keys %{$spec->{paths}{$path}}) {
+		my $operation = $spec->{paths}{$path}{$method};
+		next unless ref($operation) eq 'HASH';
+		delete $operation->{'x-sreview-docs'};
+	}
+}
 
 open(my $spec_out, '>:encoding(UTF-8)', $spec_output) or die "Could not open $spec_output: $!";
 print $spec_out Dump($spec);

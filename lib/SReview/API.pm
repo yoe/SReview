@@ -1604,6 +1604,15 @@ paths:
       tags:
       - user
       summary: Add a user
+      x-sreview-docs: |
+        !!! bug "`limitToRoom` is passed to SQL unchanged"
+
+            `POST /user` and `PATCH /user/{userId}` currently pass OpenAPI field
+            names directly to SQL. Because the database column is `room`, not
+            `limitToRoom`, a request containing `limitToRoom` tries to write a
+            non-existent column and fails before the user is created or updated.
+
+            [Further information](https://salsa.debian.org/debconf-video-team/sreview/-/issues/26)
       operationId: add_user
       requestBody:
         content:

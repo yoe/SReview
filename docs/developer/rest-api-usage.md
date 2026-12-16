@@ -167,6 +167,29 @@ curl -fsS -X PUT \
 
 The list contains speaker IDs returned by the speaker creation call.
 
+## Create and update users
+
+User accounts are managed through `POST /user` and `PATCH /user/{userId}`.
+The `User` schema names the room restriction `limitToRoom`; the value is the
+numeric ID of a room. To create a user limited to the main room:
+
+```bash
+curl -fsS -X POST \
+  -H "X-SReview-Key: $KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "name": "Example User",
+    "email": "user@example.org",
+    "limitToRoom": 1
+  }' \
+  "$API/user"
+```
+
+Use `PATCH /user/<id>` with `{"limitToRoom":2}` to change the restriction.
+The API field maps to the `users.room` column; omitting it leaves the
+restriction unset. The [user endpoint reference](rest-api.md#user) notes a
+current restriction on this field.
+
 ## Update a talk
 
 Use `PATCH` with the fields to change:
