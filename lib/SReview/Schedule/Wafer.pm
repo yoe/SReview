@@ -116,12 +116,6 @@ filtering element.
       <optout>true</optout>
     </recording>
 
-=item Missing speakers
-
-The Pentabarf parser requires a C<persons> element. The Wafer parser
-returns an empty speaker list when C<persons> is absent, which matches
-Wafer's export for schedule items that are not talks.
-
 =item Subtitles and abstracts
 
 Wafer's current export writes empty C<subtitle> and C<abstract>

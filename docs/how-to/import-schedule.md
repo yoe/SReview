@@ -78,8 +78,16 @@ The fields that matter are:
 - `event/persons/person`: speaker names; `person/@id` is the stable speaker
   ID.
 
-The Pentabarf parser expects a `persons` element even when a talk has no
-speakers. Include an empty `<persons/>` in that case.
+The `persons` element is optional. A talk without speakers can omit it; it is
+imported with an empty speaker list.
+
+!!! bug "A missing persons element is rejected"
+
+    The Pentabarf parser currently dies when an event has no `<persons>`
+    element. The element is optional; omitting it should import the talk with
+    no speakers.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/34)
 
 A real Pentabarf export is the FOSDEM 2026 archive:
 
@@ -107,7 +115,6 @@ Wafer is a variant of Pentabarf XML. The differences that affect imports are:
 - start times come from `event/date`, which includes a UTC offset;
   `event/start` is ignored;
 - `recording/optout=true` skips that talk;
-- a missing `persons` element is accepted and produces no speakers;
 - talks without a track carry the track name `No Track`.
 
 See the [Wafer reference](../reference/schedule/wafer.md) for the complete
@@ -347,8 +354,8 @@ schedule source until the previous schedule and database are verified.
   alone.
 - Pentabarf `event/start` and `event/duration` accept minutes only; seconds are
   not accepted. Wafer uses the complete `event/date` timestamp instead.
-- The Pentabarf parser requires a `<persons>` element, even if it is empty.
-  Wafer accepts a missing `persons` element.
+- A `<persons>` element is optional in both Pentabarf and Wafer schedules.
+  Omitting it imports the talk with no speakers.
 - Wafer puts the stable talk ID in `event/@guid`. `event/@id` is the schedule
   item's primary key and changes when a talk is rescheduled.
 - Wafer start times come from `event/date`; `event/start` is ignored. Wafer's
