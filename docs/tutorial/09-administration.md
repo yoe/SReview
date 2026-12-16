@@ -111,8 +111,15 @@ The table shows the talk ID, title, speakers, track email, the legacy
 normal review page with an administrator warning when the talk is not in
 `preview` or `broken`.
 
-The view joins the track table, so a problem-state talk without a track
-does not appear. The exercise uses **A second talk**, which has a track.
+The page lists the problem-state talks and links each one to its review page.
+
+!!! bug "The broken-talks view omits trackless talks"
+
+    `/admin/brokens` currently joins the `tracks` table without a left join,
+    so a talk without a track is omitted even when its state is `broken` or
+    later. Such a talk cannot be opened from that view.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/32)
 
 An empty table is normal when no talk is in one of those states. The
 exercise temporarily marks the incomplete second talk as broken so you can

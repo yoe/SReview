@@ -64,6 +64,14 @@ A talk can become `broken` because:
 The `/admin/brokens` page lists talks in `broken` or a later state and shows
 their comments. The review page link is available from that table.
 
+!!! bug "The broken-talks view omits trackless talks"
+
+    `/admin/brokens` currently joins the `tracks` table without a left join,
+    so a talk without a track is omitted even when its state is `broken` or
+    later. Such a talk cannot be opened from that view.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/32)
+
 Comments are stored in `commentlog`. The `talks.comments` column is a legacy
 alternate field used only by legacy pages, not by the current workflow. To
 inspect the history:
