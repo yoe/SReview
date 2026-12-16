@@ -451,13 +451,23 @@ A stable upstream ID. Without it, the track is matched by its slugified name.
     speakers:
       - name: Sammy Speaker
         email: sammy@example.com
+        id: sammy
       - name: Alex Second
+        id: alex
 
-A speaker may be a mapping with C<name> and optional C<email>, or a bare
-string for a name-only speaker. The YAML parser does not expose a speaker
-C<id>; a mapping C<id> is ignored. Re-importing a YAML schedule can therefore
-create duplicate speaker rows, although the talk's speaker list remains
-correct.
+A speaker may be a mapping with C<name>, optional C<email>, and optional
+C<id>, or a bare string for a name-only speaker. Set C<id> to give the
+speaker a stable upstream ID; re-import then updates the existing speaker row
+instead of creating a new one. Without C<id>, the speaker has no stable
+upstream ID and cannot be matched on re-import.
+
+!!! bug "YAML speaker IDs are ignored"
+
+    The YAML parser does not currently expose a speaker `id`, so each import
+    inserts a new speaker row even when the name and email are unchanged. The
+    talk's speaker links remain correct, but the `speakers` table grows.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/29)
 
 =head2 Complete example
 
@@ -510,8 +520,9 @@ upstream ID; without C<slug>, the slug is derived from the title. A changed
 title can therefore make the importer treat a talk as new and mark the old
 one C<ignored>.
 
-Track C<id> values work the same way. Room names are matched by name; there is
-no room ID field in the YAML format.
+Track C<id> values work the same way. Speaker C<id> values work the same way
+too. Room names are matched by name; there is no room ID field in the YAML
+format.
 
 Flags are merged into the existing flag set on re-import. A flag removed from
 the YAML file is not automatically cleared from the talk.
@@ -528,10 +539,6 @@ L<SReview::Schedule::Filtered> as a wrapper parser if filtering is needed.
 =item *
 
 C<extra_data> is not exposed by the YAML parser.
-
-=item *
-
-A speaker C<id> is ignored, so YAML speaker records are not idempotent.
 
 =item *
 

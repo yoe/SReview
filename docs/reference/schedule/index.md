@@ -68,10 +68,17 @@ omitted, it is generated from the title. Changing a title or slug without a
 stable `id` can therefore make the importer treat the talk as new. The same
 applies to tracks.
 
-The YAML speaker format currently does not expose a speaker ID. Re-importing
-a YAML schedule can therefore create duplicate speaker rows, although the
-talk's speaker list remains correct. Use stable speaker IDs when the parser
-supports them, or accept the duplicate rows for now.
+Set a stable `id` on YAML speaker mappings so re-import can match the speaker
+by upstream ID and event. Without a speaker `id`, there is no stable value to
+match and re-import can create a duplicate row.
+
+!!! bug "YAML speaker IDs are ignored"
+
+    The YAML parser does not currently expose a speaker `id`, so each import
+    inserts a new speaker row even when the name and email are unchanged. The
+    talk's speaker links remain correct, but the `speakers` table grows.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/29)
 
 ## See also
 

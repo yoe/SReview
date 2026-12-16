@@ -140,6 +140,7 @@ talks:
     speakers:
       - name: Yara Yaml
         email: yara@example.com
+        id: yara
 ```
 
 The top-level `name` is the event name. `timezone` applies to the event and is
@@ -147,12 +148,17 @@ optional; if it is omitted, the local timezone is used. Each talk needs a
 `title`, a `starttime` in `YYYY-MM-DD HH:MM` form, and a `room` mapping.
 
 Use the mapping form for rooms and tracks. A bare string such as
-`room: main` is not supported. Speaker entries can be mappings with `name` and
-optional `email`, or bare strings.
+`room: main` is not supported. Speaker entries can be mappings with `name`,
+optional `email`, and optional `id`, or bare strings. Set the speaker `id` so
+re-import matches the existing speaker row instead of creating a new one.
 
-The YAML parser does not expose a speaker ID. Re-importing a YAML schedule can
-therefore create duplicate speaker rows, although the talk's speaker list
-remains correct.
+!!! bug "YAML speaker IDs are ignored"
+
+    The YAML parser does not currently expose a speaker `id`, so each import
+    inserts a new speaker row even when the name and email are unchanged. The
+    talk's speaker links remain correct, but the `speakers` table grows.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/29)
 
 No known conference management system writes this YAML format. Use it for
 hand-written schedules or a custom exporter; otherwise prefer Pentabarf or
@@ -235,7 +241,7 @@ Check that:
 - the talk start and end times match the schedule;
 - the talk is in `waiting_for_files` with progress `waiting` until a recording
   is detected;
-- the speaker has the expected ID or, for YAML, the expected name.
+- the speaker has the expected upstream ID.
 
 Format-specific checks:
 
@@ -252,15 +258,15 @@ Run the same import again:
 sudo -u sreview sreview-import
 ```
 
-Talks, rooms, and tracks are matched by stable IDs or names, so a second import
-updates existing rows instead of duplicating them. Speaker rows are idempotent
-when the parser exposes a speaker ID.
+Talks, rooms, tracks, and speakers are matched by stable IDs or names, so a
+second import updates existing rows instead of duplicating them. Speaker rows
+are idempotent when the parser exposes a speaker ID.
 
 | Format | Stable talk ID | Stable speaker ID |
 |---|---|---|
 | Pentabarf | `event/@id` | `person/@id` |
 | Wafer | `event/@guid` | `person/@id` |
-| YAML | `id`, falling back to `slug` | Not exposed |
+| YAML | `id`, falling back to `slug` | `id` |
 
 To update a talk, change its title, start, duration, or other fields in the
 schedule and run the import again. To remove a talk, delete it from the
@@ -268,10 +274,6 @@ schedule and re-import. If the talk is still in or before
 `waiting_for_files`, the import marks it `ignored`. If it is already in
 progress or published, the import leaves it alone. Adding the talk back and
 re-importing restores it to `waiting_for_files`.
-
-Pentabarf and Wafer speaker IDs make speaker rows idempotent. YAML does not
-expose a speaker ID, so a YAML re-import can create duplicate speaker rows; the
-talk's speaker list remains correct.
 
 YAML flags are merged into the existing flag set on re-import. A flag removed
 from the YAML file is not automatically cleared from the talk.
@@ -300,9 +302,7 @@ sudo -u postgres psql -d sreview -c \
      (select id from events where name='testevent');"
 ```
 
-The talk count must stay the same. The speaker count should also stay the same
-when the format exposes stable speaker IDs; YAML can add duplicate speaker rows
-on every import.
+The talk and speaker counts must stay the same.
 
 Check the imported times:
 
@@ -340,8 +340,8 @@ schedule source until the previous schedule and database are verified.
 - An imported conference or YAML document is an SReview event; each schedule
   item is a talk.
 - Use stable IDs. Pentabarf uses `event/@id` and `person/@id`; Wafer uses
-  `event/@guid`; YAML uses the talk `id` and track `id`. Changing an ID makes
-  the importer treat the item as new.
+  `event/@guid`; YAML uses the talk `id`, track `id`, and speaker `id`.
+  Changing an ID makes the importer treat the item as new.
 - Removing a talk marks it `ignored` only while it is in or before
   `waiting_for_files`. Talks that are already in progress or published are left
   alone.

@@ -126,9 +126,18 @@ optional stages after transcoding, so it stops at the output file and a
 ### Import
 
 `sreview-import` reads a schedule format and synchronizes events, rooms,
-tracks, speakers, and talks into the database. It is idempotent: importing
-the same schedule again updates existing talks instead of duplicating
-them. Stable upstream IDs are what make that possible.
+tracks, speakers, and talks into the database. It is idempotent when the
+parser provides stable upstream IDs: importing the same schedule again updates
+existing talks, tracks, and speakers instead of duplicating them. Stable
+upstream IDs are what make that possible.
+
+!!! bug "YAML speaker IDs are ignored"
+
+    The YAML parser does not currently expose a speaker `id`, so each import
+    inserts a new speaker row even when the name and email are unchanged. The
+    talk's speaker links remain correct, but the `speakers` table grows.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/29)
 
 The schedule is the source of truth for **when** a talk happened and for
 its metadata. The recording system's clock and the schedule must agree, or
