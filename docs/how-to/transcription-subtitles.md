@@ -135,6 +135,17 @@ sudo -u postgres psql -d sreview -c \
 Progress should be `done`; the state remains `transcribing` until the
 dispatcher advances it.
 
+!!! bug "The generated VTT is deleted on direct access"
+
+    With the `direct` access method, resolving the destination filename
+    removes the VTT that was just written. Progress can still be `done` while
+    no VTT remains.
+
+    Workaround: use a two-level source extension such as `av1.webm`; the
+    generated `<slug>.av1.vtt` then differs from the final `<slug>.vtt`.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/47)
+
 ## Roll back
 
 Disable transcription for future talks:

@@ -25,8 +25,22 @@ For a talk:
 5. Expect the command to write `<basename>.vtt` in that same directory.
    Success is inferred from the presence of that file, so a stale VTT can be
    treated as a new result.
-6. Move the VTT to `<outputdir>/<output subdirectories>/<slug>.vtt`, store
-   it in the output collection, and set progress to `done`.
+6. Attempt to store the VTT as
+   `<outputdir>/<output subdirectories>/<slug>.vtt` and set progress to
+   `done`.
+
+!!! bug "The generated VTT is deleted on direct access"
+
+    With the `direct` access method, resolving the destination filename
+    removes the VTT that was just written. The command still sets progress to
+    `done`, so the talk appears transcribed but no VTT remains. The VTT should
+    remain in the output collection.
+
+    Workaround: use a two-level source extension such as `av1.webm` for an
+    output named `<slug>.av1.webm`. The generated `<slug>.av1.vtt` then differs
+    from the final `<slug>.vtt`, so the move does not target itself.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/47)
 
 !!! note "Checking the transcription command exit status is planned"
 
