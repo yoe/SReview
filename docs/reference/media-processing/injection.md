@@ -109,6 +109,16 @@ Keys must be attributes that exist on the input asset, such as
 - The default is an empty hash, so with no configured checks the input is
   always copied.
 
+A check that has neither both `min` and `max` nor `val` is a configuration
+error.
+
+!!! bug "Malformed skip checks report a transcode but copy"
+
+    A check with neither both `min` and `max` nor `val` currently prints that
+    it will retranscode, but then stream-copies the input and reports success.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/42)
+
 The transcode uses `input_profile` and `extra_profiles`. `input_profile` has
 no default; configure it whenever a skip check can fail.
 
@@ -189,9 +199,8 @@ passes `--audionormal` unless the talk's `keep_audio` flag is true.
 - **`sreview-inject-job` fails with `talk not in correct stream`.** The
   talk's `active_stream` is not `injected`. Use the web interface or run
   `sreview-inject` directly with `-i` instead of `sreview-inject-job`.
-- **The input is copied even though a skip check should have failed.**
-  Every check needs either both `min` and `max`, or `val`. A check that
-  defines neither is a configuration error.
+- **A skip check is malformed.** Every check needs either both `min` and
+  `max`, or `val`. Correct the configuration.
 - **A skip-check or fatal-check entry crashes the command.** Use a valid
   `Media::Convert::Asset` attribute name; an unknown name has no value to
   compare.
