@@ -168,7 +168,6 @@ debian:unstable:
   variables:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
-    DOCKER_TLS_VERIFY: "0"
   before_script:
   - export IMAGE_TAG=$CI_REGISTRY_IMAGE/${CI_JOB_NAME#*:}:git-$CI_COMMIT_SHORT_SHA
   - cp products/*deb dockerfiles/${CI_JOB_NAME#*:}
