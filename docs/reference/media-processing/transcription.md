@@ -58,8 +58,7 @@ metacharacters.
 ## Source extension
 
 `transcribe_source_extension` selects the published file to transcribe. It
-defaults to `webm`, which matches the default output profile. Transcription
-currently only supports transcribing from `.webm` files.
+defaults to `webm`, which matches the default output profile.
 
 !!! bug "Only .webm source extensions are handled"
 

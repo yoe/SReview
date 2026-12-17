@@ -156,8 +156,7 @@ confirming no worker is still running.
   or directory is not picked up.
 - Transcription uses the published output, not the cut or preview. Re-transcode
   or re-publish before retrying if the source is missing.
-- `transcribe_source_extension` defaults to `webm`; transcription currently only
-  supports WebM sources.
+- `transcribe_source_extension` defaults to `webm`.
 - Large models and long recordings need CPU or GPU time; make sure the
   transcribing step has enough time and resources in the dispatcher or
   scheduler.

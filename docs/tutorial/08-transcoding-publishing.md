@@ -332,18 +332,17 @@ action has copied or transferred the file somewhere else.
 
 ## 8. The no-transcode path
 
-`sreview-notranscode` is an alternative to `sreview-transcode`. It
-stream-copies the cut's `main.mkv` to the output collection. It does not add
-credits or metadata, and it does not encode the configured output profiles.
-`preview_exten` selects the output container, which must be compatible with
-the cut's codecs.
+`sreview-notranscode` is an alternative to `sreview-transcode`. It copies
+the approved preview video to the output collection using stream copy. It
+does not add credits or metadata, and it does not encode the configured
+output profiles. It uses `preview_exten` for both the input and the output
+extension.
 
-!!! bug "The no-transcode path copies the preview"
+!!! bug "The intended source is the cut's main.mkv"
 
-    `sreview-notranscode` currently reads `main.<preview_exten>` instead of
-    the cut's `main.mkv`. If `sreview-previews` had to transcode the cut to
-    the low-quality preview profile, the published file is lower quality than
-    the cut source.
+    The published preview can be lower quality than the cut source when
+    `sreview-previews` had to transcode the cut. The cut's `main.mkv` should
+    be used instead.
 
     [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/37)
 
@@ -454,8 +453,7 @@ talk's progress; chapter 10 describes the safe recovery steps.
   review. A production deployment configures those stages explicitly.
 - `published_headers` and `eventurl_format` make the `publishing` state wait
   for the file to become visible; otherwise it completes immediately.
-- `sreview-notranscode` copies the cut's `main.mkv` without credits or a
-  transcode.
+- `sreview-notranscode` copies the preview without credits or a transcode.
 
 ## Next
 

@@ -61,14 +61,13 @@ also tries to remove a multipass log. The multipass log only exists in the
 collection with the `direct` access method; other access methods do not store
 it there.
 
-Cleanup runs only after all actions succeed, and before progress is set to
-`done`. A failed action stops the run, skips cleanup, and leaves progress
-`failed`.
+Cleanup runs after the actions and before progress is set to `done`.
 
 !!! bug "Action failures do not stop cleanup"
 
     `sreview-upload` currently ignores action exit status. Cleanup still runs
-    after a failed action, and progress is still set to `done`.
+    after a failed action, and progress is still set to `done`. It should stop
+    on failure, skip cleanup, and leave progress `failed`.
 
     [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/38)
 

@@ -179,8 +179,8 @@ The list contains speaker IDs returned by the speaker creation call.
 ## Create and update users
 
 User accounts are managed through `POST /user` and `PATCH /user/{userId}`.
-The `User` schema names the room restriction `limitToRoom`; the value is the
-numeric ID of a room. To create a user limited to the main room:
+Create the account without a room restriction, then set the room through
+`/admin/system/` or SQL.
 
 ```bash
 curl -fsS -X POST \
@@ -188,16 +188,13 @@ curl -fsS -X POST \
   -H 'Content-Type: application/json' \
   -d '{
     "name": "Example User",
-    "email": "user@example.org",
-    "limitToRoom": 1
+    "email": "user@example.org"
   }' \
   "$API/user"
 ```
 
-Use `PATCH /user/<id>` with `{"limitToRoom":2}` to change the restriction.
-The API field maps to the `users.room` column; omitting it leaves the
-restriction unset. The [user endpoint reference](rest-api.md#user) notes a
-current restriction on this field.
+The [user endpoint reference](rest-api.md#user) notes the current restriction
+on this field.
 
 !!! bug "`limitToRoom` is passed to SQL unchanged"
 

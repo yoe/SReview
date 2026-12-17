@@ -72,7 +72,7 @@ The fields in this file are:
 | `length_minutes` | One of | Alternative to `endtime`. |
 | `room` | Yes | Room mapping with `name`, `altname`, and `outputname`. |
 | `track` | No | Track mapping with `name`, `email`, and `id`. |
-| `speakers` | No | List of speakers, each with `name`, optional `email`, and optional `id`. |
+| `speakers` | No | List of speakers, each with `name` and optional `email`. |
 | `description` | No | Long description, shown in the talk metadata. |
 | `subtitle` | No | Short subtitle. |
 | `flags` | No | Hash of boolean talk flags. The tutorial sets `can_inject` on the second talk. |
@@ -122,14 +122,10 @@ objects are separate.
 Speakers are attached to talks through the `speakers_talks` table. The
 tutorial uses Sammy for both main-room talks and adds Alex and Wendy.
 
-A speaker mapping can include an `id`. That ID is the stable upstream
-identifier used to match the speaker row on re-import.
+!!! bug "YAML speaker IDs are not supported"
 
-!!! bug "YAML speaker IDs are ignored"
-
-    The YAML parser does not currently expose a speaker `id`, so each import
-    inserts a new speaker row even when the name and email are unchanged. The
-    talk's speaker links remain correct, but the `speakers` table grows.
+    Stable speaker IDs are intended so re-import can update existing rows, but
+    the YAML parser currently ignores `id` and inserts new rows.
 
     [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/29)
 
@@ -181,9 +177,9 @@ The overview at `/overview` lists the three talks. The second main talk and
 the workshop talk do not have a matching recording yet; they stay in
 `waiting_for_files` until chapter 5 adds the files.
 
-The `speakers` table should contain one row per speaker, and a re-import
-should update those rows by `id`. Duplicate rows indicate the known
-speaker-ID bug.
+The `speakers` table grows on each re-import because the YAML parser ignores
+speaker IDs. The talk's speaker list remains correct; the extra rows are
+orphans.
 
 ## Re-import and idempotency
 
@@ -199,9 +195,9 @@ docker compose exec db psql -U sreviewuser -d sreviewdb \
   -c "select count(*) from tracks;"
 ```
 
-The talk, room, track, and speaker counts should stay at 3, 2, 2, and 3. The
-import updates the existing objects because their IDs, names, and upstream IDs
-are stable.
+The talk, room, and track counts stay at 3, 2, and 2. The import updates those
+objects because their IDs, names, and track IDs are stable. The speaker rows
+grow because the YAML parser ignores speaker IDs.
 
 If a talk is removed from the schedule, the next import marks it `ignored`
 only while it is still in or before `waiting_for_files`. A talk that has
@@ -230,8 +226,8 @@ document each parser's options and fields.
 
 The YAML parser ignores fields it does not implement. In particular,
 `filtered` is not a YAML filtering field; use the filtered parser when you
-need filtering. Speaker `id` values are used to match speaker rows on
-re-import.
+need filtering. Speaker `id` values are also ignored by the YAML parser at
+the moment.
 
 ## Exercise
 
@@ -294,8 +290,9 @@ result.
 
 ### There are duplicate speaker names
 
-A YAML re-import should update existing speaker rows by their `id`. Duplicate
-names mean the speaker `id` is not being used.
+This is the YAML speaker-ID limitation. The talk's speaker links are still
+correct; the extra rows are orphans. Do not re-import repeatedly to try to
+clean them up.
 
 ### A talk disappeared after an import
 
@@ -315,9 +312,9 @@ slug) when editing titles. The old talk is ignored if it was still waiting.
 - `sreview-import` supports YAML, Pentabarf XML, Wafer, ICS, and wrapper
   parsers.
 - The YAML format uses stable `id` and `slug` values, room and track
-  mappings, speaker `id` values, descriptions, and flags.
-- Talks, rooms, tracks, and speakers are updated in place on re-import when
-  stable IDs are present.
+  mappings, speakers, descriptions, and flags.
+- Talks, rooms, and tracks are updated in place on re-import; speaker rows
+  are not because the YAML parser has no stable speaker ID.
 - A talk removed from the schedule is ignored only while it is still
   waiting; a talk that progressed is left alone.
 - The tutorial now has a second room and more talks for the later chapters.

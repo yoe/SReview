@@ -451,15 +451,13 @@ A stable upstream ID. Without it, the track is matched by its slugified name.
     speakers:
       - name: Sammy Speaker
         email: sammy@example.com
-        id: sammy
       - name: Alex Second
-        id: alex
 
-A speaker may be a mapping with C<name>, optional C<email>, and optional
-C<id>, or a bare string for a name-only speaker. Set C<id> to give the
-speaker a stable upstream ID; re-import then updates the existing speaker row
-instead of creating a new one. Without C<id>, the speaker has no stable
-upstream ID and cannot be matched on re-import.
+A speaker may be a mapping with C<name> and optional C<email>, or a bare
+string for a name-only speaker. The YAML parser does not currently expose a
+speaker C<id>; a mapping C<id> is ignored. Re-importing a YAML schedule can
+therefore create duplicate speaker rows, although the talk's speaker list
+remains correct.
 
 =head2 Complete example
 
@@ -512,9 +510,8 @@ upstream ID; without C<slug>, the slug is derived from the title. A changed
 title can therefore make the importer treat a talk as new and mark the old
 one C<ignored>.
 
-Track C<id> values work the same way. Speaker C<id> values work the same way
-too. Room names are matched by name; there is no room ID field in the YAML
-format.
+Track C<id> values work the same way. Room names are matched by name; there
+is no room ID field in the YAML format.
 
 Flags are merged into the existing flag set on re-import. A flag removed from
 the YAML file is not automatically cleared from the talk.
@@ -549,9 +546,8 @@ per-talk timezone.
 
 =head1 BUGS
 
-The YAML parser does not currently expose a speaker C<id>, so each import
-inserts a new speaker row even when the name and email are unchanged. The
-talk's speaker links remain correct, but the C<speakers> table grows.
+A stable speaker C<id> is intended so re-import can update existing speaker
+rows instead of inserting new ones.
 
 See L<issue 29|https://salsa.debian.org/debconf-video-team/sreview/-/issues/29>.
 

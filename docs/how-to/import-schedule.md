@@ -78,14 +78,14 @@ The fields that matter are:
 - `event/persons/person`: speaker names; `person/@id` is the stable speaker
   ID.
 
-The `persons` element is optional. A talk without speakers can omit it; it is
-imported with an empty speaker list.
+The Pentabarf parser currently expects a `persons` element even when a talk
+has no speakers. Include an empty `<persons/>` in that case; omitting it causes
+an error.
 
 !!! bug "A missing persons element is rejected"
 
-    The Pentabarf parser currently dies when an event has no `<persons>`
-    element. The element is optional; omitting it should import the talk with
-    no speakers.
+    The schedule XSD declares `persons` optional, and omitting it should
+    import the talk with no speakers.
 
     [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/34)
 
@@ -147,7 +147,6 @@ talks:
     speakers:
       - name: Yara Yaml
         email: yara@example.com
-        id: yara
 ```
 
 The top-level `name` is the event name. `timezone` applies to the event and is
@@ -155,15 +154,13 @@ optional; if it is omitted, the local timezone is used. Each talk needs a
 `title`, a `starttime` in `YYYY-MM-DD HH:MM` form, and a `room` mapping.
 
 Use the mapping form for rooms and tracks. A bare string such as
-`room: main` is not supported. Speaker entries can be mappings with `name`,
-optional `email`, and optional `id`, or bare strings. Set the speaker `id` so
-re-import matches the existing speaker row instead of creating a new one.
+`room: main` is not supported. Speaker entries can be mappings with `name` and
+optional `email`, or bare strings.
 
-!!! bug "YAML speaker IDs are ignored"
+!!! bug "YAML speaker IDs are not supported"
 
-    The YAML parser does not currently expose a speaker `id`, so each import
-    inserts a new speaker row even when the name and email are unchanged. The
-    talk's speaker links remain correct, but the `speakers` table grows.
+    A stable speaker `id` is intended so re-import can update existing rows,
+    but the YAML parser currently ignores it and inserts new rows.
 
     [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/29)
 
@@ -248,7 +245,7 @@ Check that:
 - the talk start and end times match the schedule;
 - the talk is in `waiting_for_files` with progress `waiting` until a recording
   is detected;
-- the speaker has the expected upstream ID.
+- the speaker has the expected upstream ID, or for YAML, the expected name.
 
 Format-specific checks:
 
@@ -265,15 +262,15 @@ Run the same import again:
 sudo -u sreview sreview-import
 ```
 
-Talks, rooms, tracks, and speakers are matched by stable IDs or names, so a
-second import updates existing rows instead of duplicating them. Speaker rows
-are idempotent when the parser exposes a speaker ID.
+Talks, rooms, and tracks are matched by stable IDs or names, so a second
+import updates existing rows instead of duplicating them. Speaker rows are
+idempotent when the parser exposes a speaker ID.
 
 | Format | Stable talk ID | Stable speaker ID |
 |---|---|---|
 | Pentabarf | `event/@id` | `person/@id` |
 | Wafer | `event/@guid` | `person/@id` |
-| YAML | `id`, falling back to `slug` | `id` |
+| YAML | `id`, falling back to `slug` | Not exposed |
 
 To update a talk, change its title, start, duration, or other fields in the
 schedule and run the import again. To remove a talk, delete it from the
@@ -309,7 +306,9 @@ sudo -u postgres psql -d sreview -c \
      (select id from events where name='testevent');"
 ```
 
-The talk and speaker counts must stay the same.
+The talk count must stay the same. The speaker count should also stay the same
+when the format exposes stable speaker IDs; YAML can add duplicate speaker rows
+on every import.
 
 Check the imported times:
 
@@ -347,15 +346,15 @@ schedule source until the previous schedule and database are verified.
 - An imported conference or YAML document is an SReview event; each schedule
   item is a talk.
 - Use stable IDs. Pentabarf uses `event/@id` and `person/@id`; Wafer uses
-  `event/@guid`; YAML uses the talk `id`, track `id`, and speaker `id`.
-  Changing an ID makes the importer treat the item as new.
+  `event/@guid`; YAML uses the talk `id` and track `id`. Changing an ID makes
+  the importer treat the item as new.
 - Removing a talk marks it `ignored` only while it is in or before
   `waiting_for_files`. Talks that are already in progress or published are left
   alone.
 - Pentabarf `event/start` and `event/duration` accept minutes only; seconds are
   not accepted. Wafer uses the complete `event/date` timestamp instead.
-- A `<persons>` element is optional in both Pentabarf and Wafer schedules.
-  Omitting it imports the talk with no speakers.
+- The Pentabarf parser currently requires a `<persons>` element, even if it
+  is empty. Wafer accepts a missing `persons` element.
 - Wafer puts the stable talk ID in `event/@guid`. `event/@id` is the schedule
   item's primary key and changes when a talk is rescheduled.
 - Wafer start times come from `event/date`; `event/start` is ignored. Wafer's

@@ -86,8 +86,11 @@ The parser takes the same C<url> option as
 L<SReview::Schedule::Penta>. Wafer timestamps include a UTC offset, so a
 C<timezone> option does not change the imported talk start and end times.
 
-The event timezone comes from C<conference/time_zone_name>. If that element
-is absent, the parser uses the C<timezone> option or the base event timezone.
+Accessing the event timezone without a parser-level C<timezone> option
+currently raises an error; the parser does not read
+C<conference/time_zone_name> yet. L<sreview-import> does not read the event
+timezone, and talk start times come from C<event/date>, which includes the
+offset.
 
 =head2 Differences from Pentabarf
 
@@ -118,6 +121,12 @@ filtering element.
     <recording>
       <optout>true</optout>
     </recording>
+
+=item Missing speakers
+
+The Pentabarf parser currently requires a C<persons> element. The Wafer parser
+returns an empty speaker list when C<persons> is absent, which matches Wafer's
+export for schedule items that are not talks.
 
 =item Subtitles and abstracts
 
@@ -167,9 +176,8 @@ values. These are inherited from the Pentabarf parser.
 
 =head1 BUGS
 
-The parser currently looks for C<time_zone_name> at the wrong XML level and
-passes an XML object to C<DateTime::TimeZone>. Accessing the event timezone
-without a parser-level option therefore raises an error.
+A Wafer event should read its timezone from C<conference/time_zone_name> and
+fall back to the parser option or base timezone when absent.
 
 See L<issue 35|https://salsa.debian.org/debconf-video-team/sreview/-/issues/35>.
 

@@ -135,14 +135,12 @@ flags, and times. Talks that disappear from the schedule are marked
 `ignored` while they are still in or before `waiting_for_files`; they return
 to `waiting_for_files` if they reappear.
 
-Import is also intended to be rerunnable. Give each speaker mapping a stable
-`id` so repeated imports update the existing speaker rows.
+Import is also intended to be rerunnable.
 
-!!! bug "YAML speaker IDs are ignored"
+!!! bug "YAML speaker IDs are not supported"
 
-    The YAML parser does not currently expose a speaker `id`, so each import
-    inserts a new speaker row even when the name and email are unchanged. The
-    talk's speaker links remain correct, but the `speakers` table grows.
+    Stable speaker IDs are intended so re-import can update existing rows, but
+    the YAML parser currently ignores `id` and inserts new rows.
 
     [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/29)
 
@@ -496,8 +494,9 @@ or use `--day-finished` for the last talk of the day. Do not use
 
 ### Import creates duplicate speakers
 
-Each speaker mapping should have a stable `id`, so a re-import should update
-the existing row. Duplicate rows mean the speaker IDs are not being used.
+This is the YAML speaker-ID limitation from chapter 4. The YAML parser
+ignores speaker IDs, so repeated imports create duplicate rows; the talk's
+speaker list remains correct.
 
 ### Publishing or removal never completes
 

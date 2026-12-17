@@ -4,18 +4,19 @@
 re-encoding them or adding credits.
 
 `sreview-notranscode` is an alternative to [`sreview-transcode`](transcoding.md)
-for the `transcoding` state. It copies the approved cut's `main.mkv` to the
-output collection with stream copy, using the same output layout as the normal
-transcode path. It does not create credits, add metadata, or encode the
-configured output profiles.
+for the `transcoding` state. It copies the approved preview video to the
+output collection with stream copy, using the same output layout as the
+normal transcode path. It does not create credits, add metadata, or encode
+the configured output profiles.
 
 ## What it does
 
 For the talk:
 
 1. Set progress to `running`.
-2. Read `main.mkv` from the intermediate collection. This is the cut output
-   produced by [`sreview-cut`](cutting.md), or by injection.
+2. Read `main.<preview_exten>` from the intermediate collection. This is the
+   preview produced by [`sreview-previews`](previews.md), not the cut's
+   `main.mkv`.
 3. Stream-copy the video and audio into the output collection.
 4. Write it as `<output-subdirs>/<slug>.<preview_exten>`.
 5. Set progress to `done`.
@@ -25,10 +26,9 @@ according to `state_actions`.
 
 !!! bug "The no-transcode path copies the preview"
 
-    `sreview-notranscode` currently reads `main.<preview_exten>` instead of
-    the cut's `main.mkv`. If `sreview-previews` had to transcode the cut to
-    the low-quality preview profile, the published file is lower quality than
-    the cut source.
+    The intended source is the cut's `main.mkv`. If `sreview-previews` had to
+    transcode the cut, publishing the preview can be lower quality than the
+    cut source.
 
     [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/37)
 
@@ -42,23 +42,24 @@ call `sreview-notranscode` instead of `sreview-transcode`.
 It is a good fit when:
 
 - injection is the only expected input format, so the recording arrives
-  through `sreview-inject` or `/i/<nonce>` and the cut output is good enough
-  to publish;
+  through `sreview-inject` or `/i/<nonce>` and the reviewed preview is good
+  enough to publish;
 - review is automated with
   [`sreview-autoreview`](../cli/sreview-autoreview.md) and the output method
-  is mostly copy-based, so publishing the cut avoids a second full transcode.
+  is mostly copy-based, so publishing the approved preview avoids a second
+  full transcode.
 
-The path requires the cut's `main.mkv` and a compatible output container. It
-does not publish the preview.
+The path still requires a preview file. It does not publish the cut's
+`main.mkv` directly.
 
 ## Differences from sreview-transcode
 
 | | `sreview-transcode` | `sreview-notranscode` |
 |---|---|---|
-| Input | Cut `main.mkv` plus credits and apology | Cut `main.mkv` |
+| Input | Cut `main.mkv` plus credits and apology | Preview `main.<preview_exten>` |
 | Credits | Preroll, postroll, and apology | None |
 | Metadata | Embedded from `metadata_templates` | Not added |
-| Output profiles | Encoded from `output_profiles` | Stream copy of the cut |
+| Output profiles | Encoded from `output_profiles` | Stream copy of the preview |
 | Output extension | Each output profile's extension | `preview_exten` |
 | Credit configuration | `preroll_template` and `postroll_template` or `postroll` required | Not used |
 | Encoding | Re-encodes as needed for each profile | Stream copy only |
@@ -68,11 +69,11 @@ does not publish the preview.
 | Option | Default | Effect |
 |---|---|---|
 | `dbistring` | `dbi:Pg:dbname=sreview` | Database connection string. |
-| `pubdir` | `/srv/sreview/web/public` | Intermediate collection containing `main.mkv`. |
+| `pubdir` | `/srv/sreview/web/public` | Intermediate collection containing the preview. |
 | `outputdir` | `/srv/sreview/output` | Output collection. |
 | `output_subdirs` | `["event","room","date"]` | Path components below `outputdir`. |
 | `accessmethods` | `{"input":"direct","intermediate":"direct","output":"direct"}` | Access methods for the collections. |
-| `preview_exten` | `webm` | Output container extension; also the preview extension used by `sreview-previews`. |
+| `preview_exten` | `webm` | Extension of both the input preview and the output file. |
 
 `output_subdirs` supports `eventid`, `event`, `event_output`, `room`, `date`,
 and `year`. The output file is named after the talk's slug:
@@ -81,17 +82,12 @@ and `year`. The output file is named after the talk's slug:
 <outputdir>/<output subdirectories>/<slug>.<preview_exten>
 ```
 
-The cut's codecs must be compatible with the `preview_exten` container. For
-example, an h264/AAC cut needs `preview_exten = 'mp4'`; a VP8 or VP9 cut with
-Vorbis or Opus can use `webm`.
-
 ## Common failures
 
-- **`main.mkv` is missing.** Run `sreview-cut` or complete the injection; the
-  no-transcode path reads the cut output, not the preview.
-- **The cut codecs are incompatible with the container.** Set
-  `preview_exten` to a container that supports the cut, such as `mp4` for
-  h264/AAC or `webm` for VP8/VP9 with Vorbis or Opus.
+- **The input preview is missing.** Run `sreview-previews` first; the
+  no-transcode path reads `main.<preview_exten>`, not `main.mkv`.
+- **`preview_exten` does not match the preview file.** Check the actual
+  preview extension and the configuration value.
 - **The output collection cannot be written.** Check `outputdir`,
   `output_subdirs`, `accessmethods`, permissions, and free space.
 - **Credits or metadata are missing.** That is expected: this path does not

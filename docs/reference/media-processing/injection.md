@@ -67,15 +67,14 @@ The command:
    the file layer prints an "ignoring request to delete" message; this is
    harmless.
 3. Decides whether to copy or transcode, as described below.
-4. Stores `main.mkv`, sets the `is_injected` flag, sets `active_stream` to
-   `injected`, records a correction, and marks the `injecting` state as done.
+4. Stores `main.mkv`, sets the `is_injected` flag, records a correction, and
+   marks the `injecting` state as done.
 
 !!! bug "sreview-inject does not set active_stream to injected"
 
-    The direct command currently leaves `active_stream` at its previous value.
-    The `raw_talks` view matches `talks.active_stream` to `raw_files.stream`,
-    so the injected raw file is not associated unless the web upload set the
-    stream.
+    A direct injection should set `active_stream` to `injected`, so
+    `raw_talks` can associate the injected raw file. The direct command
+    currently leaves `active_stream` at its previous value.
 
     [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/44)
 
@@ -175,15 +174,14 @@ Configure `injecting => 'sreview-inject-job <%== $talkid %>'` in the
 looks up the uploaded file in `inject_collection` through `raw_files`. It
 passes `--audionormal` unless the talk's `keep_audio` flag is true.
 
-If `sreview-inject` exits non-zero, `sreview-inject-job` should report the
-failure, set progress to `failed`, record the error in `commentlog`, and exit
-non-zero.
+`sreview-inject-job` currently runs `sreview-inject` with `system` and does
+not check the result. A failed injection is not reported and the talk is not
+marked failed.
 
 !!! bug "sreview-inject-job ignores the exit status of sreview-inject"
 
-    The helper currently runs `sreview-inject` with `system` and does not
-    check the result. A failed injection is not reported and the talk is not
-    marked failed.
+    A failed `sreview-inject` should set progress to `failed`, record the error
+    in `commentlog`, and exit non-zero.
 
     [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/43)
 
