@@ -114,8 +114,15 @@ state; the page marks that case.
 
 =head2 update
 
-Process the final-review decision, store comments and state changes, and render
-the confirmation or error variant.
+Process the final-review decision and state changes, and render the
+confirmation or error variant. A submitted comment is not currently persisted.
+
+=head1 BUGS
+
+A final-review comment should be added to C<commentlog> before the state
+change, so later reviewers can see it.
+
+See L<issue 51|https://salsa.debian.org/debconf-video-team/sreview/-/issues/51>.
 
 =head1 SEE ALSO
 

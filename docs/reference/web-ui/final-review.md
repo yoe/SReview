@@ -34,8 +34,16 @@ the decision form still works.
 The decision form carries the talk's correction serial. If another reviewer
 changed the talk first, the update is rejected and must be reloaded.
 
-Comments are optional, and the page shows the previous comments. The form
-accepts a comment with the decision.
+Comments are optional, and the page shows the previous comments. A comment
+submitted with the decision is currently not saved to `commentlog` or shown to
+later reviewers.
+
+!!! bug "Final review comments are not persisted"
+
+    A submitted final-review comment should be added to `commentlog` before the
+    state change and shown to later reviewers.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/51)
 
 ## State flow
 
