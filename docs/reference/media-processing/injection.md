@@ -67,8 +67,17 @@ The command:
    the file layer prints an "ignoring request to delete" message; this is
    harmless.
 3. Decides whether to copy or transcode, as described below.
-4. Stores `main.mkv`, sets the `is_injected` flag, records a correction, and
-   marks the `injecting` state as done.
+4. Stores `main.mkv`, sets the `is_injected` flag, sets `active_stream` to
+   `injected`, records a correction, and marks the `injecting` state as done.
+
+!!! bug "sreview-inject does not set active_stream to injected"
+
+    The direct command currently leaves `active_stream` at its previous value.
+    The `raw_talks` view matches `talks.active_stream` to `raw_files.stream`,
+    so the injected raw file is not associated unless the web upload set the
+    stream.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/44)
 
 The dispatcher then advances the talk to `generating_previews`. From there
 the normal pipeline takes over.
