@@ -61,7 +61,16 @@ also tries to remove a multipass log. The multipass log only exists in the
 collection with the `direct` access method; other access methods do not store
 it there.
 
-Cleanup runs after the actions and before progress is set to `done`.
+Cleanup runs only after all actions succeed, and before progress is set to
+`done`. A failed action stops the run, skips cleanup, and leaves progress
+`failed`.
+
+!!! bug "Action failures do not stop cleanup"
+
+    `sreview-upload` currently ignores action exit status. Cleanup still runs
+    after a failed action, and progress is still set to `done`.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/38)
 
 !!! note "Actions must be configured"
 
@@ -140,8 +149,8 @@ published video, which may be outside the output collection entirely.
   location.
 - **The talk stays in `removing`.** Check `published_headers` and
   `eventurl_format`, and whether the published URL actually disappeared.
-- **A removal action failed silently.** `sreview-upload` does not check
-  action exit status. Inspect the printed command and the destination.
+- **A removal action failed.** Check the printed command and its exit status;
+  the command should stop before cleanup and leave progress `failed`.
 - **The talk does not return to `waiting_for_files`.** The `removing` waiting
   stage has not completed; check the published-URL settings and the
   dispatcher.

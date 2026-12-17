@@ -48,9 +48,10 @@ output profile.
 If the relevant action list is empty, the command exits without doing
 anything. Otherwise it locates the talk's output files through the output
 collection, runs the actions, optionally removes intermediate and/or output
-files according to C<cleanup>, and marks the talk's progress as C<done>. It
-does not change the talk state to C<done>; the state transition is handled by
-the dispatcher and the state scripts.
+files according to C<cleanup>, and marks the talk's progress as C<done>. If an
+action fails, it stops, does not run cleanup, sets progress to C<failed>, and
+exits non-zero. It does not change the talk state to C<done>; the state
+transition is handled by the dispatcher and the state scripts.
 
 The output path is built from C<output_subdirs> (by default the event, room,
 and date), followed by the talk slug and the extension for each output
@@ -209,6 +210,14 @@ intermediate files and should not be used for output uploads.
 The default C<upload_actions> in L<SReview::Config::Common> is an C<echo>
 command. It does not copy files or preserve paths; it is only a placeholder
 that shows which file would be processed.
+
+=head1 BUGS
+
+C<sreview-upload> currently runs each action with C<system> and ignores the
+exit status. A failed upload, sync, or remove action does not stop the run,
+does not prevent cleanup, and still leaves progress C<done>.
+
+See L<issue 38|https://salsa.debian.org/debconf-video-team/sreview/-/issues/38>.
 
 =head1 SEE ALSO
 

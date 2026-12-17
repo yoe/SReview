@@ -16,9 +16,10 @@ published output.
 | Remove | `remove` | `remove` | `remove_actions` | One per output profile |
 
 The command sets progress to `running`, runs the actions, optionally cleans
-up files according to `cleanup`, and sets progress to `done`. It does not set
-the final state; the dispatcher advances the talk according to
-`state_actions`.
+up files according to `cleanup`, and sets progress to `done`. If an action
+fails, it stops, does not run cleanup, sets progress to `failed`, and exits
+non-zero. It does not set the final state; the dispatcher advances the talk
+according to `state_actions`.
 
 The normal state flow is:
 
@@ -60,12 +61,13 @@ Use the output file's `$relative_file`, not the talk's intermediate
 [`relative_name`](../../developer/lifecycle/talk-object.md#relative_name).
 The latter is a nonce-based path for the working collection.
 
-!!! warning "Action failures are not currently detected"
+!!! bug "Action failures are not detected"
 
-    `sreview-upload` prints and executes each action but does not check the
-    command's exit status. A failed upload does not stop the run, does not
-    prevent configured cleanup, and still leaves progress `done`. Check the
-    command output and the destination before relying on the result.
+    `sreview-upload` currently runs each action with `system` and ignores the
+    exit status. A failed upload, sync, or remove action does not stop the
+    run, does not prevent cleanup, and still leaves progress `done`.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/38)
 
 !!! warning "The mode's action list is required"
 
@@ -132,9 +134,8 @@ Cleanup is performed by the upload command, not by the dispatcher.
 
 - **Nothing was published.** The default actions are `echo`; configure real
   upload commands.
-- **The upload command failed but progress is `done`.** The current command
-  does not check action exit status. Inspect the printed command and the
-  destination.
+- **An action failed.** The command should stop before cleanup and leave
+  progress `failed`. Inspect the printed command and its exit status.
 - **Progress stays `running` after an upload attempt.** The action list for
   that mode is empty. This is a configuration fault; configure
   `upload_actions` (or the mode's action list).
