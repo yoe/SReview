@@ -152,6 +152,8 @@ confirming no worker is still running.
 - The transcriber is external. SReview does not install or ship a speech-to-text
   engine, models, or language data.
 - The command runs as a shell string. Quote paths carefully.
+- The command's exit status is not checked. Remove any stale
+  `<basename>.vtt` before retrying so an old file is not treated as success.
 - The command must write `<basename>.vtt` in `$output_dir`; a different filename
   or directory is not picked up.
 - Transcription uses the published output, not the cut or preview. Re-transcode

@@ -21,10 +21,19 @@ For a talk:
 3. Read the source video from the output collection:
    `<outputdir>/<output subdirectories>/<slug>.<transcribe_source_extension>`.
 4. Render `transcribe_command` with the input filename and its directory, and
-   run the command.
+   run the command. The command's exit status is not checked.
 5. Expect the command to write `<basename>.vtt` in that same directory.
+   Success is inferred from the presence of that file, so a stale VTT can be
+   treated as a new result.
 6. Move the VTT to `<outputdir>/<output subdirectories>/<slug>.vtt`, store
    it in the output collection, and set progress to `done`.
+
+!!! note "Checking the transcription command exit status is planned"
+
+    A failed command should set progress to `failed` and record the error in
+    `commentlog`, rather than relying on the VTT file.
+
+    [Implementation is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/46)
 
 It does not change the talk state; the dispatcher advances the talk according
 to `state_actions`, normally from `transcribing` to `syncing`.
@@ -100,8 +109,7 @@ See the [state machine](../state-machine.md) for the surrounding sequence.
 - **`could not find ...vtt`.** The command must write `<basename>.vtt` in
   `output_dir`. Check the template's output options and filename.
 - **Progress stays `running`.** The command failed or did not produce the
-  expected VTT. The exit status of the transcription command is not checked;
-  inspect the command output and the output directory.
+  expected VTT. Inspect the command output and the output directory.
 - **The published source is not a `.webm` file.** Transcription currently
   only supports `.webm` sources.
 
