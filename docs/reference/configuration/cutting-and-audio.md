@@ -100,6 +100,16 @@ the cut, before previews and transcoding. For a task-oriented setup, see
 skips channel extraction and audio normalization and preserves the uploaded
 audio. Injection uses this flag for recordings whose audio is already final.
 
+The flag is all-or-nothing. To skip only normalization, set `normalizer` to
+`none`; extraction and merging still run.
+
+!!! note "Independent audio handling is planned"
+
+    A planned setting would let extraction and normalization be enabled or
+    disabled independently. Exact values and defaults are still to be decided.
+
+    [Implementation is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/55)
+
 ## Other options
 
 `dbistring`, `pubdir`, `inputglob`, `accessmethods`, and `workdir` also affect

@@ -109,6 +109,16 @@ normalizes it with `normalizer`. The default channel is 0 (main); 1 is the
 backup channel and 2 is both mixed. If normalization fails, the command logs
 the failure and continues without normalization.
 
+`keep_audio` disables extraction and normalization together. To skip only
+normalization, set `normalizer` to `none`; to skip both, set the flag.
+
+!!! note "Independent audio handling is planned"
+
+    A planned setting would let extraction and normalization be enabled or
+    disabled independently. Exact values and defaults are still to be decided.
+
+    [Implementation is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/55)
+
 If the `offset_audio` correction is nonzero, the command applies A/V sync
 correction to the pre, main, and post videos after channel extraction and
 normalization.

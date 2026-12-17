@@ -29,9 +29,15 @@ not normally make the cut fail.
 The mono/stereo normalization caveat applies only when normalization runs.
 With `$normalizer = 'none'`, `sreview-cut` still extracts and merges the
 selected channel, but skips normalization. To disable the entire extraction,
-merging, and normalization block, set the talk's `keep_audio` flag. See
-[Change audio normalization](audio-normalization.md#the-keep_audio-flag) for
-what that flag does.
+merging, and normalization block, set the talk's `keep_audio` flag. The flag
+is all-or-nothing.
+
+!!! note "Independent audio handling is planned"
+
+    A planned setting would let extraction and normalization be enabled or
+    disabled independently. Exact values and defaults are still to be decided.
+
+    [Implementation is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/55)
 
 ## Prerequisites
 

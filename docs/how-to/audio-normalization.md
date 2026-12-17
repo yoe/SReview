@@ -21,9 +21,20 @@ audio post-processing block. It does not extract or merge a chosen audio
 channel, and it does not run the normalizer. The `normalizer` setting has no
 effect for that talk; the cut keeps the original audio streams.
 
+The flag is all-or-nothing. To skip only normalization, set `normalizer` to
+`none`; channel extraction and merging still run. To skip both, set
+`keep_audio`.
+
 This is useful for preserving multiple language tracks or a prepared audio
 mix. Clear the flag and re-cut the talk to resume channel selection and
 normalization.
+
+!!! note "Independent audio handling is planned"
+
+    A planned setting would let extraction and normalization be enabled or
+    disabled independently. Exact values and defaults are still to be decided.
+
+    [Implementation is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/55)
 
 ## Prerequisites
 
