@@ -147,6 +147,14 @@ Each loop:
 4. completes `publishing` and `removing` when the published-URL check allows;
 5. sleeps ten seconds.
 
+!!! bug "A pending talk can be claimed more than once"
+
+    The claim update does not require `progress = 'waiting'`, and pending
+    talks are not selected with `FOR UPDATE`. Two dispatchers can run the same
+    state action for one talk. A waiting talk should be claimed once.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/52)
+
 Talks stuck at progress `done` usually mean no dispatcher is running for the
 event.
 

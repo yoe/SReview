@@ -129,18 +129,27 @@ four-core host, four. The journal shows each instance starting independently:
 sudo journalctl -u sreview-dispatch -u 'sreview-dispatch@*' -f
 ```
 
-When several talks are waiting in a mapped state, each instance should claim a
-different talk. The journal lines look like:
+The journal lines look like:
 
 ```text
 ==> Checking for new work...
 Starting job for event ... in state ...
 ```
 
-Each dispatcher claims at most one job per loop. The instances use database
-transactions to coordinate claims. Do not start more instances than the host
-has useful CPU capacity; extra dispatchers add database polling and memory
-use without increasing throughput.
+Each dispatcher claims at most one job per loop. Claims are not currently
+coordinated atomically, so two dispatchers can select the same waiting talk
+and both run its state action. When several talks are waiting, inspect the
+journal for duplicate `Starting job` lines for the same talk.
+
+!!! bug "Multiple dispatchers can claim the same talk"
+
+    A waiting talk should be claimed by one dispatcher only. The current claim
+    update and pending-talk selection do not enforce that.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/52)
+
+Do not start more instances than the host has useful CPU capacity; extra
+dispatchers add database polling and memory use without increasing throughput.
 
 ## Roll back
 

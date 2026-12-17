@@ -19,7 +19,15 @@ $query_limit = 1;
 ```
 
 Each dispatcher claims at most one job per loop and commits before running
-the command, leaving work for the other instances.
+the command. The claim is not currently atomic against other dispatcher
+processes, so two instances can run the same state action.
+
+!!! bug "Multiple dispatchers can claim the same talk"
+
+    A waiting talk should be claimed by one dispatcher only. The current claim
+    update and pending-talk selection do not enforce that.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/52)
 
 Do not run more dispatchers than you have useful worker capacity.
 
