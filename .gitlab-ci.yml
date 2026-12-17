@@ -15,7 +15,7 @@ stages:
 
 js:test:
   stage: test
-  image: debian:testing
+  image: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/debian:testing
   before_script:
   - apt-get update
   - apt-get -y --no-install-recommends install nodejs node-nyc perl libmojolicious-perl node-jsdom node-jquery libjson-maybexs-perl
@@ -35,7 +35,7 @@ js:test:
 docs:mermaid:
   stage: test
   image:
-    name: minlag/mermaid-cli:12.0.0
+    name: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/minlag/mermaid-cli:12.0.0
     entrypoint: [""]
   script:
   - node docs/tools/check-mermaid.js
@@ -62,7 +62,7 @@ docs:mermaid:
     SREVIEWTEST_BUCKET: 'test'
     SREVIEW_COMMAND_TUNE: '{"bs1770gain":"0.5","inkscape":"0.9"}'
     JUNIT_OUTPUT_FILE: junit_output.xml 
-  image: $CI_JOB_NAME
+  image: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/$CI_JOB_NAME
   before_script:
   - |
     if [ ! -z "$NEEDS_ARCHIVE" ]
@@ -98,7 +98,7 @@ perl:5.36:
 
 test:committed:
   stage: test
-  image: perl:latest
+  image: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/perl:latest
   before_script:
   - apt-get update; apt-get -y --no-install-recommends install git ffmpeg libssh2-1-dev
   - cpanm ExtUtils::Depends https://cpan.metacpan.org/authors/id/E/ET/ETHER/Net-IDN-Encode-2.501-TRIAL.tar.gz
@@ -110,7 +110,7 @@ test:committed:
 
 docs:build:
   stage: build
-  image: python:3.13-slim
+  image: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/python:3.13-slim
   before_script:
   - apt-get update
   - apt-get -y --no-install-recommends install make perl libmojolicious-perl libmojolicious-plugin-openapi-perl libpod-markdown-perl libtext-format-perl libclass-type-enum-perl libyaml-libyaml-perl
@@ -126,7 +126,7 @@ docs:build:
 
 .deb: &deb
   stage: build
-  image: $CI_JOB_NAME
+  image: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/$CI_JOB_NAME
   before_script:
   - apt-get update; apt-get -y --no-install-recommends install devscripts equivs git build-essential cpanminus
   - if [ ! -z "$DEB_DEPENDS" ]; then apt-get -y --no-install-recommends install $DEB_DEPENDS; fi
@@ -164,7 +164,7 @@ debian:unstable:
   - debian:stable-backports
   services:
   - docker:dind
-  image: docker:latest
+  image: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/docker:latest
   variables:
     DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
@@ -221,7 +221,7 @@ docker:web:
 helm:build:
   stage: build
   image:
-    name: alpine/helm
+    name: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/alpine/helm
     entrypoint: [""]
   allow_failure: true
   before_script:
@@ -246,7 +246,7 @@ helm:build:
 
 release:helm:
    stage: release
-   image: debian:stable
+   image: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/debian:stable
    allow_failure: true
    needs:
    - helm:build
@@ -268,7 +268,7 @@ release:helm:
   when: manual
   services:
   - docker:dind
-  image: docker:latest
+  image: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/docker:latest
   script:
   - docker pull $CI_REGISTRY_IMAGE/${CI_JOB_NAME#*:}:git-$CI_COMMIT_SHORT_SHA
   - if [ $CI_COMMIT_REF_SLUG eq "main" ]; then TARGET=latest; else TARGET=$CI_COMMIT_REF_SLUG; fi
@@ -293,7 +293,7 @@ release:detect:
 
 pages:
   stage: release
-  image: debian:stable-slim
+  image: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/debian:stable-slim
   dependencies:
   - docs:build
   script:
@@ -310,7 +310,7 @@ pages:
 
 .dput: &dput
   stage: release
-  image: debian:stable
+  image: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/debian:stable
   allow_failure: true
   before_script:
   - apt-get update
@@ -335,7 +335,7 @@ dput:unstable:
   - debian:unstable
 
 validate:unstable:
-  image: debian:unstable
+  image: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/debian:unstable
   needs:
     - job: debian:unstable
       artifacts: true
@@ -379,7 +379,7 @@ validate:unstable:
 
 validate:stable-backports:
   extends: validate:unstable
-  image: debian:stable-backports
+  image: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/debian:stable-backports
   needs:
     - job: debian:stable-backports
       artifacts: true
@@ -388,7 +388,7 @@ validate:stable-backports:
 
 validate:testing:
   extends: validate:unstable
-  image: debian:testing
+  image: $CI_DEPENDENCY_PROXY_DIRECT_GROUP_IMAGE_PREFIX/debian:testing
   needs:
     - job: debian:testing
       artifacts: true
