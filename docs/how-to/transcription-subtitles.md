@@ -165,6 +165,14 @@ confirming no worker is still running.
   video container.
 - Tested on Debian 13 with SReview 0.12.0-1.
 
+!!! bug "Only .webm source extensions are handled"
+
+    The command currently strips the literal `.webm` suffix, so an MP4 source
+    expects `<slug>.mp4.vtt` while the transcriber writes `<slug>.vtt`. The
+    command then fails with `could not find ...vtt`.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/45)
+
 ## Related
 
 - [Transcription](../reference/media-processing/transcription.md)

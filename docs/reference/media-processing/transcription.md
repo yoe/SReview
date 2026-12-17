@@ -61,6 +61,14 @@ metacharacters.
 defaults to `webm`, which matches the default output profile. Transcription
 currently only supports transcribing from `.webm` files.
 
+!!! bug "Only .webm source extensions are handled"
+
+    The command currently strips the literal `.webm` suffix, so an MP4 source
+    expects `<slug>.mp4.vtt` while the transcriber writes `<slug>.vtt`. The
+    command then fails with `could not find ...vtt`.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/45)
+
 ## State setup
 
 Configure `transcribing => 'sreview-transcribe <%== $talkid %>'` in the
