@@ -296,8 +296,10 @@ and C<event/url> do not affect the imported talk.
 =head2 Known limitations
 
 The parser does not expose talk flags, C<extra_data>, or the C<filtered>
-attribute. Use a wrapper parser for filtering. It also does not expose room
-alternate/output names or track email/ID values.
+attribute. The C<filtered> wrapper parser is intended for filtering, but
+currently fails; see the metaparsers section of the schedule formats
+reference. It also does not expose room alternate/output names or track
+email/ID values.
 
 =head1 BUGS
 

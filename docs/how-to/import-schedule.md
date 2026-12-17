@@ -364,8 +364,9 @@ schedule source until the previous schedule and database are verified.
   element without `optout` is an error for that talk; Wafer's own export
   writes the field.
 - Pentabarf does not read talk flags or `extra_data`, and does not implement
-  the `filtered` attribute. Use the `filtered` wrapper parser if you need to
-  filter talks.
+  the `filtered` attribute. The `filtered` wrapper parser is intended for
+  filtering, but currently fails before importing; see
+  [metaparsers](../reference/schedule/index.md#metaparsers).
 - YAML supports one event per document, does not expose `extra_data`, and does
   not accept bare string rooms or tracks.
 - Tested on Debian 13 with SReview 0.11.1-1 and 0.12.0-1.

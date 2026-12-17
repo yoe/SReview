@@ -390,7 +390,8 @@ merged into the current talk flags on re-import.
 
 =item C<filtered> (optional)
 
-Not implemented by this parser. Use the C<filtered> wrapper parser instead.
+Not implemented by this parser. The C<filtered> wrapper parser is intended
+for this; see the metaparsers section of the schedule formats reference.
 
 =back
 
@@ -522,8 +523,9 @@ the YAML file is not automatically cleared from the talk.
 
 =item *
 
-The parser does not implement the C<filtered> attribute. Use
-L<SReview::Schedule::Filtered> as a wrapper parser if filtering is needed.
+The parser does not implement the C<filtered> attribute. The
+L<SReview::Schedule::Filtered> wrapper parser is intended for filtering, but
+currently fails; see the metaparsers section of the schedule formats reference.
 
 =item *
 

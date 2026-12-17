@@ -30,11 +30,24 @@ rather than reading a schedule format themselves.
 | `schedule_format` | Parser | Purpose |
 |---|---|---|
 | `multi` | `SReview::Schedule::Multi` | Creates additional copies of each event or talk with configurable prefixes, suffixes, and talk options. Use it when multiple things must be done per talk; for example, an introductory video that is reviewed separately from the main recording can be represented as a second copy of every talk. |
-| `filtered` | `SReview::Schedule::Filtered` | Wraps another parser and filters its talks by matching talk attributes. |
+| `filtered` | `SReview::Schedule::Filtered` | Wraps another parser and filters its talks by matching talk attributes. Currently fails before importing; see the bug below. |
 
 Metaparsers are configured with a base parser and its options, plus their own
 wrapper-specific options. They are a separate layer from the input formats;
 do not treat them as competing file formats.
+
+`SReview::Schedule::WithShadow::_load_events` calls `$self->eventtype`, but
+`WithShadow` defines the attribute as `event_type`. `Filtered` inherits that
+method, so it dies before reading the base schedule. `Multi` overrides
+`_load_events` and uses the correct accessor, so it is not affected.
+
+!!! bug "The `filtered` metaparser cannot load a schedule"
+
+    `WithShadow::_load_events` should call `$self->event_type`. The `filtered`
+    parser currently dies with `Can't locate object method "eventtype"` before
+    importing any event.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/54)
 
 ## Writing a custom parser
 

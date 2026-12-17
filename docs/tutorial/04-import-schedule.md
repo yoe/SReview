@@ -225,9 +225,8 @@ event names still need to agree. The [Reference](../reference/index.md) will
 document each parser's options and fields.
 
 The YAML parser ignores fields it does not implement. In particular,
-`filtered` is not a YAML filtering field; use the filtered parser when you
-need filtering. Speaker `id` values are also ignored by the YAML parser at
-the moment.
+`filtered` is not a YAML filtering field. Speaker `id` values are also
+ignored by the YAML parser at the moment.
 
 ## Exercise
 
