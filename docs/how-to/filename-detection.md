@@ -174,8 +174,18 @@ Issuing rollback() due to DESTROY without explicit disconnect() of DBD::Pg::db h
 
 `sreview-detect` exits non-zero and rolls back the transaction. No
 `raw_files` rows are stored, including for valid files processed earlier in
-the same run. Make the file valid or remove it before running detection
-again.
+the same run. A zero-byte file is usually still being written, and the next
+scheduled run detects it once the recording is complete. If the recording
+was aborted and the file stays empty, every run aborts until the file is
+removed.
+
+!!! note "Skipping an unprobeable file is planned"
+
+    Detection should skip a file whose asset cannot be constructed, report it,
+    and commit the valid files from the same run. The empty file would then be
+    retried on the next run.
+
+    [Implementation is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/53)
 
 ## Verify
 

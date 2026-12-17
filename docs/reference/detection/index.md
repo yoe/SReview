@@ -23,12 +23,21 @@ For each file in the input collection:
 7. After all files, update `talks.progress` for talks in
    `waiting_for_files`.
 
-A file that does not match `parse_re` is ignored. A new file whose duration
-cannot be probed is skipped. This usually means the file is very recent and
-does not yet contain enough valid media data for `Media::Convert::Asset` to
-determine a duration. The next detection run probes it again. Skipping it
-lets `sreview-detect` continue with the other files instead of aborting the
-whole run; this is normally temporary, not a problem.
+A file that does not match `parse_re` is ignored. A zero-byte file that
+matches the pattern currently aborts the run and rolls back the transaction,
+including valid files processed earlier. Such a file is usually still being
+written; the next scheduled run detects it once the recording is complete.
+If the recording was aborted and the file stays empty, every run aborts and
+rolls back until the file is removed. A file whose duration probe fails after
+the asset is constructed is skipped and retried on the next run.
+
+!!! note "Skipping an unprobeable file is planned"
+
+    Detection should skip a file whose asset cannot be constructed, report it,
+    and commit the valid files from the same run. The empty file would then be
+    retried on the next run.
+
+    [Implementation is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/53)
 
 ## Configuration
 
