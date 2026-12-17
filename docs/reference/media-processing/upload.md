@@ -113,6 +113,9 @@ In sync mode, the extensions come from `sync_extensions` instead.
   store the log in the collection;
 - `all`: both of the above.
 
+`output` and `all` apply in every mode. In upload mode they run before
+`transcribing`, so the output file is gone when `sreview-transcribe` needs it.
+
 Cleanup is performed by the upload command, not by the dispatcher.
 
 ## Configuration

@@ -63,6 +63,10 @@ it there.
 
 Cleanup runs after the actions and before progress is set to `done`.
 
+If the action list for the current mode is empty, the command exits before
+cleanup. Configure `upload_actions`, `sync_actions`, or `remove_actions` if you
+rely on cleanup.
+
 !!! bug "Action failures do not stop cleanup"
 
     `sreview-upload` currently ignores action exit status. Cleanup still runs
@@ -71,17 +75,16 @@ Cleanup runs after the actions and before progress is set to `done`.
 
     [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/38)
 
-!!! note "Actions must be configured"
-
-    The command exits before cleanup when the action list for the current
-    mode is empty. Configure `upload_actions`, `sync_actions`, or
-    `remove_actions` if you rely on cleanup.
-
-!!! warning "Output cleanup is not limited to upload mode"
+!!! warning "Output cleanup runs in every mode"
 
     The intermediate half of cleanup runs only in upload mode. The output
     half is checked in every mode, so `cleanup = output` or `all` also
     removes the files processed by sync and remove actions.
+
+    In upload mode, cleanup runs before `transcribing`. With
+    `cleanup = output` or `all`, the output file is removed before
+    transcription, so `sreview-transcribe` has no source file. That
+    combination is probably not usable with transcription.
 
 ## Removal flow
 
@@ -131,6 +134,14 @@ published video, which may be outside the output collection entirely.
 | `accessmethods` | `{"input":"direct","output":"direct","intermediate":"direct"}` | Access methods for the collections. |
 | `remove_actions` | `echo` placeholder | Commands that unpublish an output file. |
 | `published_headers`, `eventurl_format` | _unset_ | Used by the dispatcher to confirm removal. |
+
+!!! note "Skipping upload-mode cleanup is planned"
+
+    An option to leave output files in place after upload mode is planned, so
+    transcription can read them and cleanup can run later in sync or remove
+    mode.
+
+    [Implementation is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/48)
 
 ## Common failures
 
