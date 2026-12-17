@@ -67,6 +67,13 @@ L<SReview::Files::Access::Base/delete> method that calls L<unlink>, and
 of the L<SReview::Files::Access::Base/valid_path_filename> method that
 returns the value of the L<SReview::Files::Base/url> property.
 
+=head1 BUGS
+
+C<store_file> marks the file as stored without checking that the destination
+exists. A failed copy can therefore be reported as a successful store.
+
+See L<issue 56|https://salsa.debian.org/debconf-video-team/sreview/-/issues/56>.
+
 =head1 SEE ALSO
 
 L<SReview::Files::Base>, L<SReview::Files::Access::Base>

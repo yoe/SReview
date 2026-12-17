@@ -140,6 +140,15 @@ Move a file from C<input> to C<pub>, renaming it in the process:
 The C<publish> collection in the first example must be defined in both
 C<extra_collections> and C<accessmethods>.
 
+=head1 BUGS
+
+The B<--move> option deletes the source after C<copy> and C<store_file>
+without checking whether the destination was written. With C<direct> access,
+a failed copy can remove the source and leave no destination file. The copy
+result and destination should be verified before the source is deleted.
+
+See L<issue 56|https://salsa.debian.org/debconf-video-team/sreview/-/issues/56>.
+
 =head1 SEE ALSO
 
 L<sreview-config>, L<SReview::Files::Factory>,

@@ -262,7 +262,10 @@ sreview-copy -i output -o publish -f testevent/main/2026-06-01/talk.webm
 ```
 
 The destination keeps the source relative name unless `--targetname` is
-given. `--move` deletes the source after the copy. The `pub` name in
+given. `--move` deletes the source after `store_file` returns. A failed
+destination write can currently remove the source without writing a
+destination file; see
+[Move a collection](../../how-to/move-collection.md). The `pub` name in
 `sreview-copy` refers to the intermediate collection.
 
 ## 6. Publishing the output

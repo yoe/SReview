@@ -145,12 +145,14 @@ destination storage is tight, because it avoids keeping two full copies. It
 does not verify the copied contents, though: `sreview-copy` does not compare
 the source and destination before deleting.
 
-!!! warning "`--move` can delete the source after a failed copy"
+!!! bug "`--move` can delete the source after a failed copy"
 
     A destination write failure can leave the source deleted and the
-    destination missing. Do not use `--move` while another operation still
-    needs the source. Copy first, verify the destination, and delete the
-    source separately.
+    destination missing. `sreview-copy` should check the copy result and the
+    destination before deleting the source. Until then, copy first, verify the
+    destination, and delete the source separately.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/56)
 
 When in doubt, copy first and delete the source manually after verification.
 
