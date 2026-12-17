@@ -166,6 +166,18 @@ Configure `injecting => 'sreview-inject-job <%== $talkid %>'` in the
 looks up the uploaded file in `inject_collection` through `raw_files`. It
 passes `--audionormal` unless the talk's `keep_audio` flag is true.
 
+If `sreview-inject` exits non-zero, `sreview-inject-job` should report the
+failure, set progress to `failed`, record the error in `commentlog`, and exit
+non-zero.
+
+!!! bug "sreview-inject-job ignores the exit status of sreview-inject"
+
+    The helper currently runs `sreview-inject` with `system` and does not
+    check the result. A failed injection is not reported and the talk is not
+    marked failed.
+
+    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/43)
+
 ## Effects on later stages
 
 - `sreview-cut` refuses to re-cut an injected talk. It sets progress to

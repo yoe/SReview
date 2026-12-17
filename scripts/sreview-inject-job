@@ -35,7 +35,10 @@ C<--audionormal>. If the flag is true, the uploaded audio is preserved. See
 L<SReview::Talk/flags> for the flag accessors.
 
 The command does not update the talk state itself; L<sreview-inject>
-performs the state and progress updates for the injection.
+performs the state and progress updates for the injection. If
+C<sreview-inject> exits non-zero, C<sreview-inject-job> should report the
+failure, set progress to C<failed>, record the error in C<commentlog>, and
+exit non-zero.
 
 =head1 ARGUMENTS
 
@@ -99,6 +102,14 @@ Run the injection job for talk 42, which must be in the C<injecting> state:
 A typical dispatcher state action for injection is:
 
   sreview-inject-job <%== $talkid %>
+
+=head1 BUGS
+
+C<sreview-inject-job> currently runs C<sreview-inject> with C<system> and
+does not check the result. A failed injection is not reported and the talk is
+not marked failed.
+
+See L<issue 43|https://salsa.debian.org/debconf-video-team/sreview/-/issues/43>.
 
 =head1 SEE ALSO
 
