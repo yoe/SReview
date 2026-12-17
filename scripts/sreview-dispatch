@@ -111,6 +111,14 @@ The database ID of the talk to work on
 The value of the C<script_output> configuration item, i.e., where to
 redirect output to.
 
+=item <%== $room %>
+
+The name of the room in which the talk was recorded.
+
+=item <%== $length %>
+
+The scheduled length of the talk, in seconds.
+
 =back
 
 =cut
@@ -144,6 +152,25 @@ SReview, the dispatcher would run things for every event in the
 database; since version 0.4 this is no longer the case. This allows
 multiple instances of SReview to exist on the same host, sharing the
 same database if wanted.
+
+=item dispatch_require_flags, dispatch_ignore_flags
+
+Optional arrays of talk flags used to select which talks this dispatcher
+handles. A talk must have all required flags and none of the ignored flags.
+
+These options support targeted repairs of a subset of talks. Set
+C<dispatch_ignore_flags> in the normal dispatcher configuration to exclude
+talks carrying a particular flag, then run a separate dispatcher with its own
+configuration file and C<dispatch_require_flags> set to that flag. The second
+dispatcher handles only the affected talks, for example by running a
+C<fixuping> action or using C<sreview-skip> strategically, without disturbing
+normal processing of the rest of the system.
+
+=item published_headers, eventurl_format
+
+When both are configured, the dispatcher polls the published URL for talks
+in the C<publishing> and C<removing> states and waits for the configured
+HTTP status and headers before advancing them.
 
 =cut
 
@@ -217,6 +244,12 @@ stderr and a file for stdout for each script run.
 
 	sleep 10;
 }
+
+=head1 SEE ALSO
+
+L<sreview-config>, L<sreview-cut>, L<sreview-previews>, L<sreview-transcode>,
+L<sreview-upload>, L<SReview::Dispatch>, L<SReview::Talk>,
+L<SReview::Talk::State>
 
 =head1 BUGS
 

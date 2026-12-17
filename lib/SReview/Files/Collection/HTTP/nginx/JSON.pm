@@ -34,3 +34,19 @@ sub _probe_children {
 
 	return $return;
 }
+
+__END__
+
+=head1 NAME
+
+SReview::Files::Collection::HTTP::nginx::JSON - HTTP collection with nginx JSON listings
+
+=head1 DESCRIPTION
+
+Discovers files through an nginx JSON autoindex response. It is read-only and does not create files.
+
+=head1 SEE ALSO
+
+L<SReview::Files::Access::Base>, L<SReview::Files::Collection::Base>, L<SReview::Files::Factory>
+
+=cut

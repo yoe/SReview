@@ -40,7 +40,7 @@ sreview-notranscode TALKID
 
 =head1 DESCRIPTION
 
-C<sreview-transcode> performs the following actions:
+C<sreview-notranscode> performs the following actions:
 
 =over
 
@@ -50,10 +50,12 @@ Look up the talk with id TALKID in the database.
 
 =item *
 
-Copy the talk's "preview" video into the output directory under the correct
-name
+Copy the talk's preview video into the output directory under the correct
+name.
 
 =back
+
+The preview is required. C<main.mkv> is not used as the source.
 
 sreview-notranscode can be used in situations where SReview is only used
 as an upload system for videos that are injected with sreview-inject
@@ -62,7 +64,7 @@ necessary.
 
 =head1 CONFIGURATION
 
-C<sreview-transcode> considers the following configuration values:
+C<sreview-notranscode> considers the following configuration values:
 
 =over
 
@@ -147,9 +149,14 @@ foreach my $subdir(@{$config->get('output_subdirs')}) {
 }
 my $relprefix = join('/', @elems);
 
+=item accessmethods
+
+Selects the file access implementations for the input, intermediate, and
+output collections.
+
 =item preview_exten
 
-The extension of the preview video, as well as the output video
+The extension of the preview video, as well as the output video.
 
 =cut
 
@@ -167,10 +174,20 @@ $dbh = DBI->connect($config->get('dbistring'), '', '') or die "Could not reconne
 
 $dbh->prepare("UPDATE talks SET progress = 'done' WHERE id = ?")->execute($talkid);
 
+=back
+
+=head1 BUGS
+
+The intended source is the cut's C<main.mkv>. If C<sreview-previews> had to
+transcode the cut, publishing the preview can be lower quality than the cut
+source.
+
+See L<issue 37|https://salsa.debian.org/debconf-video-team/sreview/-/issues/37>.
+
 =head1 SEE ALSO
 
 L<sreview-cut>, L<sreview-previews>, L<sreview-skip>, L<sreview-config>,
-L<Media::Convert::Asset::ProfileFactory>, L<SReview::Talk>, L<Mojo::Template>.
-L<sreview-transcode>
+L<sreview-inject>, L<sreview-transcode>, L<SReview::Talk>,
+L<SReview::Files::Factory>
 
 =cut

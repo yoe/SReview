@@ -62,3 +62,19 @@ sub delete {
 no Moose;
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Files::Access::S3 - S3-compatible object access
+
+=head1 DESCRIPTION
+
+Reads, writes, deletes, and probes one object in an S3-compatible bucket through Net::Amazon::S3.
+
+=head1 SEE ALSO
+
+L<SReview::Files::Access::Base>, L<SReview::Files::Collection::Base>, L<SReview::Files::Factory>
+
+=cut

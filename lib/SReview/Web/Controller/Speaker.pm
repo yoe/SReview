@@ -87,3 +87,49 @@ sub delete {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::Speaker - speaker API operations
+
+=head1 DESCRIPTION
+
+Implements the speaker endpoints declared in the OpenAPI specification.
+
+=head1 ACTIONS
+
+=head2 listByTalk
+
+Return the speakers linked to a talk.
+
+=head2 search
+
+Search speakers by name or email substring.
+
+=head2 getByUpstream
+
+Return a speaker by upstream ID.
+
+=head2 add
+
+Insert a speaker.
+
+=head2 update
+
+Update a speaker by ID.
+
+=head2 getById
+
+Return one speaker.
+
+=head2 delete
+
+Delete a speaker by ID.
+
+=head1 SEE ALSO
+
+L<SReview::API>, L<SReview::API::Helpers>, L<SReview::Talk>, L<SReview::Web>
+
+=cut

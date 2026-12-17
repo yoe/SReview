@@ -13,6 +13,221 @@ use SReview::Talk;
 use feature 'signatures';
 no warnings 'experimental::signatures';
 
+=head1 NAME
+
+sreview-upload - run upload, sync, or remove actions for a talk
+
+=head1 SYNOPSIS
+
+sreview-upload I<TALKID> [I<PREFIX>]
+
+=head1 DESCRIPTION
+
+C<sreview-upload> runs the configured file actions for a talk. The optional
+I<PREFIX> selects the mode and the state transition:
+
+=over 4
+
+=item C<upload> (default)
+
+Move the talk to the C<uploading> state and run C<upload_actions> for each
+output profile.
+
+=item C<sync>
+
+Move the talk to the C<syncing> state and run C<sync_actions> for each
+extension listed in C<sync_extensions>.
+
+=item C<remove>
+
+Move the talk to the C<remove> state and run C<remove_actions> for each
+output profile.
+
+=back
+
+If the relevant action list is empty, the command exits without doing
+anything. Otherwise it locates the talk's output files through the output
+collection, runs the actions, optionally removes intermediate and/or output
+files according to C<cleanup>, and marks the talk's progress as C<done>. It
+does not change the talk state to C<done>; the state transition is handled by
+the dispatcher and the state scripts.
+
+The output path is built from C<output_subdirs> (by default the event, room,
+and date), followed by the talk slug and the extension for each output
+profile. In C<sync> mode the extensions come from C<sync_extensions> instead.
+
+Each action is an array of command components. Every component is rendered
+as a Mojo::Template with these variables:
+
+=over 4
+
+=item C<file>
+
+The path returned by the
+L<SReview::Files::Access::Base/valid_path_filename> method on the file
+object. The file object is an L<SReview::Files::Access::Base> subclass. For
+direct file access this is the normal path. For an access method that
+downloads the file, this is a path below a temporary directory. As required
+by C<valid_path_filename>, that path ends in the file's full relative name.
+An action such as C<rsync -avR> can therefore preserve the collection layout
+when it uses the relative portion of the path; if the path is a temporary
+symlink, the action must follow it (for example, with C<rsync -L>).
+
+=item C<relative_file>
+
+The file's L<SReview::Files::Access::Base/relname> within the collection.
+
+=item C<base>
+
+The file's L<SReview::Files::Access::Base/basepath>. For direct access this
+is the collection's base path. For an access method that downloads files,
+this is the base path reported by that implementation; it may be the
+temporary download directory or the remote collection path.
+
+=item C<talk>
+
+The L<SReview::Talk> object for the talk.
+
+=back
+
+Commands are executed without a shell.
+
+=head1 ARGUMENTS
+
+=over 4
+
+=item I<TALKID>
+
+Numeric database ID of the talk. Required.
+
+=item I<PREFIX>
+
+One of C<upload>, C<sync>, or C<remove>. Defaults to C<upload>.
+
+=back
+
+=head1 ACTIONS
+
+=over 4
+
+=item C<upload_actions>
+
+Commands to publish the final output files. The default is a single
+C<echo> command.
+
+=item C<sync_actions>
+
+Commands to synchronize files with an external location. The extensions
+are controlled by C<sync_extensions>.
+
+=item C<remove_actions>
+
+Commands to remove or unpublish output files.
+
+=back
+
+=head1 CONFIGURATION
+
+=over 4
+
+=item C<dbistring>
+
+Database connection string. Required.
+
+=item C<event>
+
+Event to which the talk belongs. Required.
+
+=item C<upload_actions>, C<sync_actions>, C<remove_actions>
+
+Arrays of command arrays for each mode.
+
+=item C<output_profiles>, C<output_subdirs>, C<extra_profiles>
+
+Determine the output files and their relative paths.
+
+=item C<sync_extensions>
+
+File extensions to process in C<sync> mode.
+
+=item C<cleanup>
+
+Controls whether intermediate and/or output files are removed after
+processing. Values are C<all>, C<previews>, C<output>, or C<none>. The
+default is C<none>. In C<upload> mode, C<all> and C<previews> remove the
+intermediate main, pre, post, and audio files. C<all> and C<output> remove
+the output files for every mode, and also remove multipass logs when the
+output collection uses the C<direct> access method.
+
+=item C<inputglob>, C<pubdir>, C<outputdir>, C<accessmethods>
+
+Locate the input, intermediate, and output collections.
+
+=back
+
+=head1 EXAMPLES
+
+Publish talk 42 using C<upload_actions>:
+
+  sreview-upload 42
+
+Synchronize the configured extensions for talk 42:
+
+  sreview-upload 42 sync
+
+Run the removal actions for talk 42:
+
+  sreview-upload 42 remove
+
+A minimal upload action that preserves the C<output_subdirs> path on a web
+server:
+
+  $upload_actions = [
+    [ 'rsync', '-avR', '<%== $base %>/./<%== $relative_file %>',
+      'webserver:/srv/video/' ],
+  ];
+
+Here C<$base> is the output collection's base path and C<$relative_file> is
+the output file's L<SReview::Files::Access::Base/relname>, which includes the
+event, room, date, and other configured C<output_subdirs>. The C</./> marker
+in the source tells C<rsync -R> where to start the preserved relative path, so
+the file is created as
+F</srv/video/EVENT/ROOM/DATE/TALK.EXT> instead of directly under
+F</srv/video/>. On rsync versions that support it, C<--mkpath> can create the
+base destination path if it does not exist yet.
+
+The same command works when C<$base> is the temporary directory for a
+downloaded file, provided the action follows the temporary symlink; for
+C<rsync>, add C<-L> or C<--copy-links>. In that case C<$relative_file> keeps
+the event, room, date, and slug path below it. The C</./> marker tells
+C<rsync -R> to start the preserved path after the temporary directory.
+
+The example uses the output file's C<relname> through C<$relative_file>.
+L<SReview::Talk/relative_name> is a different, nonce-based path used for
+intermediate files and should not be used for output uploads.
+
+The default C<upload_actions> in L<SReview::Config::Common> is an C<echo>
+command. It does not copy files or preserve paths; it is only a placeholder
+that shows which file would be processed.
+
+=head1 BUGS
+
+C<sreview-upload> currently runs each action with C<system> and ignores the
+exit status. A failed upload, sync, or remove action does not stop the run,
+does not prevent cleanup, and still leaves progress C<done>. It should stop,
+skip cleanup, and leave progress C<failed>.
+
+See L<issue 38|https://salsa.debian.org/debconf-video-team/sreview/-/issues/38>.
+
+=head1 SEE ALSO
+
+L<sreview-transcode>, L<sreview-notranscode>, L<sreview-copy>,
+L<SReview::Files::Factory>, L<SReview::Files::Collection::Base>,
+L<SReview::Files::Access::Base>, L<SReview::Talk>,
+L<SReview::Config::Common>, L<Mojo::Template>
+
+=cut
+
 my $config = SReview::Config::Common::setup;
 
 my $dbh = DBI->connect($config->get('dbistring'), '', '') or die "Cannot connect to database!";

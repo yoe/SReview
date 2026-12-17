@@ -160,3 +160,44 @@ sub update {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::Inject - recording injection page
+
+=head1 DESCRIPTION
+
+Renders the injection page and processes uploaded replacement recordings. The
+talk is identified by ID or nonce. A non-administrator can upload when
+C<can_inject> is set and the talk is in C<preview> or earlier, or in C<broken>
+or later. Non-administrator uploads are not allowed while the talk is
+C<injecting>; administrators can upload in any state.
+
+=head1 ACTIONS
+
+=head2 view
+
+Load the talk and render the injection page, the done page, or an error page
+depending on state, administrator access, and the C<can_inject> flag.
+
+=head2 update
+
+Process the uploaded file, store it in the configured injection collection, and
+start the injection workflow.
+
+=head1 BUGS
+
+The upload path currently accepts C<preview> and earlier talks without
+checking C<can_inject>, and still accepts uploads while the talk is
+C<injecting>.
+
+See L<issue 33|https://salsa.debian.org/debconf-video-team/sreview/-/issues/33>.
+
+=head1 SEE ALSO
+
+L<SReview::Talk>, L<SReview::Files::Factory>, L<SReview::Access>,
+L<sreview-inject>, L<SReview::Web>
+
+=cut

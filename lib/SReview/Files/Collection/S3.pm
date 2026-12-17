@@ -75,3 +75,19 @@ sub _create {
 no Moose;
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Files::Collection::S3 - S3-compatible object collection
+
+=head1 DESCRIPTION
+
+Lists and creates objects in an S3-compatible bucket and uses SReview::Files::Access::S3 for individual objects.
+
+=head1 SEE ALSO
+
+L<SReview::Files::Access::Base>, L<SReview::Files::Collection::Base>, L<SReview::Files::Factory>
+
+=cut

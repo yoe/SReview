@@ -175,3 +175,52 @@ sub talksByState {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::Event - event API operations
+
+=head1 DESCRIPTION
+
+Implements the event endpoints declared in the OpenAPI specification. The
+controller is selected by the C<x-mojo-to> mapping in L<SReview::API>.
+
+=head1 ACTIONS
+
+=head2 add
+
+Insert an event from the JSON request body.
+
+=head2 update
+
+Update an event by ID.
+
+=head2 delete
+
+Delete an event by ID.
+
+=head2 getById
+
+Return one event.
+
+=head2 list
+
+Return all events.
+
+=head2 overview
+
+Return the overview rows for an event. Fields depend on anonymous-review mode
+and administrator status.
+
+=head2 talksByState
+
+Return the talks in an event that are in the requested state.
+
+=head1 SEE ALSO
+
+L<SReview::API>, L<SReview::API::Helpers>, L<SReview::Talk>,
+L<SReview::Web>
+
+=cut

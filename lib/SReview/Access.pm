@@ -21,3 +21,31 @@ sub admin_for($$) {
 		}
 	}
 }
+
+__END__
+
+=head1 NAME
+
+SReview::Access - authorization helpers for the web application
+
+=head1 DESCRIPTION
+
+C<SReview::Access> provides the administrator and room-scope checks used by
+the web controllers. It is a small helper module, not a user-management API.
+
+=head1 FUNCTIONS
+
+=head2 admin_for($c, $talk)
+
+Return true when the current session may administer the talk. A session with
+the administrator flag always passes. Otherwise, a logged-in user passes when
+the user's room matches the talk's room. Returns false when neither condition
+matches.
+
+The caller is a Mojolicious controller with a database handle and session;
+the talk is an L<SReview::Talk> object.
+
+=head1 SEE ALSO
+
+L<SReview::Web>, L<SReview::Web::Controller::Review>,
+L<SReview::Web::Controller::Finalreview>, L<SReview::Talk>

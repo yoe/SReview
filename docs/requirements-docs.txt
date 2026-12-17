@@ -1,0 +1,6 @@
+# Pinned documentation build dependencies.
+# Install with: python3 -m pip install -r docs/requirements-docs.txt
+mkdocs==1.6.1
+mkdocs-material==9.8.2
+pymdown-extensions==13.1.2
+markdown==3.11.4

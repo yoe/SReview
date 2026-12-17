@@ -239,6 +239,60 @@ sub describe {
 	return $self->{defs}{$conf}{doc};
 }
 
+=head2 $config->definitions
+
+Return a hash reference describing every configuration value that has
+been defined. The keys are the configuration names; each value is a hash
+reference with the following keys:
+
+=over
+
+=item C<doc>
+
+The documentation string passed to C<define>.
+
+=item C<default>
+
+The default value passed to C<define>.
+
+=item C<computed>
+
+True if the value has a computed default through C<define_computed>.
+
+=item C<deprecated>
+
+True if the value is a deprecated alias.
+
+=item C<instead>
+
+For a deprecated alias, the name of the replacement configuration value.
+
+=back
+
+This method is intended for documentation generators and administrative
+tools. It does not finalize the configuration definitions and does not
+return the currently configured values.
+
+=cut
+
+sub definitions {
+	my $self = shift;
+	my %rv;
+
+	foreach my $name(keys %{$self->{defs}}) {
+		my $def = $self->{defs}{$name};
+		$rv{$name} = {
+			doc => $def->{doc},
+			default => $def->{default},
+			computed => exists($def->{sub}) ? 1 : 0,
+			deprecated => $def->{deprecated} ? 1 : 0,
+			instead => $def->{instead},
+		};
+	}
+
+	return \%rv;
+}
+
 =head2 $config->dump
 
 Return a string describing the whole configuration.

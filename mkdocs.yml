@@ -1,0 +1,259 @@
+site_name: SReview documentation
+site_description: Documentation for SReview, a video review and transcoding system.
+site_url: !ENV [DOCS_SITE_URL, "https://debconf-video-team.pages.debian.net/sreview/"]
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+
+exclude_docs: |
+  Makefile
+  requirements-docs.txt
+  tools/
+  examples/
+  _config.yml
+  index.html
+  installation.html
+  production.html
+  components.html
+  internal-api.html
+
+repo_url: https://salsa.debian.org/debconf-video-team/sreview
+repo_name: debconf-video-team/sreview
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.prune
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.tabs.link
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets:
+      base_path:
+        - docs
+      check_paths: true
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - TL;DR:
+      - Overview: quickstart/index.md
+      - Docker quickstart: quickstart/docker.md
+      - Debian package quickstart: quickstart/debian.md
+      - Cheat sheet: quickstart/cheat-sheet.md
+  - Tutorial:
+      - Overview: tutorial/index.md
+      - 1. What is SReview?: tutorial/01-what-is-sreview.md
+      - 2. Set up a lab: tutorial/02-lab-setup.md
+      - 3. Create an event, room, and admin user: tutorial/03-config-event-admin.md
+      - 4. Import a schedule: tutorial/04-import-schedule.md
+      - 5. Add recordings and run detection: tutorial/05-recordings-detection.md
+      - 6. Cutting and previews: tutorial/06-cutting-previews.md
+      - 7. Reviewing a talk in the web interface: tutorial/07-review-web-ui.md
+      - 8. Transcoding and publishing: tutorial/08-transcoding-publishing.md
+      - 9. Administration: tutorial/09-administration.md
+      - 10. Running the system: tutorial/10-running-the-system.md
+      - 11. Adapting to a real event: tutorial/11-adapting-to-a-real-event.md
+  - Reference:
+      - Overview: reference/index.md
+      - Concepts:
+          - Architecture and data model: reference/concepts/architecture.md
+          - Glossary: reference/concepts/glossary.md
+      - Files and collections: reference/files/index.md
+      - Schedule formats:
+          - Overview: reference/schedule/index.md
+          - YAML: reference/schedule/yaml.md
+          - Pentabarf XML: reference/schedule/penta.md
+          - Wafer: reference/schedule/wafer.md
+      - Detection: reference/detection/index.md
+      - Media processing:
+          - Overview: reference/media-processing/index.md
+          - Cutting: reference/media-processing/cutting.md
+          - Previews: reference/media-processing/previews.md
+          - Transcoding: reference/media-processing/transcoding.md
+          - No-transcode output: reference/media-processing/notranscode.md
+          - Upload and publishing: reference/media-processing/upload.md
+          - Cleanup and removal: reference/media-processing/cleanup.md
+          - Injection: reference/media-processing/injection.md
+          - Transcription: reference/media-processing/transcription.md
+          - Encoding profiles: reference/media-processing/profiles.md
+      - Templates:
+          - Overview: reference/templates/index.md
+          - Metadata templates: reference/templates/metadata-templates.md
+          - Email templates: reference/templates/email-templates.md
+      - Notifications: reference/notifications/index.md
+      - Web interface:
+          - Routes: reference/web-ui/routes.md
+          - Reviewing a talk: reference/web-ui/review-workflow.md
+          - Review troubleshooting: reference/web-ui/review-troubleshooting.md
+          - Volunteer workflow: reference/web-ui/volunteer-workflow.md
+          - Final review: reference/web-ui/final-review.md
+          - Authentication: reference/web-ui/authentication.md
+      - Deployment:
+          - Debian packages: reference/deployment/debian-packages.md
+          - Docker: reference/deployment/docker.md
+          - Systemd services and cron: reference/deployment/systemd.md
+          - Grid Engine: reference/deployment/gridengine.md
+          - Kubernetes and OpenShift: reference/deployment/kubernetes.md
+          - Reverse proxy: reference/deployment/reverse-proxy.md
+          - Storage layouts: reference/deployment/storage-layouts.md
+          - Storage sizing: reference/deployment/storage-sizing.md
+          - Scaling and multiple hosts: reference/deployment/scaling.md
+      - Operations:
+          - Backup and restore: reference/operations/backup-restore.md
+          - Disaster recovery: reference/operations/disaster-recovery.md
+          - Monitoring and health checks: reference/operations/monitoring.md
+          - Security: reference/operations/security.md
+          - Production examples: reference/operations/production-examples.md
+          - Upgrades and migrations: reference/operations/upgrades.md
+      - Database:
+          - Access and common queries: reference/database/index.md
+          - Schema: reference/database/schema.md
+          - Released metadata: reference/web-ui/released-metadata.md
+      - Configuration:
+          - Sources and precedence: reference/configuration/index.md
+          - Dispatch and scheduling: reference/configuration/dispatch-and-scheduling.md
+          - Cutting and audio: reference/configuration/cutting-and-audio.md
+          - Paths and storage: reference/configuration/paths-and-storage.md
+          - All options: reference/configuration/all-options.md
+      - State machine: reference/state-machine.md
+      - Command-line tools:
+          - Overview: reference/cli/index.md
+          - sreview-autoreview: reference/cli/sreview-autoreview.md
+          - sreview-config: reference/cli/sreview-config.md
+          - sreview-copy: reference/cli/sreview-copy.md
+          - sreview-cut: reference/cli/sreview-cut.md
+          - sreview-detect: reference/cli/sreview-detect.md
+          - sreview-dispatch: reference/cli/sreview-dispatch.md
+          - sreview-import: reference/cli/sreview-import.md
+          - sreview-inject: reference/cli/sreview-inject.md
+          - sreview-inject-job: reference/cli/sreview-inject-job.md
+          - sreview-keys: reference/cli/sreview-keys.md
+          - sreview-notify: reference/cli/sreview-notify.md
+          - sreview-notranscode: reference/cli/sreview-notranscode.md
+          - sreview-previews: reference/cli/sreview-previews.md
+          - sreview-reply: reference/cli/sreview-reply.md
+          - sreview-skip: reference/cli/sreview-skip.md
+          - sreview-titles: reference/cli/sreview-titles.md
+          - sreview-transcode: reference/cli/sreview-transcode.md
+          - sreview-transcribe: reference/cli/sreview-transcribe.md
+          - sreview-upload: reference/cli/sreview-upload.md
+          - sreview-user: reference/cli/sreview-user.md
+  - How-to guides:
+      - Overview: how-to/index.md
+      - Install on a single host: how-to/install-single-host.md
+      - Put SReview behind TLS: how-to/tls-reverse-proxy.md
+      - Configure systemd services and cron: how-to/systemd-cron.md
+      - Configure multiple dispatchers without a DRM: how-to/multiple-dispatchers.md
+      - Set up a Grid Engine DRM: how-to/gridengine-drm.md
+      - Configure shared NFS storage: how-to/nfs-storage.md
+      - Configure S3-compatible object storage: how-to/s3-storage.md
+      - Import a schedule: how-to/import-schedule.md
+      - Configure filename detection: how-to/filename-detection.md
+      - Force a raw-file reprobe: how-to/reprobe-raw-files.md
+      - Fix timezone or start-time mismatches: how-to/timezone-mismatch.md
+      - Enable anonymous reviews: how-to/anonymous-reviews.md
+      - Set up volunteer reviewers: how-to/volunteer-reviewers.md
+      - Configure notifications: how-to/notifications.md
+      - Manage talk review states: how-to/manage-review-states.md
+      - Unpublish a video after final review: how-to/unpublish-video.md
+      - Add an apology slide: how-to/apology-slide.md
+      - Configure opening and closing credits: how-to/opening-closing-credits.md
+      - Publish cut or injected files directly: how-to/publish-directly.md
+      - Inject an existing prerecording: how-to/inject-prerecording.md
+      - Enable transcription and subtitles: how-to/transcription-subtitles.md
+      - Use a custom output profile: how-to/custom-output-profile.md
+      - Change audio normalization: how-to/audio-normalization.md
+      - Handle stereo versus separate audio streams: how-to/audio-streams.md
+      - Apply a custom cut fixup: how-to/cut-fixups.md
+      - Back up and restore SReview data: how-to/backup.md
+      - Recover from a failed transcode: how-to/recover-failed-transcode.md
+      - Inspect and repair a stuck job: how-to/repair-stuck-job.md
+      - Rotate secrets and API keys: how-to/rotate-secrets.md
+      - Change an administrator password: how-to/change-admin-password.md
+      - Move a collection: how-to/move-collection.md
+      - Change the active event: how-to/change-active-event.md
+  - Developer manual:
+      - Overview: developer/index.md
+      - Architecture: developer/architecture.md
+      - Lifecycle:
+          - The talk object: developer/lifecycle/talk-object.md
+          - Corrections and flags: developer/lifecycle/corrections-and-flags.md
+      - Web application: developer/web-application.md
+      - Database migrations: developer/database-migrations.md
+      - Internal API overview: developer/internal-api/index.md
+      - Core modules:
+          - Access: developer/internal-api/access.md
+          - API: developer/internal-api/api.md
+          - API helpers: developer/internal-api/api-helpers.md
+          - Credits: developer/internal-api/credits.md
+          - Database: developer/internal-api/db.md
+          - Dispatcher: developer/internal-api/dispatch.md
+          - Web application: developer/internal-api/web.md
+      - Web controllers:
+          - Overview: developer/internal-api/controllers/index.md
+          - Admin: developer/internal-api/controllers/admin.md
+          - Config: developer/internal-api/controllers/config.md
+          - Credit previews: developer/internal-api/controllers/credit-previews.md
+          - Event: developer/internal-api/controllers/event.md
+          - Final review: developer/internal-api/controllers/finalreview.md
+          - Inject: developer/internal-api/controllers/inject.md
+          - Review: developer/internal-api/controllers/review.md
+          - Room: developer/internal-api/controllers/room.md
+          - Schedule: developer/internal-api/controllers/schedule.md
+          - Speaker: developer/internal-api/controllers/speaker.md
+          - Talk: developer/internal-api/controllers/talk.md
+          - Track: developer/internal-api/controllers/track.md
+          - User: developer/internal-api/controllers/user.md
+          - Volunteer: developer/internal-api/controllers/volunteer.md
+      - Configuration API:
+          - Overview: developer/internal-api/config/index.md
+          - SReview::Config: developer/internal-api/config/config.md
+          - SReview::Config::Common: developer/internal-api/config/common.md
+      - Talk API:
+          - Overview: developer/internal-api/talk/index.md
+          - State enum: developer/internal-api/talk/state.md
+          - Progress enum: developer/internal-api/talk/progress.md
+      - Files API:
+          - Overview: developer/internal-api/files/index.md
+          - Base object: developer/internal-api/files/base.md
+          - Factory: developer/internal-api/files/factory.md
+          - Collections: developer/internal-api/files/collection.md
+          - File access: developer/internal-api/files/access.md
+      - Schedule API:
+          - Overview: developer/internal-api/schedule/index.md
+          - Parser base: developer/internal-api/schedule/base.md
+          - Event: developer/internal-api/schedule/event.md
+          - Talk: developer/internal-api/schedule/talk.md
+          - Room: developer/internal-api/schedule/room.md
+          - Track: developer/internal-api/schedule/track.md
+          - Speaker: developer/internal-api/schedule/speaker.md
+      - Testing: developer/testing.md
+      - Extension recipes: developer/extension-recipes.md
+      - REST API:
+          - Reference: developer/rest-api.md
+          - Usage and examples: developer/rest-api-usage.md

@@ -96,10 +96,10 @@ sub setup {
 	$config->define('postroll_template', 'An SVG or Synfig template to be used as closing credits. Should have the same nominal dimensions (in pixels) as the video assets. May be a file or an http(s) URL.', undef);
 	$config->define('template_format', 'The format that the preroll, postroll, or apology templates are in. One of "svg" or "synfig".', "svg");
 	$config->define('postroll', 'A PNG file to be used as closing credits. Will only be used if no postroll_template was defined. Should have the same dimensions as the video assets. Must be a direct file.', undef);
-	$config->define('apology_template', 'An SVG template to be used as apology template (shown just after the opening credits when technical issues occurred. Should have the same nominal dimensions (in pixels) as the video assets. May be a file or an http(s) URL.', undef);
+	$config->define('apology_template', 'An SVG or Synfig template to be used as apology template (shown just after the opening credits when technical issues occurred. Should have the same nominal dimensions (in pixels) as the video assets. May be a file or an http(s) URL.', undef);
 	$config->define('output_profiles', 'An array of profiles, one for each encoding, to be used for output encodings', ['webm']);
 	$config->define('input_profile', 'The profile that is used for input videos.', undef);
-	$config->define('audio_multiplex_mode', 'The way in which the primary and backup audio are multiplexed in the input stream. One of \'stereo\' for the primary in the left channel of the first audio stream and the backup in the right channel, or \'astream\' for the primary in the first audio stream, and the backup in the second audio stream', 'stereo');
+	$config->define('audio_multiplex_mode', 'The way in which the primary and backup audio are multiplexed in the input stream. One of \'stereo\' for the primary in the left channel of the first audio stream and the backup in the right channel, or \'stream\' for the primary in the first audio stream, and the backup in the second audio stream', 'stereo');
 	$config->define('normalizer', 'The implementation used to normalize audio. Can be one of: ffmpeg, bs1770gain, or none to disable normalization altogether.', 'ffmpeg');
 	$config->define('cut_fixups', 'An array of fixup commands to apply at cut time. Each element is an array containing the command and its arguments; the main video filename will be appended as the final argument.', []);
 	$config->define('web_pid_file', 'The PID file for the webinterface, when running under hypnotoad.','/var/run/sreview/sreview-web.pid');
@@ -190,3 +190,66 @@ sub setup {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Config::Common - define SReview's configuration options
+
+=head1 DESCRIPTION
+
+C<SReview::Config::Common> defines the configuration options shared by the
+SReview scripts and the web application. It loads a configuration file
+through L<SReview::Config>, defines the known options and their defaults, and
+returns the resulting configuration object.
+
+The option definitions in this module are the source of truth for the
+generated configuration reference. Add a new option here with a description
+and default; do not document it only in the manual.
+
+Some values are computed from environment variables. C<dbistring> can be
+built from C<SREVIEW_DBICOMPONENTS> and C<SREVIEW_DBI_*> variables, and the
+S3 access configuration can be built from C<SREVIEW_S3_*> variables.
+
+=head1 METHODS
+
+=head2 setup
+
+    my $config = SReview::Config::Common::setup($optional_config_file);
+
+Load the configuration file and define the common options. If no file is
+given, L</get_default_cfile> chooses one.
+
+The result is cached in a process-local C<state> variable. A later call with
+a different file name still returns the first object.
+
+=head2 get_default_cfile
+
+Return the configuration file path to use. When C<SREVIEW_WDIR> is set, the
+path is C<$SREVIEW_WDIR/config.pm>. Otherwise C<./config.pm> is used when it
+exists, falling back to C</etc/sreview/config.pm>.
+
+=head2 compute_dbistring
+
+Build a PostgreSQL DBI string from C<SREVIEW_DBICOMPONENTS> and the matching
+C<SREVIEW_DBI_*> variables. Returns C<undef> when the component list is not
+set, allowing the normal configured value or default to be used.
+
+=head2 compute_accessconfig
+
+Build an S3 access configuration from C<SREVIEW_S3_DEFAULT_ACCESSKEY>,
+C<SREVIEW_S3_DEFAULT_SECRETKEY>, and the optional C<SREVIEW_S3_DEFAULT_SECURE>,
+C<SREVIEW_S3_DEFAULT_HOST>, and C<SREVIEW_S3_EXTRA_CONFIGS> variables. Returns
+C<undef> when the access key and secret are not both set.
+
+=head1 CONFIGURATION
+
+The configuration file is Perl code that assigns option values. Environment
+variables named C<SREVIEW_*> override them with JSON-encoded values. See
+L<SReview::Config> for the loading and precedence rules, and the generated
+configuration reference for the complete option list.
+
+=head1 SEE ALSO
+
+L<SReview::Config>, L<SReview::Db>, L<sreview-config>

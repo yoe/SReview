@@ -15,7 +15,7 @@ stages:
 
 js:test:
   stage: test
-  image: debian:unstable
+  image: debian:testing
   before_script:
   - apt-get update
   - apt-get -y --no-install-recommends install nodejs node-nyc perl libmojolicious-perl node-jsdom node-jquery libjson-maybexs-perl
@@ -31,6 +31,14 @@ js:test:
         coverage_format: cobertura
         path: js_coverage/cobertura-coverage.xml
   coverage: '/^Lines\s*:\s*(\d+(?:\.\d+)?)%/'
+
+docs:mermaid:
+  stage: test
+  image:
+    name: minlag/mermaid-cli:12.0.0
+    entrypoint: [""]
+  script:
+  - node docs/tools/check-mermaid.js
 
 .build:
   stage: test
@@ -80,8 +88,6 @@ js:test:
       coverage_report:
         coverage_format: cobertura
         path: cover_db/cobertura.xml
-  tags:
-  - docker
   coverage: '/^Total.* (\d+.\d+)$/'
 
 perl:latest:
@@ -101,6 +107,22 @@ test:committed:
   script:
   - make manifest
   - git diff --exit-code
+
+docs:build:
+  stage: build
+  image: python:3.13-slim
+  before_script:
+  - apt-get update
+  - apt-get -y --no-install-recommends install make perl libmojolicious-perl libmojolicious-plugin-openapi-perl libpod-markdown-perl libtext-format-perl libclass-type-enum-perl libyaml-libyaml-perl
+  - python3 -m pip install --no-cache-dir -r docs/requirements-docs.txt
+  script:
+  - make -C docs generate
+  - prove -l docs/tests/140-pod-syntax.t docs/tests/141-state-docs.t docs/tests/142-api-docs.t docs/tests/143-files-api-docs.t docs/tests/144-talk-api-docs.t docs/tests/145-talk-enum-docs.t docs/tests/146-config-api-docs.t docs/tests/147-schedule-api-docs.t docs/tests/149-remaining-api-docs.t docs/tests/150-web-controller-docs.t
+  - mkdocs build --strict
+  artifacts:
+    paths:
+    - site
+    expire_in: 1 week
 
 .deb: &deb
   stage: build
@@ -124,8 +146,6 @@ test:committed:
     - products
     reports:
       dotenv: dot.env
-  tags:
-  - docker
 
 debian:stable-backports:
   variables:
@@ -136,6 +156,7 @@ debian:testing:
   allow_failure: true
 debian:unstable:
   <<: *deb
+  allow_failure: true
 
 .docker: &docker
   stage: docker
@@ -144,8 +165,9 @@ debian:unstable:
   services:
   - docker:dind
   image: docker:latest
-  tags:
-  - docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
   before_script:
   - export IMAGE_TAG=$CI_REGISTRY_IMAGE/${CI_JOB_NAME#*:}:git-$CI_COMMIT_SHORT_SHA
   - cp products/*deb dockerfiles/${CI_JOB_NAME#*:}
@@ -247,8 +269,6 @@ release:helm:
   services:
   - docker:dind
   image: docker:latest
-  tags:
-  - docker
   script:
   - docker pull $CI_REGISTRY_IMAGE/${CI_JOB_NAME#*:}:git-$CI_COMMIT_SHORT_SHA
   - if [ $CI_COMMIT_REF_SLUG eq "main" ]; then TARGET=latest; else TARGET=$CI_COMMIT_REF_SLUG; fi
@@ -273,20 +293,20 @@ release:detect:
 
 pages:
   stage: release
+  image: debian:stable-slim
   dependencies:
-  - debian:stable-backports
+  - docs:build
   script:
-  - mkdir public
-  - apt-get update; apt-get -y --no-install-recommends install devscripts
-  - dcmd cp products/*.changes public/
-  - for i in public/*.deb; do ln -s $(basename $i) ${i%_${i#*_}}.deb; done
+  - mkdir -p public
+  - cp -r site/. public/
   artifacts:
     paths:
     - public
   only:
   - main
   needs:
-  - debian:stable-backports
+  - docs:build
+  - docs:mermaid
 
 .dput: &dput
   stage: release
@@ -320,6 +340,7 @@ validate:unstable:
     - job: debian:unstable
       artifacts: true
   stage: autopkgtest
+  allow_failure: true
   services:
   - postgres:latest
   - name: chrislusf/seaweedfs:latest
@@ -364,7 +385,14 @@ validate:stable-backports:
       artifacts: true
   variables:
     WITH_MC_BACKPORTS: "1"
-  allow_failure: true
+
+validate:testing:
+  extends: validate:unstable
+  image: debian:testing
+  needs:
+    - job: debian:testing
+      artifacts: true
+  allow_failure: false
 
 deploy:start:
   rules:

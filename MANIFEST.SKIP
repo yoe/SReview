@@ -2,6 +2,7 @@
 .ci/.*
 .git.*
 .travis.yml
+mkdocs.yml
 debian/.*
 docs/.*
 helm/.*
@@ -9,6 +10,10 @@ dockerfiles/.*
 javascript-test/.*
 MANIFEST.bak
 Makefile$
+^MYMETA\.
+^pm_to_blib$
+^site($|/)
+^t/target($|/)
 SReview-[\d.]+
 docker-compose.yml
 web/public/bootstrap4

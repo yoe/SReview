@@ -20,17 +20,21 @@ sreview-import
 
 =head1 DESCRIPTION
 
-C<sreview-import> instantiates a C<schedule_format> schedule parser, and
-makes sure that first, all events and talks in the parsed schedule exist
-in the SReview database, and second, that all events and talks which
-exist in the SReview database for a found event but which do I<not>
-exist in the parsed schedule are marked as C<ignored>. Parsers are implemented
-as classes under the C<SReview::Schedule::> namespace; e.g., the
-L<SReview::Schedule::Penta> class implements the C<penta> parser.
+C<sreview-import> instantiates a C<schedule_format> schedule parser and
+synchronizes the parsed schedule into the SReview database. Events, rooms,
+tracks, speakers, and talks found in the schedule are created or updated.
+Talks that already exist for a parsed event but are absent from the new
+schedule are marked C<ignored> when they are still in or before
+C<waiting_for_files>; they are restored to C<waiting_for_files> if they
+reappear later. Events themselves are not marked ignored.
 
-The location of the event schedule is to be passed to the schedule
-parser using the relevant option of that parser; most support the C<url>
-option for a URL.
+Parsers are implemented as classes under the C<SReview::Schedule::>
+namespace; for example, L<SReview::Schedule::Penta> implements the C<penta>
+parser and L<SReview::Schedule::Yaml> implements the C<yaml> parser.
+
+The location of the event schedule is passed to the parser through its
+options; most parsers support the C<url> option. A local schedule file can
+be specified as a C<file://> URL.
 
 =head1 CONFIGURATION
 
@@ -66,8 +70,18 @@ eval "require $pclass;" or die "Could not load schedule parser for format $forma
 
 Any options to be provided to the parser. Should be a hash; which keys
 are supported depends on the relevant parser. See the parser's
-documentation for details (e.g., L<SReview::Schedule::Penta> for the
-C<penta> parser.
+documentation for details (for example, L<SReview::Schedule::Penta> for the
+C<penta> parser).
+
+=back
+
+=head1 SEE ALSO
+
+L<sreview-detect>, L<sreview-dispatch>, L<sreview-config>,
+L<SReview::Schedule::Base>, L<SReview::Schedule::Penta>,
+L<SReview::Schedule::Wafer>, L<SReview::Schedule::Yaml>,
+L<SReview::Schedule::Ics>, L<SReview::Schedule::Multi>,
+L<SReview::Schedule::Filtered>
 
 =cut
 

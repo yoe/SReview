@@ -105,3 +105,19 @@ sub _create {
 no Moose;
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Files::Collection::SFTP - SFTP collection
+
+=head1 DESCRIPTION
+
+Lists files over an SSH SFTP connection and uses SReview::Files::Access::SFTP for individual files.
+
+=head1 SEE ALSO
+
+L<SReview::Files::Access::Base>, L<SReview::Files::Collection::Base>, L<SReview::Files::Factory>
+
+=cut

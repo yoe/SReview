@@ -46,7 +46,7 @@ __END__
 
 =head1 NAME
 
-SReview::Schedule::Base::Speaker
+SReview::Schedule::Base::Speaker - base class for schedule speakers
 
 =head1 DESCRIPTION
 

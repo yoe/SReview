@@ -142,6 +142,11 @@ SReview::Schedule::Ics - sreview-import schedule parser for schedules in ICS for
   $schedule_format = "ics";
   $schedule_options = { url => "https://...", event_opts => { name => 'My conference', talk_opts => { track_name => "My track", room_name => "My room"} } };
 
+=head1 BUGS
+
+The ICS parser is widely untested and unlikely to work. Do not rely on it
+for production imports. Patches are welcome.
+
 =cut
 
 use Moose;

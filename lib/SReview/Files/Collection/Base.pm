@@ -265,7 +265,7 @@ Helper method to create an object of the L</fileclass> class for files
 that already exist in the collection.
 
 Any valid properties for the L</fileclass> class can be specified as
-arguments. It explicitly sets the L</create> property to false.
+arguments. It explicitly sets the L<SReview::Files::Access::Base/create> property to false.
 
 =head2 add_file
 
@@ -273,12 +273,12 @@ Helper method to create an object of the L</fileclass> class for files
 that do not yet exist in the collection.
 
 Any valid properties for the L</fileclass> class can be specified as
-arguments. It explicitly sets the L</create> property to true.
+arguments. It explicitly sets the L<SReview::Files::Access::Base/create> property to true.
 
 =head2 has_file
 
-Helper method to determine if the file with the given L</relname>
-property exists in the collection.
+Helper method to determine if the file with the given
+L<SReview::Files::Access::Base/relname> property exists in the collection.
 
 The default implementation is an inefficient search over the list of
 files returned by the L</children> property. Where possible, subclasses

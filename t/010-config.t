@@ -11,7 +11,7 @@ BEGIN {
 use strict;
 use warnings;
 
-use Test::More tests => 9;
+use Test::More tests => 12;
 use File::Temp qw/tempfile/;
 use_ok('SReview::Config');
 
@@ -55,6 +55,10 @@ use utf8;
 ';
 ok($expect eq $rv, "Config dump output is as expected");
 ok($config->describe('test') eq 'testingk', "Description of configuration value is as expected");
+my $defs = $config->definitions();
+ok(exists($defs->{test}), "Definitions include a defined configuration value");
+is($defs->{test}{doc}, 'testingk', "Definition documentation is as expected");
+is($defs->{test}{default}, 1, "Definition default is as expected");
 my ($f, $filename) = tempfile('configtest-XXXXXXXX', UNLINK => 1);
 print $f '{';
 eval {

@@ -16,6 +16,117 @@ use Getopt::Long;
 use Pod::Usage;
 use Mojo::JSON qw/true/;
 
+=head1 NAME
+
+sreview-inject - inject an existing video file into an SReview talk
+
+=head1 SYNOPSIS
+
+B<sreview-inject> B<-i> I<FILE> (B<-t> I<TALKID> | B<-n> I<NONCE> | B<-s> I<SLUG>) [B<-a>]
+
+B<sreview-inject> B<-h>
+
+=head1 DESCRIPTION
+
+B<sreview-inject> imports an existing media file as the main recording of
+an SReview talk. The talk can be selected by its database ID, nonce, or
+slug.
+
+The talk is moved to the C<injecting> state with C<running> progress, and
+existing intermediate files for the talk are removed. The resulting video
+is stored as F<main.mkv> in the talk's intermediate directory.
+
+If the input satisfies all configured C<inject_transcode_skip_checks>, its
+audio and video streams are copied without re-encoding. Otherwise, the
+input is transcoded using C<input_profile>; audio normalization can also
+be requested with B<--audionormal>. With the default empty set of skip
+checks, the streams are copied.
+
+After storing the output, B<sreview-inject> marks the talk as injected,
+records a correction, and marks the C<injecting> state as done.
+
+=head1 OPTIONS
+
+=over
+
+=item B<-i> I<FILE>, B<--input>=I<FILE>
+
+Read the media to inject from I<FILE>. This option is required.
+
+=item B<-t> I<TALKID>, B<--talkid>=I<TALKID>
+
+Select the talk by its numeric database ID.
+
+=item B<-n> I<NONCE>, B<--nonce>=I<NONCE>
+
+Select the talk by its nonce.
+
+=item B<-s> I<SLUG>, B<--slug>=I<SLUG>
+
+Select the talk by its slug.
+
+Exactly one of B<--talkid>, B<--nonce>, or B<--slug> must be supplied.
+
+=item B<-a>, B<--audionormal>
+
+Normalize the audio before transcoding. This option has no effect when the
+input passes all skip checks and its streams are copied without
+re-encoding.
+
+=item B<-h>, B<--help>
+
+Display command-line help and exit.
+
+=back
+
+=head1 CONFIGURATION
+
+B<sreview-inject> uses the system-wide SReview configuration. The
+following values are particularly relevant:
+
+=over
+
+=item C<pubdir>
+
+The base location of the intermediate collection. The injected
+F<main.mkv> file is stored below this location.
+
+=item C<inject_transcode_skip_checks>
+
+A hash whose keys are media asset attribute names and whose values define
+acceptable values for those attributes. A check can contain both C<min>
+and C<max> for an inclusive numeric range, or C<val> for an exact string
+match.
+
+If every check passes, audio and video are copied without re-encoding. If
+any check fails, the input is transcoded. The default is an empty hash, so
+no transcoding is performed unless checks are configured and one of them
+fails.
+
+=item C<input_profile>
+
+The Media::Convert encoding profile used when the input must be
+transcoded.
+
+=item C<extra_profiles>
+
+A hash of custom encoding profile definitions, used in addition to the
+built-in profiles when resolving C<input_profile>.
+
+=item C<workdir>
+
+The parent directory for the temporary directory used during audio
+normalization.
+
+=back
+
+=head1 SEE ALSO
+
+L<sreview-inject-job>, L<sreview-cut>, L<sreview-config>,
+L<Media::Convert::Asset>, L<Media::Convert::Asset::ProfileFactory>
+
+=cut
+
 my $inputfile = undef;
 my $talkid = undef;
 my $talknonce = undef;

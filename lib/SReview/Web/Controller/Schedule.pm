@@ -27,6 +27,35 @@ sub index { }
 
 1;
 
+__END__
+
+=head1 NAME
+
+SReview::Web::Controller::Schedule - legacy schedule management controller
+
+=head1 DESCRIPTION
+
+Provides the legacy C</admin/schedule/> page and its JSON talk list. Current
+administration uses the overview page and the REST API; the advertised
+edit/delete endpoints are not implemented by this controller.
+
+=head1 ACTIONS
+
+=head2 talks
+
+Return all talks in the active event as JSON.
+
+=head2 index
+
+Render the legacy schedule-management page.
+
+=head1 SEE ALSO
+
+L<SReview::Web>, L<SReview::Web::Controller::Event>,
+L<SReview::Web::Controller::Talk>, L<SReview::API>
+
+=cut
+
 __DATA__
 @@ schedule/index.html.ep
 % layout 'admin'

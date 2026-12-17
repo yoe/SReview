@@ -23,6 +23,7 @@ RUN apt-get update && \
   libfile-which-perl \
   libjs-bootstrap4 \
   libjs-vue \
+  libjson-perl \
   libmojo-pg-perl \
   libmojolicious-perl \
   libmojolicious-plugin-openapi-perl \

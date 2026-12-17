@@ -36,6 +36,37 @@ sub init {
 
 1;
 
+=head1 NAME
+
+SReview::API - OpenAPI specification and plugin setup for the SReview API
+
+=head1 DESCRIPTION
+
+C<SReview::API> embeds the SReview OpenAPI document in the C<__DATA__>
+section and installs the L<Mojolicious::Plugin::OpenAPI> plugin used by the web
+application.
+
+The specification defines the API paths, schemas, security schemes, and the
+controller/action mapping in each operation's C<x-mojo-to> field.
+
+=head1 FUNCTIONS
+
+=head2 init($app)
+
+Install the OpenAPI plugin on the Mojolicious application. The plugin validates
+requests and responses against the embedded specification.
+
+The C<api_key> security scheme accepts either the session's API key or the
+global C<api_key> configuration value. The C<sreview_auth> OAuth2 placeholder
+currently reports that OAuth2 is not implemented.
+
+=head1 SEE ALSO
+
+L<SReview::API::Helpers>, L<SReview::Web>, L<Mojolicious::Plugin::OpenAPI>
+
+
+=cut
+
 __DATA__
 @@ api.yml
 openapi: 3.0.1
@@ -50,7 +81,7 @@ info:
   version: 1.0.0
 externalDocs:
   description: Find out more about SReview
-  url: https://yoe.github.io/sreview
+  url: https://debconf-video-team.pages.debian.net/sreview/
 servers:
 - url: https://sreview.example.com/api/v1
 tags:
@@ -78,7 +109,8 @@ paths:
       x-mojo-to:
         controller: config
         action: get_config
-      summary: Get configuration values
+      summary: Get configuration for the overview page
+      description: "Returns configuration used by the overview page. Currently this is the active event ID; additional fields may be added in the future."
       operationId: get_config
       responses:
         200:
@@ -435,7 +467,7 @@ paths:
     get:
       tags:
       - event
-      summary: Return data for the overview page for this event
+      summary: Return data for the overview page; fields depend on configuration and admin status
       operationId: event_overview
       parameters:
       - name: eventId
@@ -522,6 +554,7 @@ paths:
       tags:
       - talk
       summary: Add a new talk
+      description: "Adds a talk to the event. If no slug is provided, the slug is generated from the title."
       operationId: add_talk
       parameters:
       - name: eventId
@@ -932,6 +965,7 @@ paths:
       tags:
       - speaker
       summary: Replace the list of speakers for a given talk
+      description: "Replaces the talk's speaker list. An empty list removes all speakers."
       operationId: replace_speakers
       parameters:
       - name: eventId
@@ -977,6 +1011,7 @@ paths:
       tags:
       - speaker
       summary: Add speakers to the given talk
+      description: "Adds the given speakers to the talk. At least one speaker is required."
       operationId: add_speakers
       parameters:
       - name: eventId
@@ -1125,7 +1160,7 @@ paths:
     get:
       tags:
       - talk
-      summary: Retrieve talk object by nonce
+      summary: Retrieve talk object by nonce; some fields may be omitted for unauthenticated callers
       operationId: get_nonce_talk
       parameters:
       - name: nonce
@@ -1569,6 +1604,15 @@ paths:
       tags:
       - user
       summary: Add a user
+      x-sreview-docs: |
+        !!! bug "`limitToRoom` is passed to SQL unchanged"
+
+            `POST /user` and `PATCH /user/{userId}` currently pass OpenAPI field
+            names directly to SQL. Because the database column is `room`, not
+            `limitToRoom`, a request containing `limitToRoom` tries to write a
+            non-existent column and fails before the user is created or updated.
+
+            [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/26)
       operationId: add_user
       requestBody:
         content:
@@ -1889,6 +1933,15 @@ components:
           nullable: true
     User:
       type: object
+      description: User account metadata.
+      x-sreview-docs: |
+        !!! bug "The `User` schema omits the password hash"
+
+            The user endpoints return `users.password`, but the `User` schema
+            does not declare a `password` property. Responses therefore contain
+            a field that the OpenAPI definition does not allow.
+
+            [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/28)
       properties:
         id:
           type: integer

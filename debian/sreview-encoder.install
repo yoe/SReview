@@ -11,9 +11,14 @@ usr/bin/sreview-transcode
 usr/bin/sreview-transcribe
 usr/bin/sreview-upload
 usr/share/man/man1/sreview-autoreview*
+usr/share/man/man1/sreview-copy*
 usr/share/man/man1/sreview-cut*
+usr/share/man/man1/sreview-inject*
+usr/share/man/man1/sreview-notify*
 usr/share/man/man1/sreview-notranscode*
 usr/share/man/man1/sreview-previews*
 usr/share/man/man1/sreview-skip*
+usr/share/man/man1/sreview-titles*
 usr/share/man/man1/sreview-transcode*
 usr/share/man/man1/sreview-transcribe*
+usr/share/man/man1/sreview-upload*

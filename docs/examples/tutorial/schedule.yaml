@@ -1,0 +1,63 @@
+---
+# The tutorial's schedule. It extends the quickstart sample with a second
+# room, a second main-room talk, a workshop talk, tracks, and extra
+# speakers. The talk and track ids are stable: keep them when you edit
+# titles or slugs.
+name: testevent
+timezone: UTC
+talks:
+  - title: A quickstart talk
+    slug: quickstart-talk
+    id: quickstart-talk
+    starttime: 2026-06-01 13:00
+    length_minutes: 1
+    room:
+      name: main
+      altname: main
+      outputname: main
+    description: A short synthetic talk for the SReview quickstart.
+    speakers:
+      - name: Sammy Speaker
+        email: sammy@example.com
+
+  - title: A second talk
+    slug: second-talk
+    id: second-talk
+    starttime: 2026-06-01 13:15
+    length_minutes: 1
+    room:
+      name: main
+      altname: main
+      outputname: main
+    track:
+      name: main
+      email: main-track@example.com
+      id: main
+    subtitle: The second talk in the main room
+    description: A second synthetic talk for the tutorial.
+    flags:
+      can_inject: true
+    speakers:
+      - name: Sammy Speaker
+        email: sammy@example.com
+      - name: Alex Second
+        email: alex@example.com
+
+  - title: A workshop talk
+    slug: workshop-talk
+    id: workshop-talk
+    starttime: 2026-06-01 14:00
+    length_minutes: 1
+    room:
+      name: workshop
+      altname: workshop
+      outputname: workshop
+    track:
+      name: workshop
+      email: workshop-track@example.com
+      id: workshop
+    description: A synthetic talk in the workshop room.
+    speakers:
+      - name: Wendy Workshop
+        email: wendy@example.com
+

@@ -31,11 +31,14 @@ Look up the talk with id TALKID in the database.
 
 =item *
 
-Run openai-whisper on the video file, outputting a .vtt (WebVTT) file.
+Run the configured transcription command (for example C<openai-whisper>) on
+the video file, expecting it to produce a F<.vtt> (WebVTT) file.
 
 =back
 
-=over
+=head1 CONFIGURATION
+
+=over 4
 
 =cut
 
@@ -61,6 +64,28 @@ sub run_transcribe {
 =item dbistring
 
 The DBI string used to connect to the database.
+
+=item transcribe_command
+
+A Mojo::Template command template that performs the transcription. It
+receives C<input_filename> and C<output_dir> variables. Required.
+
+=item transcribe_source_extension
+
+The extension of the transcoded source file to transcribe. Defaults to
+C<webm>.
+
+=item outputdir
+
+The output collection in which the transcoded source is found and the
+F<.vtt> file is written.
+
+=item output_subdirs
+
+The fields used to construct the output subdirectory, as in
+L<sreview-transcode>.
+
+=back
 
 =cut
 
@@ -106,10 +131,9 @@ $output_file->store_file;
 
 $dbh->prepare("UPDATE talks SET progress='done' WHERE id=? AND state='transcribing'")->execute($talkid);
 
-=back
-
 =head1 SEE ALSO
 
-C<sreview-cut>, C<sreview-transcode>, C<sreview-skip>, C<sreview-config>
+L<sreview-cut>, L<sreview-transcode>, L<sreview-skip>, L<sreview-config>,
+L<SReview::Config::Common>, L<Mojo::Template>
 
 =cut

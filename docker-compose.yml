@@ -1,20 +1,37 @@
 services:
 
   web:
+    image: sreview-dev
     build:
       context: .
       dockerfile: ./dockerfiles/web/local.Dockerfile
+    user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - ./web/:/usr/share/sreview/
       - ./lib/:/usr/local/lib/site_perl/
       - ./scripts/:/usr/src/scripts/
-      - ./dev-incoming/:/srv/sreview/incoming/
-      - ./dev-script-output/:/srv/sreview/script-output/
-      - ./dev-output/:/srv/sreview/output/
+      - ./docs/examples/quickstart/quickstart-lab/incoming/:/srv/sreview/incoming/:ro
+      - ./docs/examples/quickstart/quickstart-lab/public/:/srv/sreview/web/public/
+      - ./docs/examples/quickstart/quickstart-lab/script-output/:/srv/sreview/script-output/
+      - ./docs/examples/quickstart/quickstart-lab/output/:/srv/sreview/output/
+      - ./docs/examples/quickstart/title.svg:/srv/sreview/title.svg:ro
+    environment: &sreview-env
+      PATH: /tmp/sreview-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      HOME: /tmp
+      SREVIEW_SCHEDULE_FORMAT: '"yaml"'
+      SREVIEW_SCHEDULE_OPTIONS: '{"url":"file:///srv/sreview/schedule.yaml"}'
+      SREVIEW_FILE_TIMEZONE: '"UTC"'
+      SREVIEW_PREVIEW_EXTEN: '"mp4"'
+      SREVIEW_STATE_ACTIONS: '{"cutting":"sreview-cut <%== $$talkid %> > <%== $$output_dir %>/cut.<%== $$talkid %>.out 2> <%== $$output_dir %>/cut.<%== $$talkid %>.err","generating_previews":"sreview-previews <%== $$talkid %> > <%== $$output_dir %>/preview.<%== $$talkid %>.out 2> <%== $$output_dir %>/preview.<%== $$talkid %>.err","transcoding":"sreview-transcode <%== $$talkid %> > <%== $$output_dir %>/trans.<%== $$talkid %>.out 2> <%== $$output_dir %>/trans.<%== $$talkid %>.err","fixuping":"sreview-skip <%== $$talkid %>","uploading":"sreview-skip <%== $$talkid %>","publishing":"sreview-skip <%== $$talkid %>","notification":"sreview-skip <%== $$talkid %>","notify_final":"sreview-skip <%== $$talkid %>","finalreview":"sreview-skip <%== $$talkid %>","announcing":"sreview-skip <%== $$talkid %>","transcribing":"sreview-skip <%== $$talkid %>","syncing":"sreview-skip <%== $$talkid %>","injecting":"sreview-inject -t <%== $$talkid %>"}'
+      SREVIEW_VID_PREFIX: '""'
+      SREVIEW_PREROLL_TEMPLATE: '"/srv/sreview/title.svg"'
+      SREVIEW_POSTROLL_TEMPLATE: '"/srv/sreview/title.svg"'
+      SREVIEW_WEB_PID_FILE: '"/tmp/sreview-web.pid"'
     ports:
       - 3000:3000
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   db:
     image: postgres:17.2
@@ -24,6 +41,38 @@ services:
       - POSTGRES_USER=sreviewuser
       - POSTGRES_PASSWORD=sreviewpassword
       - POSTGRES_DB=sreviewdb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sreviewuser -d sreviewdb"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  worker:
+    image: sreview-dev
+    build:
+      context: .
+      dockerfile: ./dockerfiles/web/local.Dockerfile
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./lib/:/usr/local/lib/site_perl/
+      - ./scripts/:/usr/src/scripts/
+      - ./docs/examples/quickstart/quickstart-lab/incoming/:/srv/sreview/incoming/:ro
+      - ./docs/examples/quickstart/quickstart-lab/public/:/srv/sreview/web/public/
+      - ./docs/examples/quickstart/quickstart-lab/script-output/:/srv/sreview/script-output/
+      - ./docs/examples/quickstart/quickstart-lab/output/:/srv/sreview/output/
+      - ./docs/examples/quickstart/quickstart-lab/schedule.yaml:/srv/sreview/schedule.yaml:ro
+      - ./docs/examples/quickstart/title.svg:/srv/sreview/title.svg:ro
+    environment: *sreview-env
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c 'mkdir -p /tmp/sreview-bin;
+             for f in /usr/src/scripts/sreview-*; do
+               printf "#!/bin/sh\nexec perl -I/usr/local/lib/site_perl %s \"\$$@\"\n" "$$f" > "/tmp/sreview-bin/$$(basename "$$f")";
+               chmod +x "/tmp/sreview-bin/$$(basename "$$f")";
+             done;
+             sleep infinity'
 
 volumes:
   postgres_data:

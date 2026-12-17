@@ -15,6 +15,147 @@ use Email::Stuffer;
 use Email::Address;
 use Email::Sender::Simple qw/sendmail/;
 
+=head1 NAME
+
+sreview-notify - notify people that a talk is ready for review
+
+=head1 SYNOPSIS
+
+sreview-notify I<TALKID> [I<PREFIX>]
+
+=head1 DESCRIPTION
+
+C<sreview-notify> performs the configured notification actions for a talk.
+It sets the talk's progress to C<running>, runs the actions, and sets the
+progress to C<done> when finished.
+
+The optional I<PREFIX> selects the notification type:
+
+=over 4
+
+=item C<notify> (default)
+
+Notify reviewers that a preview is ready. The generated URL points to the
+review page (C</r/I<NONCE>>).
+
+=item C<announce>
+
+Announce that a finalized video is available. The URL points to the review
+page and the email threading is adjusted for announcements.
+
+=item C<notify_final>
+
+Notify reviewers that a finalized video is ready for final review. The URL
+points to the final-review page (C</f/I<NONCE>>).
+
+=back
+
+The action list is read from C<${PREFIX}_actions>. Supported actions are
+C<email> and C<command>. Templates receive the talk object as C<$talk> and
+the variables C<$title>, C<$url>, and C<$overview>. Email subjects receive
+C<$title>.
+
+For email notifications, recipients are the talk's speakers. Track managers
+are added to C<Cc>. If there are no speaker addresses but there are track
+manager addresses, the track managers become the primary recipients. If no
+recipients are available at all, the email action logs that fact and sends
+nothing.
+
+The email includes references to previous review messages and a message ID
+based on the talk L<SReview::Talk/nonce> and
+L<SReview::Talk/corrections> serial. Announcements and final-review
+notifications adjust the reference ID and use distinct message-ID action
+tags. The command action runs each configured command array without a shell.
+
+The command updates the talk's progress to C<running> before the actions and
+to C<done> afterwards. It does not change the talk state.
+
+=head1 ARGUMENTS
+
+=over 4
+
+=item I<TALKID>
+
+Numeric database ID of the talk. Required.
+
+=item I<PREFIX>
+
+One of C<notify>, C<announce>, or C<notify_final>. Defaults to C<notify>.
+
+=back
+
+=head1 ACTIONS
+
+=over 4
+
+=item C<email>
+
+Send an email to the speaker and track-manager recipients.
+
+=item C<command>
+
+Run each command array from the matching C<*_commands> setting. Each command
+component is rendered as a Mojo::Template before execution. The command is
+run without a shell.
+
+=back
+
+=head1 CONFIGURATION
+
+=over 4
+
+=item C<dbistring>
+
+Database connection string. Required.
+
+=item C<notify_actions>, C<announce_actions>, C<notify_final_actions>
+
+Array of actions to perform for each notification type.
+
+=item C<email_template>, C<notify_email_template>, C<announce_email_template>, C<notify_final_email_template>
+
+Path or URL of the email body template. The prefix-specific setting takes
+precedence over C<email_template>.
+
+=item C<notify_email_subject>, C<announce_email_subject>, C<notify_final_email_subject>
+
+Subject line template for the notification type.
+
+=item C<notify_commands>, C<announce_commands>, C<notify_final_commands>
+
+Arrays of command arrays for the C<command> action.
+
+=item C<email_from>
+
+Sender address for notifications. Required when using email.
+
+=item C<urlbase>
+
+Base URL used to construct the review, final-review, and overview links.
+
+=back
+
+=head1 EXAMPLES
+
+Send the default review notification for talk 42:
+
+  sreview-notify 42
+
+Announce that talk 42 has been published:
+
+  sreview-notify 42 announce
+
+Ask for final review of talk 42:
+
+  sreview-notify 42 notify_final
+
+=head1 SEE ALSO
+
+L<sreview-dispatch>, L<sreview-reply>, L<SReview::Talk>,
+L<SReview::Config::Common>, L<Mojo::Template>
+
+=cut
+
 my $config = SReview::Config::Common::setup;
 
 my $dbh = DBI->connect($config->get('dbistring'), '', '') or die "Cannot connect to database!";

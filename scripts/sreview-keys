@@ -53,6 +53,44 @@ C<-e>).
 The default action is to add a key; to remove one, either edit the file,
 or use the C<--action=remove> (alias: C<-a remove>) option.
 
+=head1 OPTIONS
+
+=over 4
+
+=item B<--event>=I<NAME>, B<-e> I<NAME>
+
+Event whose input directory should be written through C<rrsync>. Defaults
+to the configured event.
+
+=item B<--action>=I<ACTION>, B<-a> I<ACTION>
+
+Either C<add> or C<remove>. Defaults to C<add>.
+
+=item B<--file>=I<FILE>, B<-f> I<FILE>
+
+Public key file to add or remove. Required.
+
+=item B<--oknodo>, B<-o>
+
+When adding a key that already exists, exit successfully instead of
+reporting an error.
+
+=item B<--help>
+
+Display help and exit.
+
+=back
+
+=head1 CONFIGURATION
+
+The command reads C<dbistring>, C<inputglob>, and the configured C<event>.
+The event may also be selected with C<--event>. The generated key restricts
+the recording host to the event's input directory.
+
+=head1 SEE ALSO
+
+L<sreview-config>, L<SReview::Model::Event>
+
 =cut
 
 if($help) {

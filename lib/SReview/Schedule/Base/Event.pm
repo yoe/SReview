@@ -56,7 +56,7 @@ __END__
 
 =head1 NAME
 
-SReview::Schedule::Base::Event
+SReview::Schedule::Base::Event - base class for schedule events
 
 =head1 DESCRIPTION
 
@@ -80,3 +80,5 @@ found in this event.
 The timezone in which this event takes place, as a
 L<DateTime::TimeZone>. Note that a coercion is in place to convert it
 from a string representation.
+
+=back

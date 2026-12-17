@@ -129,3 +129,19 @@ sub delete {
 no Moose;
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Files::Access::SFTP - SFTP file access
+
+=head1 DESCRIPTION
+
+Reads, writes, deletes, and probes one file over an SSH SFTP connection.
+
+=head1 SEE ALSO
+
+L<SReview::Files::Access::Base>, L<SReview::Files::Collection::Base>, L<SReview::Files::Factory>
+
+=cut

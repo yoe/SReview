@@ -509,3 +509,58 @@ sub startup {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Web - Mojolicious application for the SReview web interface and API
+
+=head1 DESCRIPTION
+
+C<SReview::Web> is the Mojolicious application class. C<startup> loads the
+configuration, initializes the database and API plugin, configures template and
+static paths, installs the content-security-policy hook, registers helpers, and
+defines the routes.
+
+The web application reads and writes workflow state and serves review media.
+It does not run media jobs; the dispatcher and state scripts do that.
+
+=head1 HELPERS
+
+=over
+
+=item C<dbh>
+
+Return a DBI handle from the process-local Mojo::Pg connection.
+
+=item C<srconfig>
+
+Return the loaded configuration object.
+
+=item C<auth_scope>
+
+Legacy authorization helper. Current controllers use route guards and
+L<SReview::Access/admin_for>.
+
+=item C<talk_update>
+
+Legacy review-update helper used by the old C</talk_update> route. Current
+review updates go through the review controller.
+
+=item C<eventid>
+
+Return the configured event ID, or the highest event ID when C<event> is not
+configured.
+
+=item C<version>
+
+Return the version string from C<git describe>, an environment override, or
+the SReview module version.
+
+=back
+
+=head1 SEE ALSO
+
+L<SReview::API>, L<SReview::Access>, L<SReview::Config>,
+L<SReview::Db>, L<SReview::Talk>, L<Mojolicious>

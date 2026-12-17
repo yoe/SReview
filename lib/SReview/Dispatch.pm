@@ -49,3 +49,44 @@ sub pending_talks {
 }
 
 1;
+
+__END__
+
+=head1 NAME
+
+SReview::Dispatch - select pending talks for the dispatcher
+
+=head1 DESCRIPTION
+
+C<SReview::Dispatch> contains the query builder used by
+C<sreview-dispatch>. It does not run state actions itself.
+
+=head1 FUNCTIONS
+
+=head2 pending_talks($dbh, $config, $state_actions)
+
+Return an array reference of talks that are ready for an action. A talk is
+selected when:
+
+=over
+
+=item its state is a key in C<$state_actions>;
+
+=item its progress is C<waiting>;
+
+=item it belongs to the event named by the C<event> configuration value;
+
+=item it has every flag in C<dispatch_require_flags> and none of the flags in
+C<dispatch_ignore_flags>;
+
+=item it fits within the optional C<query_limit>.
+
+=back
+
+Each returned row contains the talk ID, state, progress, title, room name, and
+scheduled length in seconds.
+
+=head1 SEE ALSO
+
+L<sreview-dispatch>, L<SReview::Talk>, L<SReview::Config::Common>,
+L<SReview::Talk::State>

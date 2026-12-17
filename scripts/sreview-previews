@@ -117,10 +117,22 @@ convert($relname . "/post");
 
 $dbh->prepare("UPDATE talks SET progress='done' WHERE id=? AND state='generating_previews'")->execute($talkid);
 
+=item force_preview_transcode
+
+If set to a true value, always transcode previews to the C<vp8_lq> profile
+even when the cut output is already HTML5-compatible.
+
+=item extra_profiles
+
+Additional custom Media::Convert profiles available when resolving the
+preview transcode profile.
+
 =back
 
 =head1 SEE ALSO
 
-C<sreview-cut>, C<sreview-transcode>, C<sreview-skip>, C<sreview-config>
+L<sreview-cut>, L<sreview-transcode>, L<sreview-skip>, L<sreview-config>,
+L<Media::Convert::Asset>, L<Media::Convert::Pipe>,
+L<SReview::Files::Factory>
 
 =cut
