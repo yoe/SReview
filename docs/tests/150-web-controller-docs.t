@@ -18,7 +18,7 @@ my %pages = (
 	'talk.md' => ['# SReview::Web::Controller::Talk', 'getCorrections', 'setSpeakers'],
 	'track.md' => ['# SReview::Web::Controller::Track', 'getById', 'list'],
 	'user.md' => ['# SReview::Web::Controller::User', 'login', 'logout'],
-	'volunteer.md' => ['# SReview::Web::Controller::Volunteer', 'list'],
+	'volunteer.md' => ['# SReview::Web::Controller::Volunteer', 'list', 'skip'],
 );
 
 foreach my $name(sort keys %pages) {

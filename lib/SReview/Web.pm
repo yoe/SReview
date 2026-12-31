@@ -73,6 +73,11 @@ sub startup {
 	$self->helper(srconfig => sub {
 		return $config;
 	});
+	$self->hook(before_routes => sub {
+		my $c = shift;
+		return unless defined($c->session->{id});
+		$c->dbh->do("UPDATE users SET last_seen = now() WHERE id = ?", undef, $c->session->{id});
+	});
 
 	$self->helper(auth_scope => sub {
 		my $c = shift;
@@ -369,6 +374,7 @@ sub startup {
 	});
 
 	$vol->get('/list')->to('volunteer#list');
+	$vol->post('/skip/:talk' => [talk => qr/\d+/])->to('volunteer#skip');
 
 	my $admin = $r->under('/admin' => sub {
 		my $c = shift;

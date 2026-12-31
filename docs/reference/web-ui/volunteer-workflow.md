@@ -12,12 +12,16 @@ Opening `/volunteer/list` claims talks automatically:
 
 1. SReview selects the talks already assigned to this volunteer whose state
    is `preview` or earlier.
-2. If fewer than five talks are assigned, it selects unassigned talks in
-   state `preview`, up to the five-talk limit.
-3. It assigns those talks to the volunteer and lists them all.
+2. If fewer than five of those talks are in state `preview`, it selects
+   unassigned talks in state `preview`, up to the five-talk limit.
+3. If the unassigned talks do not fill the limit, it selects talks in state
+   `preview` that are assigned to inactive users. See
+   [Talks of inactive users](#talks-of-inactive-users).
+4. It assigns the selected talks to the volunteer and lists them together
+   with the talks from step 1.
 
-The selection uses a transaction and `FOR UPDATE`, so two volunteers opening
-the list at the same time do not claim the same talk.
+The selection uses a transaction and `FOR UPDATE SKIP LOCKED`, so two
+volunteers opening the list at the same time claim different talks.
 
 The claim query does not filter by the volunteer's room. An account with a
 room restriction can still claim unassigned `preview` talks from every room.
@@ -38,35 +42,42 @@ The page shows a table with:
 |---|---|
 | Talk | Link to the review page for the assigned talk. |
 | State | Current talk state. |
+| (no heading) | **I don't want to review this talk** button for talks in state `preview`. Shown when `volunteer_skip_user` names an existing user. |
 
 Opening a review link takes the volunteer to `/r/<nonce>` and the normal
 [review workflow](review-workflow.md).
 
-There is no explicit “claim” or “release” button. Revisiting
-`/volunteer/list` claims more unassigned preview talks when the volunteer has
-fewer than five, and drops talks that have moved past the preview states.
+There is no explicit “claim” button. Revisiting `/volunteer/list` claims
+more unassigned preview talks when the volunteer has fewer than five in state
+`preview`, and drops talks that have moved past the preview states.
 
-!!! note "Releasing assigned talks"
+## Talks of inactive users
 
-    A volunteer cannot release assignments from the web interface, and there
-    is no administrator control to clear them.
+`users.last_seen` records the last page request a user made while logged in.
+A user is inactive when `last_seen` is older than `volunteer_release_after`.
 
-    A global **Release all my reviews** button on `/volunteer/list` is
-    planned. It will clear all of the volunteer's assignments at once and then
-    tell them to open `/volunteer/list` again to request new reviews. An
-    administrator reassignment control is a follow-up.
+When a volunteer opens `/volunteer/list` and the unassigned talks do not fill
+the five-talk limit, SReview assigns talks of inactive users to that
+volunteer. Only talks in state `preview` are taken over; talks of an inactive
+user in an earlier state stay with that user. Talks assigned to
+`volunteer_skip_user` are not taken over.
 
-    A per-talk release is not planned because unpopular talks could be left
-    unclaimed.
+## Skipping a talk
 
-    Until this exists, an administrator has to clear `talks.reviewer` in the
-    database.
+When `volunteer_skip_user` names an existing user, the **I don't want to
+review this talk** button sends `POST /volunteer/skip/:talk`. The talk is
+assigned to that user and leaves the volunteer's list.
 
-    [Implementation is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/31)
+The skip applies to a talk in state `preview` that is assigned to the
+volunteer. For any other talk the list shows “This talk is no longer
+assigned to you, or is not waiting for review.” When `volunteer_skip_user`
+is unset or names no existing user, the route returns HTTP 403.
 
 ## Limits and behaviour
 
-- A volunteer is assigned at most five talks at a time.
+- A volunteer claims new talks until five of their talks are in state
+  `preview`. Talks in an earlier state, for example sent back for a re-cut,
+  stay assigned to the volunteer and do not count towards the five.
 - Only talks in state `preview` are claimed automatically.
 - The room limit does not restrict which talks a volunteer can claim.
 - Talks already assigned to the volunteer remain listed while their state is
@@ -94,6 +105,8 @@ The volunteer workflow uses the normal web application configuration:
 | `dbistring` | Database connection for users and talks. |
 | `event` | Event served by the application. |
 | `secret` | Session signing secret. |
+| `volunteer_release_after` | PostgreSQL interval after which a user counts as inactive. Default `48 hours`; with `undef` talks are never taken over. |
+| `volunteer_skip_user` | Email address of the user who receives skipped talks. Default `undef`, which disables skipping. |
 
 ## Common failures
 
@@ -101,6 +114,9 @@ The volunteer workflow uses the normal web application configuration:
   `preview`, and no talks are already assigned to that volunteer.
 - **A talk does not appear.** It has moved past `preview`, or it is assigned
   to another volunteer.
+- **A talk disappeared from a volunteer's list.** The volunteer was inactive
+  for longer than `volunteer_release_after` and another volunteer took the
+  talk over, or the volunteer skipped it.
 - **A volunteer is sent to `/overview`.** The user does not have the
   volunteer flag.
 - **The review link is inaccessible.** Check the talk state and the review

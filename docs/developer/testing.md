@@ -32,7 +32,7 @@ You also need:
 | Dispatch | `t/056-dispatch-flags.t` |
 | Scheduling | `t/085-schedule-export.t`, `t/130-schedule.t` |
 | Media pipeline | `t/080-runthrough.t`, `t/086-cut-with-gaps.t`, `t/095-synfig.t` |
-| Mojolicious and API | `t/100-mojo.t`, `t/110-api.t`, `t/014-api-helpers.t` |
+| Mojolicious and API | `t/100-mojo.t`, `t/101-volunteer.t`, `t/110-api.t`, `t/014-api-helpers.t` |
 | Credits | `t/115-credit-previews.t` |
 | Data types | `t/120-types.t` |
 | Documentation | `docs/tests/140-pod-syntax.t`, `docs/tests/141-state-docs.t`, `docs/tests/142-api-docs.t`, `docs/tests/143-files-api-docs.t`, `docs/tests/144-talk-api-docs.t`, `docs/tests/145-talk-enum-docs.t`, `docs/tests/146-config-api-docs.t`, `docs/tests/147-schedule-api-docs.t`, `docs/tests/149-remaining-api-docs.t`, `docs/tests/150-web-controller-docs.t` |
