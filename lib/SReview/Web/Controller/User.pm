@@ -1,6 +1,7 @@
 package SReview::Web::Controller::User;
 
 use Mojo::Base 'Mojolicious::Controller';
+use Crypt::PRNG qw/random_string/;
 use SReview::API::Helpers;
 
 sub add {
@@ -78,10 +79,15 @@ sub login {
 
         my $json = {};
 
-        if(!$c->session->{volunteer}) {
+        if($c->session->{admin}) {
                 my $apikey = random_string();
                 $json->{apiKey} = $apikey;
                 $c->session->{apikey} = $apikey;
+        } else {
+                delete $c->session->{apikey};
+                if(defined($c->cookie('sreview_api_key'))) {
+                        $c->cookie(sreview_api_key => '', {expires => 0});
+                }
         }
         return $c->render(openapi => $json);
 }
@@ -140,15 +146,6 @@ for administrator accounts.
 =head2 logout
 
 Clear the session fields.
-
-=head1 BUGS
-
-C<POST /login_post> currently issues a session API key to every non-volunteer
-account, and the API accepts any valid session key without an administrator
-check. Only administrator accounts should receive a session key and use
-API-key-protected operations.
-
-See L<issue 27|https://salsa.debian.org/debconf-video-team/sreview/-/issues/27>.
 
 =head1 SEE ALSO
 

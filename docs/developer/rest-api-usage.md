@@ -43,15 +43,6 @@ The browser sends its session key in the same header. A session key does not
 authorize a request without the header. If `api_key` is not configured and
 there is no session key, authenticated operations return `401`.
 
-!!! bug "API key access is not restricted to administrators"
-
-    `POST /login_post` currently issues a session API key to every
-    non-volunteer account, and the API accepts any valid session key without
-    an administrator check. Only administrator accounts should receive a
-    session key and use API-key-protected operations.
-
-    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/27)
-
 Read-only operations may be public; the generated reference shows the
 security requirement for each operation. OAuth2 is not implemented.
 

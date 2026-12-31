@@ -89,15 +89,6 @@ can call the API. All API operations that require an API key require an
 administrator key; see the
 [REST API authentication](../../developer/rest-api.md#authentication).
 
-!!! bug "API key access is not restricted to administrators"
-
-    `POST /login_post` currently issues a session API key to every
-    non-volunteer account, and the API accepts any valid session key without
-    an administrator check. Only administrator accounts should receive a
-    session key and use API-key-protected operations.
-
-    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/27)
-
 ## Public access
 
 These routes do not require a session:

@@ -124,15 +124,6 @@ name, and room in the session.
   `sreview_api_key` cookie.
 - Other non-volunteer users are redirected to `/overview` without an API key.
 
-!!! bug "API key access is not restricted to administrators"
-
-    `POST /login_post` currently issues a session API key to every
-    non-volunteer account, and the API accepts any valid session key without
-    an administrator check. Only administrator accounts should receive a
-    session key and use API-key-protected operations.
-
-    [This bug is tracked here](https://salsa.debian.org/debconf-video-team/sreview/-/issues/27)
-
 The API accepts `X-SReview-Key`. The overview frontend reads the session's
 `sreview_api_key` cookie and sends it in that header. If the session contains
 an API key and the header is present, the two must match; otherwise the header

@@ -175,6 +175,48 @@ SKIP: {
 		ok($value eq $val_json->{name}, "$value exists in module and legend at the same location");
 	}
 	ok(scalar(@$json) == 0, "no missing values in api");
+
+	# Only administrator accounts receive a session API key
+	$do_auth = 0;
+	$admin_key = undef;
+	my $dbh = $t->app->dbh;
+	$dbh->do(q{INSERT INTO rooms(id, name, altname, outputname) VALUES (100, 'Issue 27 room', 'Issue 27 room', 'issue27')});
+	$dbh->do(q{INSERT INTO users(email, password, isadmin, isvolunteer, name) VALUES ('ordinary@example.com', crypt('ordinarypw', gen_salt('bf', 8)), false, false, 'Ordinary user')});
+	$dbh->do(q{INSERT INTO users(email, password, isadmin, isvolunteer, room, name) VALUES ('roomuser@example.com', crypt('roompw', gen_salt('bf', 8)), false, false, 100, 'Room user')});
+	$dbh->do(q{INSERT INTO users(email, password, isadmin, isvolunteer, name) VALUES ('volunteer@example.com', crypt('volunteerpw', gen_salt('bf', 8)), false, true, 'Volunteer')});
+
+	$t->post_ok('/login_post' => form => {email => 'ordinary@example.com', pass => 'ordinarypw'})->status_is(302)->header_is(Location => '/overview');
+	is(scalar(grep { $_->name eq 'sreview_api_key' } @{$t->tx->res->cookies}), 0, 'ordinary user gets no API key cookie');
+	$t->get_ok('/overview')->status_is(200);
+
+	$t->post_ok('/login_post' => form => {email => 'roomuser@example.com', pass => 'roompw'})->status_is(302)->header_is(Location => '/overview');
+	is(scalar(grep { $_->name eq 'sreview_api_key' } @{$t->tx->res->cookies}), 0, 'room-limited non-admin gets no API key cookie');
+
+	$t->post_ok('/login_post' => form => {email => 'volunteer@example.com', pass => 'volunteerpw'})->status_is(302)->header_is(Location => '/volunteer/list');
+	is(scalar(grep { $_->name eq 'sreview_api_key' } @{$t->tx->res->cookies}), 0, 'volunteer gets no API key cookie');
+
+	# An administrator still gets a key, and it still works
+	$t->post_ok('/login_post' => form => {email => 'admin@example.com', pass => 'adminpw'})->status_is(302)->header_is(Location => '/overview');
+	my @admin_cookies = grep { $_->name eq 'sreview_api_key' } @{$t->tx->res->cookies};
+	is(scalar(@admin_cookies), 1, 'administrator gets an API key cookie');
+	$admin_key = $admin_cookies[0]->value;
+	ok(length($admin_key), 'administrator API key is not empty');
+	$t->patch_ok("$b/event/1" => json => {inputdir => 'issue27'})->status_is(200);
+	$admin_key = undef;
+
+	# A non-admin login clears a key and cookie left by an earlier session
+	$t->post_ok('/login_post' => form => {email => 'ordinary@example.com', pass => 'ordinarypw'})->status_is(302);
+	my @cleared = grep { $_->name eq 'sreview_api_key' } @{$t->tx->res->cookies};
+	is(scalar(@cleared), 1, 'stale API key cookie is destroyed on non-admin login');
+	is($cleared[0]->value, '', 'stale API key cookie is emptied');
+	$admin_key = $admin_cookies[0]->value;
+	$t->patch_ok("$b/event/1" => json => {inputdir => 'stale'})->status_is(401);
+	$admin_key = undef;
+
+	# The global key is unaffected
+	$do_auth = 1;
+	$t->get_ok("$b/event/list")->status_is(200);
+	$do_auth = 0;
 }
 
 if(!(exists($ENV{SREVIEWTEST_INSTALLED}) or exists($ENV{AUTOPKGTEST_TMP}))) {

@@ -209,12 +209,19 @@ sub startup {
 		$c->session->{name} = $row->[3];
 		$c->session->{room} = $row->[4];
 
-		if($c->session->{volunteer}) {
-			return $c->redirect_to('/volunteer/list');
-		} else {
+		if($c->session->{admin}) {
 			my $apikey = random_string();
 			$c->cookie(sreview_api_key => $apikey);
 			$c->session->{apikey} = $apikey;
+		} else {
+			delete $c->session->{apikey};
+			if(defined($c->cookie('sreview_api_key'))) {
+				$c->cookie(sreview_api_key => '', {expires => 0});
+			}
+		}
+		if($c->session->{volunteer}) {
+			return $c->redirect_to('/volunteer/list');
+		} else {
 			return $c->redirect_to('/overview');
 		}
 	});
